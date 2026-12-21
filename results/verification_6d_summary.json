@@ -1,0 +1,43 @@
+{
+  "gauge": "velocity",
+  "tests": {
+    "so3_invariance": {
+      "n_chan_6d": 45,
+      "n_chan_lin": 14,
+      "max_dip_diff": 1.1185496973098452e-14,
+      "max_acc_diff": 1.9206858326015208e-14,
+      "max_dipy": 5.691585162728685e-15,
+      "max_accy": 1.373708237874969e-14,
+      "d_svn": 2.1348168573576132e-05
+    },
+    "chirality_symmetry": {
+      "max_dy_sig": 0.1251145646790621,
+      "max_dx_err": 7.251144129583054e-15,
+      "max_dy_err": 1.0977330155981235e-14,
+      "d_svn_ch": 6.217248937900877e-15
+    },
+    "unitarity_and_mpi": {
+      "max_unitarity_drift": 3.126388037344441e-13,
+      "final_exch_residual": 1.197054730107489e-15,
+      "sym1_vs_2trans": 3.497202527569243e-15,
+      "mpi4_vs_1rank": 1.5020970578483173e-14
+    },
+    "gs_ckpt_expansion": {
+      "gs_n_chan": 3,
+      "max_dacc": 1.6160683902199935e-14
+    },
+    "vee0_unentangled": {
+      "final_s_vn": -3.41948691584554e-14,
+      "imag_final_energy": -4.050842599745713
+    },
+    "cross_code_qprop1e_mode44": {
+      "d_e0": 1.4432899320127035e-15,
+      "max_field_diff": 1.0408340855860843e-17,
+      "rel_dx": 2.567198770850253e-09,
+      "rel_dy": 3.3009395106564377e-10,
+      "rel_ax": 5.711425856932462e-10,
+      "rel_ay": 8.501327744327303e-10
+    }
+  },
+  "all_passed": true
+}

@@ -1,0 +1,133 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{7}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Muller}(1999)}]{Muller1999LP}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~G.}\ \bibnamefont
+  {Muller}},\ }\bibfield  {title} {\bibinfo {title} {An efficient propagation
+  scheme for the time-dependent {S}chr{\"o}dinger equation in the velocity
+  gauge},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Laser
+  Phys.}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo {pages} {138} (\bibinfo
+  {year} {1999})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bauer}\ and\ \citenamefont
+  {Koval}(2006)}]{Bauer2006CPC}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Bauer}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Koval}},\
+  }\bibfield  {title} {\bibinfo {title} {{Qprop}: {A} {S}chr{\"o}dinger-solver
+  for intense laser--atom interaction},\ }\href
+  {https://doi.org/10.1016/j.cpc.2005.11.001} {\bibfield  {journal} {\bibinfo
+  {journal} {Comput. Phys. Commun.}\ }\textbf {\bibinfo {volume} {174}},\
+  \bibinfo {pages} {396} (\bibinfo {year} {2006})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pekeris}(1958)}]{Pekeris1958PR}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~L.}\ \bibnamefont
+  {Pekeris}},\ }\bibfield  {title} {\bibinfo {title} {Ground state of
+  two-electron atoms},\ }\href {https://doi.org/10.1103/PhysRev.112.1649}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev.}\ }\textbf {\bibinfo
+  {volume} {112}},\ \bibinfo {pages} {1649} (\bibinfo {year}
+  {1958})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cormier}\ and\ \citenamefont
+  {Lambropoulos}(1996)}]{Cormier1996JPB}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Cormier}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Lambropoulos}},\ }\bibfield  {title} {\bibinfo {title} {Optimal gauge and
+  gauge invariance in non-perturbative time-dependent calculation of
+  above-threshold ionization},\ }\href
+  {https://doi.org/10.1088/0953-4075/29/9/013} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume} {29}},\ \bibinfo {pages}
+  {1667} (\bibinfo {year} {1996})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2026)\citenamefont {Wang},
+  \citenamefont {Yan}, \citenamefont {de~las Heras}, \citenamefont {Song},
+  \citenamefont {Prodanov}, \citenamefont {Wu}, \citenamefont {Plaja},
+  \citenamefont {Popmintchev},\ and\ \citenamefont
+  {Popmintchev}}]{Wang2026NatPhot}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Yan}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {de~las Heras}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Song}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Prodanov}}, \bibinfo {author} {\bibfnamefont
+  {Z.}~\bibnamefont {Wu}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Plaja}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Popmintchev}},\
+  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Popmintchev}},\
+  }\bibfield  {title} {\bibinfo {title} {Correlated electrons extend {X}-ray
+  high-harmonic generation beyond the single-electron limit},\ }\href
+  {https://doi.org/10.1038/s41566-026-01976-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Photonics}\ }\textbf {\bibinfo {volume} {20}},\ \bibinfo
+  {pages} {1092} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Koval}\ \emph {et~al.}(2007)\citenamefont {Koval},
+  \citenamefont {Wilken}, \citenamefont {Bauer},\ and\ \citenamefont
+  {Keitel}}]{Koval2007PRL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Koval}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Wilken}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Bauer}},\ and\ \bibinfo
+  {author} {\bibfnamefont {C.~H.}\ \bibnamefont {Keitel}},\ }\bibfield  {title}
+  {\bibinfo {title} {Nonsequential double recombination in intense laser
+  fields},\ }\href {https://doi.org/10.1103/PhysRevLett.98.043904} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {98}},\ \bibinfo {pages} {043904} (\bibinfo {year}
+  {2007})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hansen}\ and\ \citenamefont
+  {Madsen}(2016)}]{Hansen2016PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~K.}\ \bibnamefont
+  {Hansen}}\ and\ \bibinfo {author} {\bibfnamefont {L.~B.}\ \bibnamefont
+  {Madsen}},\ }\bibfield  {title} {\bibinfo {title} {Same-period emission and
+  recombination in nonsequential double-recombination high-order-harmonic
+  generation},\ }\href {https://doi.org/10.1103/PhysRevA.93.053427} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume}
+  {93}},\ \bibinfo {pages} {053427} (\bibinfo {year} {2016})}\BibitemShut
+  {NoStop}%
+\end{thebibliography}%

@@ -1,0 +1,422 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{29}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Krause}\ \emph {et~al.}(1992)\citenamefont {Krause},
+  \citenamefont {Schafer},\ and\ \citenamefont {Kulander}}]{Krause1992PRL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~L.}\ \bibnamefont
+  {Krause}}, \bibinfo {author} {\bibfnamefont {K.~J.}\ \bibnamefont
+  {Schafer}},\ and\ \bibinfo {author} {\bibfnamefont {K.~C.}\ \bibnamefont
+  {Kulander}},\ }\bibfield  {title} {\bibinfo {title} {High-order harmonic
+  generation from atoms and ions in the high intensity regime},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.68.3535} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {68}},\ \bibinfo
+  {pages} {3535} (\bibinfo {year} {1992})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Corkum}(1993)}]{Corkum1993PRL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~B.}\ \bibnamefont
+  {Corkum}},\ }\bibfield  {title} {\bibinfo {title} {Plasma perspective on
+  strong field multiphoton ionization},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.71.1994} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {71}},\ \bibinfo
+  {pages} {1994} (\bibinfo {year} {1993})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lewenstein}\ \emph {et~al.}(1994)\citenamefont
+  {Lewenstein}, \citenamefont {Balcou}, \citenamefont {Ivanov}, \citenamefont
+  {L'Huillier},\ and\ \citenamefont {Corkum}}]{Lewenstein1994PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Lewenstein}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Balcou}},
+  \bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont {Ivanov}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {L'Huillier}},\ and\ \bibinfo
+  {author} {\bibfnamefont {P.~B.}\ \bibnamefont {Corkum}},\ }\bibfield  {title}
+  {\bibinfo {title} {Theory of high-harmonic generation by low-frequency laser
+  fields},\ }\href {https://doi.org/10.1103/PhysRevA.49.2117} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume}
+  {49}},\ \bibinfo {pages} {2117} (\bibinfo {year} {1994})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Budil}\ \emph {et~al.}(1993)\citenamefont {Budil},
+  \citenamefont {Sali{\`e}res}, \citenamefont {L'Huillier}, \citenamefont
+  {Ditmire},\ and\ \citenamefont {Perry}}]{Budil1993PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~S.}\ \bibnamefont
+  {Budil}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Sali{\`e}res}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {L'Huillier}}, \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Ditmire}},\ and\ \bibinfo {author}
+  {\bibfnamefont {M.~D.}\ \bibnamefont {Perry}},\ }\bibfield  {title} {\bibinfo
+  {title} {Influence of ellipticity on harmonic generation},\ }\href
+  {https://doi.org/10.1103/PhysRevA.48.R3437} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {48}},\ \bibinfo
+  {pages} {R3437} (\bibinfo {year} {1993})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Dietrich}\ \emph {et~al.}(1994)\citenamefont
+  {Dietrich}, \citenamefont {Burnett}, \citenamefont {Ivanov},\ and\
+  \citenamefont {Corkum}}]{Dietrich1994PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Dietrich}}, \bibinfo {author} {\bibfnamefont {N.~H.}\ \bibnamefont
+  {Burnett}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Ivanov}},\
+  and\ \bibinfo {author} {\bibfnamefont {P.~B.}\ \bibnamefont {Corkum}},\
+  }\bibfield  {title} {\bibinfo {title} {High-harmonic generation and
+  correlated two-electron multiphoton ionization with elliptically polarized
+  light},\ }\href {https://doi.org/10.1103/PhysRevA.50.R3585} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume}
+  {50}},\ \bibinfo {pages} {R3585} (\bibinfo {year} {1994})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Antoine}\ \emph {et~al.}(1996)\citenamefont
+  {Antoine}, \citenamefont {L'Huillier}, \citenamefont {Lewenstein},
+  \citenamefont {Sali{\`e}res},\ and\ \citenamefont
+  {Carr{\'e}}}]{Antoine1996PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Antoine}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {L'Huillier}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Lewenstein}}, \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Sali{\`e}res}},\ and\ \bibinfo
+  {author} {\bibfnamefont {B.}~\bibnamefont {Carr{\'e}}},\ }\bibfield  {title}
+  {\bibinfo {title} {Theory of high-order harmonic generation by an
+  elliptically polarized laser field},\ }\href
+  {https://doi.org/10.1103/PhysRevA.53.1725} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {53}},\ \bibinfo
+  {pages} {1725} (\bibinfo {year} {1996})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Corkum}\ \emph {et~al.}(1994)\citenamefont {Corkum},
+  \citenamefont {Burnett},\ and\ \citenamefont {Ivanov}}]{Corkum1994OL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~B.}\ \bibnamefont
+  {Corkum}}, \bibinfo {author} {\bibfnamefont {N.~H.}\ \bibnamefont
+  {Burnett}},\ and\ \bibinfo {author} {\bibfnamefont {M.~Y.}\ \bibnamefont
+  {Ivanov}},\ }\bibfield  {title} {\bibinfo {title} {Subfemtosecond pulses},\
+  }\href {https://doi.org/10.1364/OL.19.001870} {\bibfield  {journal} {\bibinfo
+   {journal} {Opt. Lett.}\ }\textbf {\bibinfo {volume} {19}},\ \bibinfo {pages}
+  {1870} (\bibinfo {year} {1994})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Eichmann}\ \emph {et~al.}(1995)\citenamefont
+  {Eichmann}, \citenamefont {Egbert}, \citenamefont {Nolte}, \citenamefont
+  {Momma}, \citenamefont {Wellegehausen}, \citenamefont {Becker}, \citenamefont
+  {Long},\ and\ \citenamefont {McIver}}]{Eichmann1995PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Eichmann}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Egbert}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Nolte}}, \bibinfo
+  {author} {\bibfnamefont {C.}~\bibnamefont {Momma}}, \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Wellegehausen}}, \bibinfo {author}
+  {\bibfnamefont {W.}~\bibnamefont {Becker}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Long}},\ and\ \bibinfo {author} {\bibfnamefont {J.~K.}\
+  \bibnamefont {McIver}},\ }\bibfield  {title} {\bibinfo {title}
+  {Polarization-dependent high-order two-color mixing},\ }\href
+  {https://doi.org/10.1103/PhysRevA.51.R3414} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {51}},\ \bibinfo
+  {pages} {R3414} (\bibinfo {year} {1995})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Fleischer}\ \emph {et~al.}(2014)\citenamefont
+  {Fleischer}, \citenamefont {Kfir}, \citenamefont {Diskin}, \citenamefont
+  {Sidorenko},\ and\ \citenamefont {Cohen}}]{Fleischer2014NatPhot}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Fleischer}}, \bibinfo {author} {\bibfnamefont {O.}~\bibnamefont {Kfir}},
+  \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Diskin}}, \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Sidorenko}},\ and\ \bibinfo
+  {author} {\bibfnamefont {O.}~\bibnamefont {Cohen}},\ }\bibfield  {title}
+  {\bibinfo {title} {Spin angular momentum and tunable polarization in
+  high-harmonic generation},\ }\href {https://doi.org/10.1038/nphoton.2014.108}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nat. Photonics}\ }\textbf
+  {\bibinfo {volume} {8}},\ \bibinfo {pages} {543} (\bibinfo {year}
+  {2014})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Fittinghoff}\ \emph {et~al.}(1992)\citenamefont
+  {Fittinghoff}, \citenamefont {Bolton}, \citenamefont {Chang},\ and\
+  \citenamefont {Kulander}}]{Fittinghoff1992PRL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~N.}\ \bibnamefont
+  {Fittinghoff}}, \bibinfo {author} {\bibfnamefont {P.~R.}\ \bibnamefont
+  {Bolton}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Chang}},\ and\
+  \bibinfo {author} {\bibfnamefont {K.~C.}\ \bibnamefont {Kulander}},\
+  }\bibfield  {title} {\bibinfo {title} {Observation of nonsequential double
+  ionization of helium with optical tunneling},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.69.2642} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {69}},\ \bibinfo
+  {pages} {2642} (\bibinfo {year} {1992})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Walker}\ \emph {et~al.}(1994)\citenamefont {Walker},
+  \citenamefont {Sheehy}, \citenamefont {DiMauro}, \citenamefont {Agostini},
+  \citenamefont {Schafer},\ and\ \citenamefont {Kulander}}]{Walker1994PRL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Walker}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Sheehy}},
+  \bibinfo {author} {\bibfnamefont {L.~F.}\ \bibnamefont {DiMauro}}, \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Agostini}}, \bibinfo {author}
+  {\bibfnamefont {K.~J.}\ \bibnamefont {Schafer}},\ and\ \bibinfo {author}
+  {\bibfnamefont {K.~C.}\ \bibnamefont {Kulander}},\ }\bibfield  {title}
+  {\bibinfo {title} {Precision measurement of strong field double ionization of
+  helium},\ }\href {https://doi.org/10.1103/PhysRevLett.73.1227} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {73}},\ \bibinfo {pages} {1227} (\bibinfo {year}
+  {1994})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Becker}\ \emph {et~al.}(2005)\citenamefont {Becker},
+  \citenamefont {D{\"o}rner},\ and\ \citenamefont {Moshammer}}]{Becker2005JPB}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Becker}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {D{\"o}rner}},\
+  and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Moshammer}},\
+  }\bibfield  {title} {\bibinfo {title} {Multiple fragmentation of atoms in
+  femtosecond laser pulses},\ }\href
+  {https://doi.org/10.1088/0953-4075/38/9/021} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume} {38}},\ \bibinfo {pages}
+  {S753} (\bibinfo {year} {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Becker}\ \emph {et~al.}(2012)\citenamefont {Becker},
+  \citenamefont {Liu}, \citenamefont {Ho},\ and\ \citenamefont
+  {Eberly}}]{Becker2012RMP}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Becker}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Liu}},
+  \bibinfo {author} {\bibfnamefont {P.~J.}\ \bibnamefont {Ho}},\ and\ \bibinfo
+  {author} {\bibfnamefont {J.~H.}\ \bibnamefont {Eberly}},\ }\bibfield  {title}
+  {\bibinfo {title} {Theories of photoelectron correlation in laser-driven
+  multiple atomic ionization},\ }\href
+  {https://doi.org/10.1103/RevModPhys.84.1011} {\bibfield  {journal} {\bibinfo
+  {journal} {Rev. Mod. Phys.}\ }\textbf {\bibinfo {volume} {84}},\ \bibinfo
+  {pages} {1011} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lappas}\ \emph {et~al.}(1996)\citenamefont {Lappas},
+  \citenamefont {Sanpera}, \citenamefont {Watson}, \citenamefont {Burnett},
+  \citenamefont {Knight}, \citenamefont {Grobe},\ and\ \citenamefont
+  {Eberly}}]{Lappas1996JPB}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~G.}\ \bibnamefont
+  {Lappas}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Sanpera}},
+  \bibinfo {author} {\bibfnamefont {J.~B.}\ \bibnamefont {Watson}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Burnett}}, \bibinfo {author}
+  {\bibfnamefont {P.~L.}\ \bibnamefont {Knight}}, \bibinfo {author}
+  {\bibfnamefont {R.}~\bibnamefont {Grobe}},\ and\ \bibinfo {author}
+  {\bibfnamefont {J.~H.}\ \bibnamefont {Eberly}},\ }\bibfield  {title}
+  {\bibinfo {title} {Two-electron effects in harmonic generation and ionization
+  from a model {He} atom},\ }\href
+  {https://doi.org/10.1088/0953-4075/29/16/005} {\bibfield  {journal} {\bibinfo
+   {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume} {29}},\ \bibinfo {pages}
+  {L619} (\bibinfo {year} {1996})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Prager}\ \emph {et~al.}(2001)\citenamefont {Prager},
+  \citenamefont {Hu},\ and\ \citenamefont {Keitel}}]{Prager2001PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Prager}}, \bibinfo {author} {\bibfnamefont {S.~X.}\ \bibnamefont {Hu}},\
+  and\ \bibinfo {author} {\bibfnamefont {C.~H.}\ \bibnamefont {Keitel}},\
+  }\bibfield  {title} {\bibinfo {title} {High-order regime of harmonic
+  generation with two active electrons},\ }\href
+  {https://doi.org/10.1103/PhysRevA.64.045402} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {64}},\ \bibinfo
+  {pages} {045402} (\bibinfo {year} {2001})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Koval}\ \emph {et~al.}(2007)\citenamefont {Koval},
+  \citenamefont {Wilken}, \citenamefont {Bauer},\ and\ \citenamefont
+  {Keitel}}]{Koval2007PRL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Koval}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Wilken}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Bauer}},\ and\ \bibinfo
+  {author} {\bibfnamefont {C.~H.}\ \bibnamefont {Keitel}},\ }\bibfield  {title}
+  {\bibinfo {title} {Nonsequential double recombination in intense laser
+  fields},\ }\href {https://doi.org/10.1103/PhysRevLett.98.043904} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {98}},\ \bibinfo {pages} {043904} (\bibinfo {year}
+  {2007})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Chac{\'o}n}\ \emph {et~al.}(2016)\citenamefont
+  {Chac{\'o}n}, \citenamefont {Ciappina},\ and\ \citenamefont
+  {Lewenstein}}]{Chacon2016PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Chac{\'o}n}}, \bibinfo {author} {\bibfnamefont {M.~F.}\ \bibnamefont
+  {Ciappina}},\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Lewenstein}},\ }\bibfield  {title} {\bibinfo {title} {Double-electron
+  recombination in high-order-harmonic generation driven by spatially
+  inhomogeneous fields},\ }\href {https://doi.org/10.1103/PhysRevA.94.043407}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo
+  {volume} {94}},\ \bibinfo {pages} {043407} (\bibinfo {year}
+  {2016})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hansen}\ and\ \citenamefont
+  {Madsen}(2016)}]{Hansen2016PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~K.}\ \bibnamefont
+  {Hansen}}\ and\ \bibinfo {author} {\bibfnamefont {L.~B.}\ \bibnamefont
+  {Madsen}},\ }\bibfield  {title} {\bibinfo {title} {Same-period emission and
+  recombination in nonsequential double-recombination high-order-harmonic
+  generation},\ }\href {https://doi.org/10.1103/PhysRevA.93.053427} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume}
+  {93}},\ \bibinfo {pages} {053427} (\bibinfo {year} {2016})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Wo{\'z}niak}\ \emph {et~al.}(2022)\citenamefont
+  {Wo{\'z}niak}, \citenamefont {Przybytek}, \citenamefont {Lewenstein},\ and\
+  \citenamefont {Moszy{\'n}ski}}]{Wozniak2022JCP}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~P.}\ \bibnamefont
+  {Wo{\'z}niak}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Przybytek}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Lewenstein}},\ and\ \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Moszy{\'n}ski}},\ }\bibfield  {title} {\bibinfo {title} {Effects of
+  electronic correlation on the high harmonic generation in helium: {A}
+  time-dependent configuration interaction singles vs time-dependent full
+  configuration interaction study},\ }\href {https://doi.org/10.1063/5.0087384}
+  {\bibfield  {journal} {\bibinfo  {journal} {J. Chem. Phys.}\ }\textbf
+  {\bibinfo {volume} {156}},\ \bibinfo {pages} {174106} (\bibinfo {year}
+  {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2026)\citenamefont {Wang},
+  \citenamefont {Yan}, \citenamefont {de~las Heras}, \citenamefont {Song},
+  \citenamefont {Prodanov}, \citenamefont {Wu}, \citenamefont {Plaja},
+  \citenamefont {Popmintchev},\ and\ \citenamefont
+  {Popmintchev}}]{Wang2026NatPhot}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Yan}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {de~las Heras}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Song}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Prodanov}}, \bibinfo {author} {\bibfnamefont
+  {Z.}~\bibnamefont {Wu}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Plaja}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Popmintchev}},\
+  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Popmintchev}},\
+  }\bibfield  {title} {\bibinfo {title} {Correlated electrons extend {X}-ray
+  high-harmonic generation beyond the single-electron limit},\ }\href
+  {https://doi.org/10.1038/s41566-026-01976-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Photonics}\ }\textbf {\bibinfo {volume} {20}},\ \bibinfo
+  {pages} {1092} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Parker}\ \emph {et~al.}(1998)\citenamefont {Parker},
+  \citenamefont {Smyth},\ and\ \citenamefont {Taylor}}]{Parker1998JPB}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~S.}\ \bibnamefont
+  {Parker}}, \bibinfo {author} {\bibfnamefont {E.~S.}\ \bibnamefont {Smyth}},\
+  and\ \bibinfo {author} {\bibfnamefont {K.~T.}\ \bibnamefont {Taylor}},\
+  }\bibfield  {title} {\bibinfo {title} {Intense-field multiphoton ionization
+  of helium},\ }\href {https://doi.org/10.1088/0953-4075/31/14/001} {\bibfield
+  {journal} {\bibinfo  {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume}
+  {31}},\ \bibinfo {pages} {L571} (\bibinfo {year} {1998})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Feist}\ \emph {et~al.}(2008)\citenamefont {Feist},
+  \citenamefont {Nagele}, \citenamefont {Pazourek}, \citenamefont {Persson},
+  \citenamefont {Schneider}, \citenamefont {Collins},\ and\ \citenamefont
+  {Burgd{\"o}rfer}}]{Feist2008PRA}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Feist}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Nagele}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Pazourek}}, \bibinfo
+  {author} {\bibfnamefont {E.}~\bibnamefont {Persson}}, \bibinfo {author}
+  {\bibfnamefont {B.~I.}\ \bibnamefont {Schneider}}, \bibinfo {author}
+  {\bibfnamefont {L.~A.}\ \bibnamefont {Collins}},\ and\ \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Burgd{\"o}rfer}},\ }\bibfield  {title}
+  {\bibinfo {title} {Nonsequential two-photon double ionization of helium},\
+  }\href {https://doi.org/10.1103/PhysRevA.77.043420} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {77}},\
+  \bibinfo {pages} {043420} (\bibinfo {year} {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Feist}\ \emph {et~al.}(2009)\citenamefont {Feist},
+  \citenamefont {Nagele}, \citenamefont {Pazourek}, \citenamefont {Persson},
+  \citenamefont {Schneider}, \citenamefont {Collins},\ and\ \citenamefont
+  {Burgd{\"o}rfer}}]{Feist2009PRL}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Feist}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Nagele}},
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Pazourek}}, \bibinfo
+  {author} {\bibfnamefont {E.}~\bibnamefont {Persson}}, \bibinfo {author}
+  {\bibfnamefont {B.~I.}\ \bibnamefont {Schneider}}, \bibinfo {author}
+  {\bibfnamefont {L.~A.}\ \bibnamefont {Collins}},\ and\ \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Burgd{\"o}rfer}},\ }\bibfield  {title}
+  {\bibinfo {title} {Probing electron correlation via attosecond {XUV} pulses
+  in the two-photon double ionization of helium},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.103.063002} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {103}},\
+  \bibinfo {pages} {063002} (\bibinfo {year} {2009})}\BibitemShut {NoStop}%
+\bibitem [{SM()}]{SM}%
+  \BibitemOpen
+  \href@noop {} {}\bibinfo {note} {See Supplemental Material at [URL will be
+  inserted by publisher], which includes
+  Refs.~\cite{Pekeris1958PR,Cormier1996JPB,Muller1999LP,Bauer2006CPC}, for the
+  complete 6D velocity-gauge formulation, exact symmetry and independent
+  cross-algorithm verification suite, length- versus velocity-gauge benchmark,
+  centrifugal Nyquist time-step criterion and angular basis-sensitivity
+  analysis, harmonic-resolved Stokes and linear-response diagnostics, and the
+  first-principles 2D semiclassical two-electron trajectory model.}\BibitemShut
+  {Stop}%
+\bibitem [{\citenamefont {Tong}\ and\ \citenamefont {Lin}(2005)}]{Tong2005JPB}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.~M.}\ \bibnamefont
+  {Tong}}\ and\ \bibinfo {author} {\bibfnamefont {C.~D.}\ \bibnamefont {Lin}},\
+  }\bibfield  {title} {\bibinfo {title} {Empirical formula for static field
+  ionization rates of atoms and molecules by lasers in the barrier-suppression
+  regime},\ }\href {https://doi.org/10.1088/0953-4075/38/15/001} {\bibfield
+  {journal} {\bibinfo  {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume}
+  {38}},\ \bibinfo {pages} {2593} (\bibinfo {year} {2005})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Pekeris}(1958)}]{Pekeris1958PR}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~L.}\ \bibnamefont
+  {Pekeris}},\ }\bibfield  {title} {\bibinfo {title} {Ground state of
+  two-electron atoms},\ }\href {https://doi.org/10.1103/PhysRev.112.1649}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev.}\ }\textbf {\bibinfo
+  {volume} {112}},\ \bibinfo {pages} {1649} (\bibinfo {year}
+  {1958})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cormier}\ and\ \citenamefont
+  {Lambropoulos}(1996)}]{Cormier1996JPB}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Cormier}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Lambropoulos}},\ }\bibfield  {title} {\bibinfo {title} {Optimal gauge and
+  gauge invariance in non-perturbative time-dependent calculation of
+  above-threshold ionization},\ }\href
+  {https://doi.org/10.1088/0953-4075/29/9/013} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume} {29}},\ \bibinfo {pages}
+  {1667} (\bibinfo {year} {1996})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Muller}(1999)}]{Muller1999LP}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~G.}\ \bibnamefont
+  {Muller}},\ }\bibfield  {title} {\bibinfo {title} {An efficient propagation
+  scheme for the time-dependent {S}chr{\"o}dinger equation in the velocity
+  gauge},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Laser
+  Phys.}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo {pages} {138} (\bibinfo
+  {year} {1999})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bauer}\ and\ \citenamefont
+  {Koval}(2006)}]{Bauer2006CPC}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Bauer}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Koval}},\
+  }\bibfield  {title} {\bibinfo {title} {{Qprop}: {A} {S}chr{\"o}dinger-solver
+  for intense laser--atom interaction},\ }\href
+  {https://doi.org/10.1016/j.cpc.2005.11.001} {\bibfield  {journal} {\bibinfo
+  {journal} {Comput. Phys. Commun.}\ }\textbf {\bibinfo {volume} {174}},\
+  \bibinfo {pages} {396} (\bibinfo {year} {2006})}\BibitemShut {NoStop}%
+\end{thebibliography}%

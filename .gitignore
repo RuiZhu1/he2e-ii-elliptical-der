@@ -1,0 +1,32 @@
+# Build & compiled binaries
+bin/
+build/
+*.o
+*.so
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw supercomputer outputs & credentials (never commit)
+results/lineshine_real/
+*.csv
+*.ckpt
+*ACCOUNT*
+*CONTRACT*
+*.tar.gz
+
+# LaTeX build artifacts (keep .tex, .bib, .bbl, .pdf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*Notes.bib
+
+# Verification render PNGs
+paper/verify_pages/
+paper/figures/*.png

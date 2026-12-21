@@ -1,0 +1,318 @@
+\documentclass[aps,prl,onecolumn,tightenlines,notitlepage,superscriptaddress,amsmath,amssymb,floatfix,10pt]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{dcolumn}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{orcidlink}
+
+% Numbering with S-prefix for Supplemental Material
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+
+\title{Supplemental Material for ``Cooperative Two-Electron Ellipticity Law and Circularly Polarized Double-Electron Recombination in Six-Dimensional Helium''}
+
+\author{Rui Zhu\texorpdfstring{\,}{}\orcidlink{0009-0001-9109-8618}}
+\email{rui.zhu@gtiit.edu.cn}
+\affiliation{Department of Physics, Guangdong Technion-Israel Institute of Technology, Shantou 515063, China}
+\affiliation{Technion--Israel Institute of Technology, Haifa 3200003, Israel}
+\affiliation{Guangdong Provincial Key Laboratory of Materials and Technologies for Energy Conversion, Guangdong Technion-Israel Institute of Technology, Shantou 515063, China}
+
+\author{Marcelo F. Ciappina\texorpdfstring{\,}{}\orcidlink{0000-0002-1123-6460}}
+\email[Contact author: ]{marcelo.ciappina@gtiit.edu.cn}
+\affiliation{Department of Physics, Guangdong Technion-Israel Institute of Technology, Shantou 515063, China}
+\affiliation{Technion--Israel Institute of Technology, Haifa 3200003, Israel}
+\affiliation{Guangdong Provincial Key Laboratory of Materials and Technologies for Energy Conversion, Guangdong Technion-Israel Institute of Technology, Shantou 515063, China}
+
+\date{\today}
+
+\maketitle
+
+\noindent This Supplemental Material provides the complete mathematical formulation, exact symmetry and independent cross-algorithm verification suite, length- versus velocity-gauge benchmark, centrifugal Nyquist time-step stability criterion, angular basis-sensitivity analysis, harmonic-resolved Stokes polarization diagnostics, and first-principles two-dimensional (2D) semiclassical trajectory model supporting the Main Text. Atomic units ($\hbar=m_e=e=1$, $1\,\mathrm{Ha}=27.211386\,\mathrm{eV}$, $1\,\mathrm{a.u.\ time}=24.1888\,\mathrm{as}$) are used throughout unless stated otherwise.
+
+% =============================================================================
+\section{Full-Dimensional 6D Velocity-Gauge Two-Electron Formulation}
+\label{sec:sm_formulation}
+% =============================================================================
+
+\subsection{Coupled bipolar harmonic expansion and exact symmetries}
+
+The spin-singlet ($S=0$) spatial wavefunction of helium in six spatial dimensions is expanded in coupled bipolar spherical harmonics $\mathcal{Y}_{l_1 l_2}^{L M_L}(\hat{\bm{r}}_1,\hat{\bm{r}}_2)=\sum_{m_1,m_2}\langle l_1 m_1 l_2 m_2 | L M_L\rangle Y_{l_1 m_1}(\hat{\bm{r}}_1)Y_{l_2 m_2}(\hat{\bm{r}}_2)$,
+\begin{equation}
+\Psi(\bm{r}_1,\bm{r}_2,t)=\frac{1}{r_1 r_2}\sum_{\alpha}\phi_{\alpha}(r_1,r_2,t)\,\mathcal{Y}_{l_1 l_2}^{L M_L}(\hat{\bm{r}}_1,\hat{\bm{r}}_2),
+\label{eq:sm_psi}
+\end{equation}
+where $\alpha\equiv(l_1,l_2,L,M_L)$ runs over all angular channels satisfying $0\le l_1,l_2\le l_{\max}$, $|l_1-l_2|\le L\le \min(l_1+l_2,L_{\max})$, and $-L\le M_L\le L$. Spatial exchange symmetry of the spin-singlet state enforces
+\begin{equation}
+\phi_{l_1 l_2 L M_L}(r_1,r_2,t)=(-1)^{l_1+l_2-L}\phi_{l_2 l_1 L M_L}(r_2,r_1,t).
+\label{eq:sm_exch}
+\end{equation}
+
+For an arbitrary laser field polarized in the $xy$ plane, the total Hamiltonian commutes with reflection across the polarization plane, $\hat{\Pi}_z:(z_1,z_2)\to(-z_1,-z_2)$. Because a single spherical harmonic transforms as $Y_{lm}(\pi-\theta,\varphi)=(-1)^{l+m}Y_{lm}(\theta,\varphi)$ and $M_L=m_1+m_2$, every bipolar harmonic is an exact eigenstate of $\hat{\Pi}_z$ with eigenvalue $(-1)^{l_1+l_2+M_L}$. Starting from the $1s^2\,^1S^e$ ground state ($L=M_L=0$, eigenvalue $+1$), the exact constant of motion
+\begin{equation}
+(-1)^{l_1+l_2+M_L}=+1
+\label{eq:sm_zparity}
+\end{equation}
+halves the angular basis without approximation. Crucially, unlike linearly polarized $z$-axis driving (which permits only natural-parity states with $l_1+l_2+L$ even and $M_L=0$), Eq.~(\ref{eq:sm_zparity}) retains both natural-parity channels (for even $M_L$) and unnatural-parity channels (for odd $M_L$, such as $L=1, M_L=\pm 1, l_1+l_2$ odd, as well as $2p^2\,{}^1P^e$ at $L=1,M_L=0$), which are essential to preserve exact $SO(3)$ rotational covariance and elliptical helicity coupling. Under Eq.~(\ref{eq:sm_zparity}), the primary $l_{\max}=3,L_{\max}=4$ basis contains $N_{\mathrm{chan}}=112$ coupled channels ($2.25\times 10^7$ complex radial grid elements on $N_r=448$), and the expanded $l_{\max}=4,L_{\max}=6$ basis contains $N_{\mathrm{chan}}=293$ channels ($5.88\times 10^7$ complex grid elements).
+
+\subsection{Elliptical laser pulse and velocity-gauge operator decomposition}
+
+We drive helium at $\lambda=400\,\mathrm{nm}$ ($\omega=0.11390838\,\mathrm{a.u.}$, $\hbar\omega=3.100\,\mathrm{eV}$, optical period $T_0=55.160\,\mathrm{a.u.}=1.334\,\mathrm{fs}$) and constant peak intensity $I=E_0^2=0.90\times 10^{15}\,\mathrm{W/cm^2}$ ($E_0=0.160141\,\mathrm{a.u.}$, ponderomotive energy $U_p=E_0^2/(4\omega^2)=13.446\,\mathrm{eV}$), defined via the zero-displacement vector potential
+\begin{equation}
+\bm{A}(t)=-\frac{E_0}{\omega\sqrt{1+\varepsilon^2}}\,f(t)\bigl[\sin(\omega t)\,\hat{\bm{x}}-\varepsilon\cos(\omega t)\,\hat{\bm{y}}\bigr],
+\label{eq:sm_vecpot}
+\end{equation}
+with smooth eight-cycle envelope $f(t)=\sin^2(\pi t/T_p)$ ($T_p=8T_0=441.28\,\mathrm{a.u.}$) and exact electric field $\bm{E}(t)=-\partial_t\bm{A}(t)$. Because $\bm{A}(0)=\bm{A}(T_p)=\bm{0}$, the pulse carries zero net dc area; numerically, across all eleven ellipticities in our scan, $\max(|\int_0^{T_p}E_x\,dt|,|\int_0^{T_p}E_y\,dt|)\le 8.34\times 10^{-11}\,\mathrm{a.u.}$, and the fundamental driver helicity at $\varepsilon=0.20$ matches the analytical value $S_3/S_0=2\varepsilon/(1+\varepsilon^2)=+0.3846153846$ to ten significant digits ($+0.3846153846$).
+
+In the velocity gauge (after eliminating the spatially uniform $\bm{A}^2(t)$ phase), the two-electron TDSE reads
+\begin{equation}
+i\frac{\partial\Psi}{\partial t}=\left[H_0+H_{\mathrm{int}}(t)\right]\Psi,\qquad
+H_0=\sum_{j=1}^2\left(-\frac{1}{2}\nabla_j^2-\frac{Z}{r_j}\right)+V_{ee}(\bm{r}_1,\bm{r}_2),
+\label{eq:sm_tdse}
+\end{equation}
+with $Z=2$ and multipole-expanded Coulomb repulsion $V_{ee}=\sum_{k=0}^{K_{\max}}(r_<^k/r_>^{k+1})P_k(\hat{\bm{r}}_1\cdot\hat{\bm{r}}_2)$. Acting on the reduced radial amplitudes $\bm{\phi}(r_1,r_2,t)$, the velocity-gauge interaction $H_{\mathrm{int}}(t)=\bm{A}(t)\cdot(\bm{p}_1+\bm{p}_2)$ decomposes cleanly into radial advection and $1/r_j$ angular mixing~\cite{Muller1999LP,Bauer2006CPC}:
+\begin{equation}
+H_{\mathrm{int}}(t)=\sum_{j=1}^2 \bm{A}(t)\cdot\left(-i\hat{\bm{r}}_j\frac{\partial}{\partial r_j}+\frac{i}{2r_j}\bigl[\bm{\ell}_j^2,\hat{\bm{r}}_j\bigr]\right).
+\label{eq:sm_hint}
+\end{equation}
+Expressing the instantaneous vector potential in polar form $\bm{A}(t)=A(t)\hat{\bm{n}}_A(t)$ with $\hat{\bm{n}}_A(t)=\cos\theta_A(t)\hat{\bm{x}}+\sin\theta_A(t)\hat{\bm{y}}$, exact rotational covariance around the $z$ axis yields
+\begin{equation}
+\hat{\bm{n}}_A(t)\cdot\hat{\bm{r}}_j = e^{-i\theta_A(t)L_z}\,\hat{x}_j\,e^{+i\theta_A(t)L_z}.
+\label{eq:sm_rotcov}
+\end{equation}
+Because $\hat{x}_j$ acts exclusively on electron $j$, it conserves the angular momentum $l_{3-j}$ of the spectator electron. Diagonalizing the real symmetric matrix $\hat{x}_j$ once at $t=0$ within each fixed-$l_{3-j}$ block allows exact unitary propagation of the radial advection term at arbitrary instantaneous field angle $\theta_A(t)$ using simple diagonal phase rotations $e^{\pm iM_L\theta_A(t)}$ paired with fourth-order unitary radial transport along $r_1$ and $r_2$.
+
+Time propagation uses a second-order symmetric Strang splitting combining: (i) unitary radial kinetic sweeps with fourth-order spatial accuracy and Kato nuclear-cusp boundary treatment on a uniform grid ($N_r=448$, $\Delta r=0.16\,\mathrm{a.u.}$, $r_{\max}=71.68\,\mathrm{a.u.}$); (ii) exact unitary radial advection via Eq.~(\ref{eq:sm_rotcov}); (iii) short-time polynomial exponential propagation of the Hermitian $1/r_j$ angular coupling and multipole $V_{ee}$ operator, exploiting the $SO(3)$ scalar invariance of $V_{ee}$ so that all magnetic sublevels $(L,M_L)$ of the same parity share compact $M_L$-independent multipole blocks; and (iv) a smooth quartic complex absorbing potential ($W(r)=-iV_{\max}[(r-r_{\mathrm{abs}})/w_{\mathrm{abs}}]^4$ with $w_{\mathrm{abs}}=28.0\,\mathrm{a.u.}$ and $V_{\max}=6.0\,\mathrm{a.u.}$) removing outgoing continuum flux without reflection. Imaginary-time relaxation in the compact $L=M_L=0$ subspace yields the correlated $1s^2$ ground-state energy $E_0=-2.906732\,\mathrm{Ha}$ ($l_{\max}=3$) and $-2.906984\,\mathrm{Ha}$ ($l_{\max}=4$), within $3\,\mathrm{mHa}$ of the exact nonrelativistic Pekeris limit ($-2.903724\,\mathrm{Ha}$)~\cite{Pekeris1958PR}.
+
+\subsection{Ehrenfest dipole-acceleration harmonic observables}
+
+Radiated harmonic spectra and polarization states are extracted from the expectation value of the two-electron Ehrenfest dipole acceleration,
+\begin{equation}
+\bm{a}(t)=-\left\langle\Psi(t)\left|\sum_{j=1}^2\frac{Z\bm{r}_j}{r_j^3}\right|\Psi(t)\right\rangle-2\bm{E}(t),
+\label{eq:sm_ehrenfest}
+\end{equation}
+because the $r_j^{-2}$ nuclear weighting localizes the dipole acceleration near the core and eliminates absorber-boundary artifacts that contaminate dipole-length spectra at the $10^{-11}$ DER level (quantified explicitly in Sec.~\ref{sec:sm_conv}).
+
+% =============================================================================
+\section{Exact Symmetry, Unitarity, and Independent Cross-Algorithm Verification Suite}
+\label{sec:sm_verif}
+% =============================================================================
+
+Because this 6D velocity-gauge two-electron propagator has not been reported previously, we verify every mathematical invariant, operator block, and interelectronic multipole coupling through a seven-test verification suite summarized in Table~\ref{tab:sm_verif}. Tests~1--5 establish machine-precision $SO(3)$ rotational equivalence between full-6D planar ($\varepsilon=0$) and axisymmetric $z$-polarized propagation ($1.92\times 10^{-14}$; $7.99\times 10^{-15}$ on ARMv8+SVE production compute nodes), exact elliptical chirality mirror symmetry ($\varepsilon\leftrightarrow -\varepsilon$, $1.10\times 10^{-14}$), exact norm conservation without absorber ($3.13\times 10^{-13}$), singlet exchange symmetry ($1.20\times 10^{-15}$), and distributed multi-rank equivalence ($1.50\times 10^{-14}$). Test~6 confirms independent cross-code agreement of uncorrelated ($V_{ee}=0$) 6D propagation against an independent 3D single-electron elliptical solver~\cite{Bauer2006CPC} at $\varepsilon=0.35$ and $\mathrm{CEP}=0.3$ to $8.50\times 10^{-10}$ in Ehrenfest acceleration.
+
+Most stringently, Test~7 performs a completely independent cross-algorithm 6D benchmark with \emph{full interelectronic Coulomb repulsion} ($V_{ee}=1$) under strong elliptical driving ($\varepsilon=0.35$, $\mathrm{CEP}=0.25$). The reference Python solver works in the uncoupled $|l_1 m_1\rangle|l_2 m_2\rangle$ product basis without bipolar harmonic coupling, Clebsch--Gordan/Wigner algebra, $z$-reflection pruning, rotational covariance Eq.~(\ref{eq:sm_rotcov}), or Strang splitting: all angular dipole and multipole $P_k(\hat{\bm{r}}_1\cdot\hat{\bm{r}}_2)$ matrices ($k=0\text{--}4$) are computed directly by 2D Gauss--Legendre $\times$ Fourier quadrature of spherical harmonics on the sphere, the ground state is obtained by exact matrix diagonalization, and the full 6D velocity-gauge Hamiltonian is propagated with explicit fourth-order Runge--Kutta (RK4). Across both $l_{\max}=1,L_{\max}=2$ ($\dim=1600$, $k=0\text{--}2$) and $l_{\max}=2,L_{\max}=4$ ($\dim=8100$, $k=0\text{--}4$), the production C++ Strang propagator matches the independent uncoupled 6D RK4 solver to $10^{-10}\text{--}10^{-9}$ in ground-state energy and $(0.9\text{--}7.5)\times 10^{-6}$ in relative time-resolved dipole and acceleration, while verifying zero population in $z$-reflection-forbidden channels ($\le 3.01\times 10^{-33}$) and quantitative agreement even when strong driving excites unnatural-parity states such as $2p^2\,{}^1P^e$ ($L=1,M_L=0$) to population $2.52\times 10^{-4}$.
+
+\begin{table}[tbp]
+\caption{Seven-test verification suite for the full-dimensional 6D velocity-gauge two-electron TDSE solver. Tests 1--5 use helium ($Z=2$, $l_{\max}=2,L_{\max}=4,N_r=48,\Delta r=0.25\,\mathrm{a.u.},\omega=0.45,E_0=0.30,1.5\,\mathrm{cycles}$, absorber off to test exact unitarity); Test 6 benchmarks $V_{ee}=0$ ($Z=1,N_r=64,\varepsilon=0.35,\mathrm{CEP}=0.3$) against an independent 3D single-electron elliptical solver~\cite{Bauer2006CPC}; Test 7 benchmarks \emph{full interacting} 6D helium ($V_{ee}=1,\varepsilon=0.35,\mathrm{CEP}=0.25,E_0=0.40,N_r=10,\Delta r=0.40\,\mathrm{a.u.}$) against an independent uncoupled-basis 6D RK4 reference solver using direct 2D spherical quadrature.}
+\label{tab:sm_verif}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{clll}
+\# & Physical / Mathematical Invariant & Metric & Residual \\
+\hline
+1 & 6D $SO(3)$ rotation invariance ($\varepsilon=0$: $xy$-plane vs $z$-axis) & $\max|d_x-d_z|$, $\max|a_x-a_z|$ & $1.12\times 10^{-14}$, $1.92\times 10^{-14}$ \\
+  & Same test on ARMv8+SVE compute nodes ($N_r=64$) & $\max|a_x-a_z|$, $\max|a_y|$ & $7.99\times 10^{-15}$, $2.22\times 10^{-15}$ \\
+  & Zero transverse leakage at $\varepsilon=0$ & $\max|d_y|$, $\max|a_y|$ & $5.69\times 10^{-15}$, $1.37\times 10^{-14}$ \\
+2 & Chirality mirror symmetry ($\varepsilon=+0.35$ vs $-0.35$) & $\max|d_x^+-d_x^-|$, $\max|d_y^++d_y^-|$ & $7.25\times 10^{-15}$, $1.10\times 10^{-14}$ \\
+3 & Exact norm conservation (unitarity without absorber) & $\max_t|N(t)-1|$ & $3.13\times 10^{-13}$ \\
+  & Singlet spatial exchange symmetry [Eq.~(\ref{eq:sm_exch})] & Exchange residual & $1.20\times 10^{-15}$ \\
+4 & Single- vs two-transpose radial equivalence & $\max|\Delta\bm{a}|$ & $3.50\times 10^{-15}$ \\
+  & Multi-rank distributed vs serial propagation & $\max|\Delta\bm{a}|$ & $1.50\times 10^{-14}$ \\
+5 & Compact $L=0$ ground-state checkpoint expansion to 6D & $\max|\Delta\bm{a}|$ & $1.62\times 10^{-14}$ \\
+6 & Cross-code 6D ($V_{ee}=0$) vs doubled 3D 1e ($\varepsilon=0.35$) & $|\Delta E_0|$, $|\Delta\bm{E}(t)|$ & $1.44\times 10^{-15}$, $1.04\times 10^{-17}$ \\
+  & Cross-code relative dipole and acceleration match & Rel.\ $\Delta d_{x,y}$, Rel.\ $\Delta a_{x,y}$ & $2.57\times 10^{-9}$, $8.50\times 10^{-10}$ \\
+7 & Full 6D ($V_{ee}=1,\varepsilon=0.35$) vs uncoupled RK4 ($l_{\max}=1,k\le 2$) & $|\Delta E_0|$, forbidden $z$-parity & $2.80\times 10^{-10}$, $2.20\times 10^{-32}$ \\
+  & Same ($l_{\max}=1$, $\dim=1600$): relative dipole \& accel. & Rel.\ $\Delta d_{x,y}$, Rel.\ $\Delta a_{x,y}$ & $(2.19,5.91)\times 10^{-6}$, $(6.21,3.49)\times 10^{-6}$ \\
+  & Full 6D ($V_{ee}=1,\varepsilon=0.35$) vs uncoupled RK4 ($l_{\max}=2,k\le 4$) & $|\Delta E_0|$, forbidden $z$-parity & $1.52\times 10^{-9}$, $3.01\times 10^{-33}$ \\
+  & Same ($l_{\max}=2$, $\dim=8100$): relative dipole \& accel. & Rel.\ $\Delta d_{x,y}$, Rel.\ $\Delta a_{x,y}$ & $(0.89,3.04)\times 10^{-6}$, $(6.87,7.54)\times 10^{-6}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+% =============================================================================
+\section{Necessity of the Velocity Gauge in Truncated 6D Elliptical Bases}
+\label{sec:sm_gauge}
+% =============================================================================
+
+In an infinite partial-wave basis, Cartesian position operators commute exactly, $[\hat{x}_j,\hat{y}_j]=0$. When truncated to $l_j\le l_{\max}$, however, the projected direction-cosine matrices fail to commute on the highest retained shell $l_j=l_{\max}$:
+\begin{equation}
+\bigl[\hat{x}_{j,\mathrm{trunc}},\hat{y}_{j,\mathrm{trunc}}\bigr]\neq 0 \quad\text{at }l_j=l_{\max}.
+\label{eq:sm_comm}
+\end{equation}
+In the length gauge, $H_{\mathrm{int}}^{(L)}(t)=\sum_{j=1}^2 r_j[\hat{x}_j E_x(t)+\hat{y}_j E_y(t)]$ multiplies this boundary commutator by $r_j^2$ whenever $\bm{E}(t)$ rotates continuously in the $xy$ plane ($\varepsilon\neq 0$). Because quiver and excursion radii reach $r_j\sim E_0/\omega^2\approx 12\text{--}30\,\mathrm{a.u.}$, the $r_j^2$ prefactor injects spurious high-frequency angular torque of order $10^2\text{--}10^3$ times larger than at the atomic core~\cite{Cormier1996JPB,Muller1999LP}. By contrast, in the velocity gauge of Eq.~(\ref{eq:sm_hint}), the radial advection operator is radially bounded (independent of $r_j$) and the angular coupling decays as $1/r_j$, suppressing large-$r$ angular-truncation defects.
+
+Figure~\ref{fig:sm_gauge_nyquist}(a) provides a direct 6D proof on the exact production helium grid ($112$ channels, $l_{\max}=3,L_{\max}=4,N_r=448,\Delta r=0.16\,\mathrm{a.u.}$). Whereas linear length-gauge propagation ($\varepsilon=0$, dashed amber curve) reproduces the general spectral profile with a slightly elevated floor ($1.53\times 10^{-15}$), introducing even moderate ellipticity ($\varepsilon=0.20$, solid red curve) triggers a catastrophic five-order-of-magnitude unphysical blow-up across the $100\text{--}155\,\mathrm{eV}$ DER band (integrated power jumps upward from $1.76\times 10^{-6}$ to $1.36\times 10^{-1}$, with high-energy floor $3.84\times 10^{-12}$). On the exact same 6D angular basis, our unitary velocity-gauge formulation (navy and teal curves) eliminates this rotational artifact completely: the $100\text{--}155\,\mathrm{eV}$ DER yield drops cleanly from $5.92\times 10^{-7}$ at $\varepsilon=0$ to $4.74\times 10^{-8}$ at $\varepsilon=0.20$, with a high-energy floor of $1.93\times 10^{-17}$---a factor of $2.0\times 10^5$ cleaner than the length gauge (Table~\ref{tab:sm_conv}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/figS1_gauge_and_nyquist.pdf}
+\caption{Validation of gauge choice, time-step stability, angular basis sensitivity, and Ehrenfest observable extraction. (a)~Identical-grid 6D helium spectra ($112$ channels, $l_{\max}=3,L_{\max}=4$) comparing length and velocity gauges at $\varepsilon=0.00$ and $0.20$: length gauge suffers an unphysical five-order-of-magnitude blow-up across $100\text{--}155\,\mathrm{eV}$ at $\varepsilon=0.20$, whereas velocity gauge cleanly resolves DER down to $1.9\times 10^{-17}$. (b)~Centrifugal Nyquist time-step lock ($N_r=512,\Delta r=0.16\,\mathrm{a.u.}$): violating $\Delta t\,\omega_{\mathrm{cent}}<\pi$ ($3.91>\pi$ at $l_{\max}=4,\Delta t=0.010$; $5.86>\pi$ at $l_{\max}=5,\Delta t=0.010$) raises an aliasing floor at $10^{-10}\text{--}10^{-9}$, which drops by a factor of $6.7\times 10^5$ to $2.6\times 10^{-16}$ at $\Delta t=0.005$ ($1.95<\pi$) while keeping SER yields within $2.1\%$. (c)~Basis-sensitivity check comparing $112$ channels ($l_{\max}=3,\Delta t=0.010$) and $293$ channels ($l_{\max}=4,\Delta t=0.005$) at $\varepsilon=0.00$ and $0.20$. (d)~Ehrenfest dipole acceleration $|\tilde{\mathbf{a}}|^2$ versus dipole-length $\Omega^4|\tilde{\mathbf{d}}|^2$ at $\varepsilon=0.20$, showing SER agreement ($\lesssim 75\,\mathrm{eV}$) and absorber-boundary leakage in $\Omega^4|\tilde{\mathbf{d}}|^2$ above $100\,\mathrm{eV}$. Shaded bands and vertical lines mark the SER ($67.2\,\mathrm{eV}$) and $\mathrm{He}^+$ ($97.0\,\mathrm{eV}$) cutoffs.}
+\label{fig:sm_gauge_nyquist}
+\end{figure}
+
+% =============================================================================
+\section{Centrifugal Nyquist Stability, Basis Sensitivity, and Control Offsets}
+\label{sec:sm_conv}
+% =============================================================================
+
+\subsection{Centrifugal Nyquist time-step criterion}
+
+On a uniform radial grid with spacing $\Delta r$, the highest centrifugal barrier frequency occurs at the innermost grid point $r_1=\Delta r$ in the highest angular shell $l_{\max}$:
+\begin{equation}
+\omega_{\mathrm{cent}}=\frac{l_{\max}(l_{\max}+1)}{2\Delta r^2}.
+\label{eq:sm_nyquist}
+\end{equation}
+In split-operator velocity-gauge propagation, avoiding high-frequency spectral aliasing from the centrifugal-potential splitting requires the Nyquist phase lock $\Delta t\,\omega_{\mathrm{cent}}<\pi$. To prove this criterion explicitly, we performed a systematic linear-polarization ($N_r=512,\Delta r=0.16\,\mathrm{a.u.}$) step-size and angular-basis sweep across $l_{\max}=3$ ($27$ channels), $l_{\max}=4$ ($52$ channels), and $l_{\max}=5$ ($88$ channels), summarized in Fig.~\ref{fig:sm_gauge_nyquist}(b) and Table~\ref{tab:sm_conv}.
+
+\begin{table}[tbp]
+\caption{Gauge, centrifugal Nyquist time-step, and angular basis-sensitivity benchmarks at $\lambda=400\,\mathrm{nm}$, $I=0.90\times 10^{15}\,\mathrm{W/cm^2}$, $\Delta r=0.16\,\mathrm{a.u.}$ Here $\Delta t\,\omega_{\mathrm{cent}}$ tests Eq.~(\ref{eq:sm_nyquist}); raw SER ($55\text{--}75\,\mathrm{eV}$), DER ($100\text{--}155\,\mathrm{eV}$), and high-energy floor ($180\text{--}260\,\mathrm{eV}$) values are in atomic units.}
+\label{tab:sm_conv}
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{lccccccccc}
+Configuration & $N_{\mathrm{ch}}$ & $l_{\max}/L_{\max}$ & $\Delta t$ & $\Delta t\,\omega_{\mathrm{cent}}$ & $\varepsilon$ & Exch.\ res. & SER & DER & Floor \\
+\hline
+6D Length ($N_r=448$) & 112 & 3/4 & 0.010 & 2.34 & 0.00 & $1.7\times 10^{-15}$ & $2.85\times 10^{0}$ & $1.76\times 10^{-6}$ & $1.53\times 10^{-15}$ \\
+6D Length ($N_r=448$) & 112 & 3/4 & 0.010 & 2.34 & 0.20 & $1.9\times 10^{-15}$ & $7.89\times 10^{-1}$ & $\mathbf{1.36\times 10^{-1}}$ & $\mathbf{3.84\times 10^{-12}}$ \\
+\hline
+6D Vel.\ (primary) & 112 & 3/4 & 0.010 & 2.34 & 0.00 & $1.7\times 10^{-8}$ & $4.73\times 10^{-1}$ & $5.92\times 10^{-7}$ & $1.53\times 10^{-16}$ \\
+6D Vel.\ (primary) & 112 & 3/4 & 0.010 & 2.34 & 0.20 & $2.6\times 10^{-8}$ & $1.29\times 10^{-1}$ & $4.74\times 10^{-8}$ & $1.93\times 10^{-17}$ \\
+6D Vel.\ (293-ch) & 293 & 4/6 & 0.005 & 1.95 & 0.00 & $5.5\times 10^{-15}$ & $4.20\times 10^{-1}$ & $9.14\times 10^{-7}$ & $3.90\times 10^{-16}$ \\
+6D Vel.\ (293-ch) & 293 & 4/6 & 0.005 & 1.95 & 0.20 & $6.7\times 10^{-15}$ & $3.95\times 10^{-2}$ & $8.23\times 10^{-9}$ & $5.81\times 10^{-18}$ \\
+\hline
+Lin.-$z$ Vel.\ ($N_r=512$) & 27 & 3/4 & 0.010 & 2.34 & 0.00 & $2.2\times 10^{-8}$ & $4.67\times 10^{-1}$ & $1.16\times 10^{-11}$\footnotemark[1] & $2.67\times 10^{-16}$ \\
+Lin.-$z$ Vel.\ ($N_r=512$) & 52 & 4/6 & 0.010 & $3.91>\pi$ & 0.00 & $3.5\times 10^{-10}$ & $4.10\times 10^{-1}$ & $1.97\times 10^{-10}$\footnotemark[1] & $1.77\times 10^{-10}$ \\
+Lin.-$z$ Vel.\ ($N_r=512$) & 52 & 4/6 & 0.005 & $1.95<\pi$ & 0.00 & $5.6\times 10^{-15}$ & $4.10\times 10^{-1}$ & $6.56\times 10^{-12}$\footnotemark[1] & $2.63\times 10^{-16}$ \\
+Lin.-$z$ Vel.\ ($N_r=512$) & 88 & 5/8 & 0.010 & $5.86>\pi$ & 0.00 & $5.6\times 10^{-9}$ & $2.19\times 10^{-1}$ & $3.22\times 10^{-9}$\footnotemark[1] & $2.22\times 10^{-9}$ \\
+\end{tabular}
+\end{ruledtabular}
+\footnotetext[1]{Median spectral power in $125\text{--}155\,\mathrm{eV}$ for direct comparison against the $180\text{--}260\,\mathrm{eV}$ floor.}
+\end{table}
+
+At $l_{\max}=3$ ($\Delta t=0.010$), $\Delta t\,\omega_{\mathrm{cent}}=2.34<\pi$ and the high-energy floor is $2.67\times 10^{-16}$. At $l_{\max}=4$ with $\Delta t=0.010$, $\Delta t\,\omega_{\mathrm{cent}}=3.91>\pi$ violates Nyquist, elevating the high-energy floor to $1.77\times 10^{-10}$ (and $2.22\times 10^{-9}$ at $l_{\max}=5$ where $5.86>\pi$). Halving the time step at fixed $l_{\max}=4$ to $\Delta t=0.005$ restores $\Delta t\,\omega_{\mathrm{cent}}=1.95<\pi$, dropping the raw high-energy floor by a factor of $6.7\times 10^5$ down to $2.63\times 10^{-16}$ (and the $80\text{--}110\omega$ harmonic-bin floor by a factor of $2.46\times 10^4$) while lowering the exchange residual to $5.55\times 10^{-15}$. Crucially, isolating $\Delta t=0.010\to 0.005$ at fixed $l_{\max}=4$ changes individual SER-to-low-DER harmonic yields (H13--H35) by at most $2.07\%$, with the H19 yield ratio equal to $0.9994$ ($0.06\%$ difference). Both our primary 112-channel 6D scan ($\Delta t=0.010$: $2.34<\pi$) and our expanded 293-channel 6D benchmark ($\Delta t=0.005$: $1.95<\pi$) strictly obey Eq.~(\ref{eq:sm_nyquist}).
+
+\subsection{Transparent angular basis-sensitivity and Ehrenfest checks}
+
+Figure~\ref{fig:sm_gauge_nyquist}(c) compares the full 6D spectra of the 112-channel ($l_{\max}=3,L_{\max}=4$) and 293-channel ($l_{\max}=4,L_{\max}=6$) bases at $\varepsilon=0.00$ and $0.20$. Three conclusions follow transparently:
+\begin{enumerate}
+\item \emph{Robustness of the cooperative ellipticity law:} Expanding from $112$ to $293$ channels preserves the correlated DER spectral envelope across $15$ orders of magnitude (the peak-normalized $125\text{--}155\,\mathrm{eV}$ median at $\varepsilon=0$ agrees within $1.4\%$) and confirms and slightly steepens the band-integrated cooperative DER suppression at $\varepsilon=0.20$ ($125\text{--}155\,\mathrm{eV}$ drops by a factor of $21.5$, $\alpha_{\mathrm{eff}}=76.7$, $\varepsilon_{1/2}=0.095$; $95\text{--}155\,\mathrm{eV}$ drops by a factor of $35.5$, $\alpha_{\mathrm{eff}}=89.2$, $\varepsilon_{1/2}=0.088$).
+\item \emph{Sensitivity of individual interference-modulated harmonics:} Because the velocity-gauge angular-momentum scale $A_0 r_{\mathrm{exc}}\sim 17\text{--}28$ exceeds $l_{\max}=4$, individual harmonics near destructive interference dips still shift between $l_{\max}=3$ and $l_{\max}=4$ (for example, at $\varepsilon=0.20$, H19 shifts from $\beta_{112}=42.2, S_3/S_0=+0.78$ to $\beta_{293}=105.8, S_3/S_0=-0.29$, and H49 shifts from $S_3/S_0=+0.65$ to $-0.44$). Because our fixed-$l_{\max}=4$ time-step check proved that $\Delta t=0.010\to 0.005$ alters H19 by $<0.1\%$, $>99\%$ of this single-harmonic shift arises from angular truncation rather than time-step error. Accordingly, we characterize the 293-channel run strictly as an expanded $l_{\max}=4$ basis-sensitivity check rather than a fully converged single-harmonic limit.
+\item \emph{Finite-pulse classical cutoffs and higher-intensity outlook:} Integrating classical return trajectories directly on the actual eight-cycle $\sin^2$ vector potential Eq.~(\ref{eq:sm_vecpot}) lowers the classical cutoffs slightly below the monochromatic continuous-wave (CW) limits because multi-cycle $1+2$ and $1+3$ trajectories span $1.1\text{--}1.7$ optical cycles across the pulse envelope:
+\begin{align}
+E_{c,\mathrm{SER}}^{(8\mathrm{cyc})}&=66.54\,\mathrm{eV}\ (21.47\omega) \quad[\text{CW: }67.21\,\mathrm{eV}\ (21.68\omega)],\nonumber\\
+E_{c,1+2}^{(8\mathrm{cyc})}&=141.77\,\mathrm{eV}\ (45.74\omega) \quad[\text{CW: }142.20\,\mathrm{eV}\ (45.88\omega)],\nonumber\\
+E_{c,1+3}^{(8\mathrm{cyc})}&=150.59\,\mathrm{eV}\ (48.58\omega) \quad[\text{CW: }153.63\,\mathrm{eV}\ (49.56\omega)].
+\end{align}
+Thus, at $0.90\times 10^{15}\,\mathrm{W/cm^2}$, H49 ($151.9\,\mathrm{eV}$) lies just beyond the finite-pulse $1+3$ caustic cutoff. Quantitative harmonic-by-harmonic overlay with experimental measurements at $I=2.25\times 10^{15}\,\mathrm{W/cm^2}$~\cite{Wang2026NatPhot} will therefore benefit from higher angular truncation ($l_{\max}\ge 5\text{--}6$) paired with Nyquist-locked time steps ($\Delta t\le 0.003\,\mathrm{a.u.}$).
+\end{enumerate}
+
+Figure~\ref{fig:sm_gauge_nyquist}(d) verifies the Ehrenfest relation comparing the dipole-acceleration spectrum $|\tilde{\bm{a}}(\Omega)|^2$ against the transformed dipole-length spectrum $\Omega^4|\tilde{\bm{d}}(\Omega)|^2$ at $\varepsilon=0.20$ for both the 112-channel and 293-channel calculations. Across the primary SER region ($\hbar\Omega\lesssim 75\,\mathrm{eV}$), the two forms agree closely (e.g., at H15 in the 293-channel run, the dipole-to-acceleration integrated yield ratio is $1.029$ and circularities match at $S_3/S_0=+0.716$ versus $+0.731$). Above $100\,\mathrm{eV}$, however, $\Omega^4|\tilde{\bm{d}}(\Omega)|^2$ exceeds $|\tilde{\bm{a}}(\Omega)|^2$ by two to three orders of magnitude because absorbing boundary flux and finite-window endpoints are amplified by $\Omega^4$ when weighted by $r_j$. Evaluating spectra via Ehrenfest acceleration Eq.~(\ref{eq:sm_ehrenfest}) eliminates this continuum-boundary background and resolves $15\text{--}17$ orders of magnitude cleanly down to $10^{-17}$.
+
+\subsection{Monopole-only (\texorpdfstring{$K_{\max}=0$}{Kmax=0}) ground-state offsets and post-processing sensitivity}
+
+To ensure that our $K_{\max}=0$ multipole dissection is interpreted with complete rigor, Table~\ref{tab:sm_kmax0} documents all same-basis ($112$-channel) ground-state, threshold, and linear ionization offsets induced by removing $k\ge 1$ angular electron-electron repulsion. Diagonalizing the exact one-electron $\mathrm{He}^+$ Hamiltonian on the identical $N_r=448,\Delta r=0.16\,\mathrm{a.u.}$ radial grid gives $E(\mathrm{He}^+)=-2.004026\,\mathrm{Ha}$ ($I_{p2}^{\mathrm{grid}}=54.532\,\mathrm{eV}$). Removing $k\ge 1$ multipoles underbinds the neutral ground state by $+0.02556\,\mathrm{Ha}$ ($+0.696\,\mathrm{eV}$), shifting the classical DER cutoffs downward by only $\Delta q_c=-0.23$ harmonic orders while increasing linear ionization loss from $1.962\%$ to $3.268\%$ (factor of $1.67$). Because $K_{\max}=0$ was evaluated strictly within the 112-channel basis, all comparisons between $K_{\max}=0$ and Full 6D in the Main Text and Sec.~\ref{sec:sm_diagnostics} are performed strictly within the identical 112-channel basis.
+
+\begin{table}[tbp]
+\caption{Exact same-grid ground-state energies, ionization thresholds, classical $1+2$ cutoffs, and linear ($\varepsilon=0$) total ionization losses across our 6D models ($\Delta r=0.16\,\mathrm{a.u.}$, $N_r=448$, $E(\mathrm{He}^+)=-2.004026\,\mathrm{Ha}$).}
+\label{tab:sm_kmax0}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Model & $N_{\mathrm{ch}}$ & $E_0$ (Ha) & $I_{p1}^{\mathrm{grid}}$ (eV) & $I_0^{\mathrm{grid}}$ (eV) & $q_{c,1+2}^{\mathrm{CW}}$ & $1-N_{\mathrm{fin}}$ ($\varepsilon=0$) \\
+\hline
+112-ch Full ($K_{\max}=6$) & 112 & $-2.906732$ & 24.564 & 79.096 & 45.91 & $1.962\%$ \\
+112-ch $K_{\max}=0$ & 112 & $-2.881170$ & 23.868 & 78.401 & 45.68 & $3.268\%$ \\
+293-ch Full ($K_{\max}=8$) & 293 & $-2.906984$ & 24.571 & 79.103 & 45.91 & $2.363\%$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+We also verified sensitivity to Fourier windowing (Hann versus $\sin^4$ window), harmonic integration half-width ($\Delta q=\pm 0.35,\pm 0.45,\pm 0.50$), and Gaussian fitting range ($\varepsilon\le 0.15, 0.20, 0.30$ as well as quartic fits $\ln R_q=-\beta_q\varepsilon^2-\gamma_q\varepsilon^4$). Across all clean SER and DER harmonics, the extracted decay rates $\alpha_q$ and half-widths $\varepsilon_{1/2}$ vary by less than $4\text{--}6\%$, leaving the factor-of-two jump ($\alpha_{\mathrm{DER}}/\alpha_{\mathrm{SER}}\approx 2.1$) and $1/\sqrt{2}$ narrowing completely invariant.
+
+% =============================================================================
+\section{Harmonic-Resolved Curvature, Linear Transverse Response, and Stokes Diagnostics}
+\label{sec:sm_diagnostics}
+% =============================================================================
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/figS2_mainelliptical_diagnostics.pdf}
+\caption{Harmonic-resolved ellipticity and polarization diagnostics across $q=13\text{--}51$ ($400\,\mathrm{nm}$, $0.90\times 10^{15}\,\mathrm{W/cm^2}$, $\sin^4$ window, $\Delta q=\pm 0.50$). (a)~Map of $\log_{10}R_q(\varepsilon)$ for the 11-point 112-channel scan with overlaid half-widths $\varepsilon_{1/2}(q)$ (filled cyan circles: clean harmonics; open circles: $\varepsilon=0$ dips with odd-to-even contrast $<0.5$); hatched cells withhold $\mathrm{SNR}<10$. Vertical lines mark He SER ($21.7\omega$), $\mathrm{He}^+$ ($31.3\omega$), and eight-cycle finite-pulse $1+2$ ($45.7\omega$) and $1+3$ ($48.6\omega$) cutoffs. (b)~Curvature $\beta_q$ comparing 112-channel fits ($\varepsilon\le 0.15$), $\varepsilon=0.20$ secants, same-basis 112-channel $K_{\max}=0$ controls (H33: $40.4\to 81.0$; H35: $39.1\to 67.6$), and the 293-channel $l_{\max}=4$ check; bottom diamonds mark $\varepsilon=0$ dips. (c)~Magnitude $|\overline{\chi}_q|$ ($\varepsilon=0.05$ and Richardson $\varepsilon\to 0$) and phase $\arg(\overline{\chi}_q)$ (right axis) of Eq.~(\ref{eq:sm_chi}); the H37 peak ($6.77$) reflects a small-denominator $\varepsilon=0$ dip (contrast $0.09$). (d)~Signed Stokes circularity $S_3/S_0$ at $\varepsilon=0.20$ comparing 112-channel Full, same-basis $K_{\max}=0$ (H43: $+0.88\to+0.05$), and 293-channel check (H49: $+0.65$ vs $-0.44$); dotted line marks driver helicity ($+0.385$).}
+\label{fig:sm_diagnostics}
+\end{figure}
+
+To extract polarization-resolved signatures of correlated two-electron recollision beyond total yield curves, we analyze the complex Fourier-transformed dipole acceleration $\bm{A}(\Omega;\varepsilon)=\int_0^{T_p}w(t)[-\bm{a}(t;\varepsilon)]e^{+i\Omega t}\,dt$ with a smooth $\sin^4(\pi t/T_p)$ window identical across all ellipticities. Over each odd-harmonic bin $B_q=[(q-\tfrac{1}{2})\omega,(q+\tfrac{1}{2})\omega]$, we form the $2\times 2$ spectral coherency matrix
+\begin{equation}
+J_{ij}(q;\varepsilon)=\int_{B_q}A_i^*(\Omega;\varepsilon)A_j(\Omega;\varepsilon)\,d\Omega,\qquad i,j\in\{x,y\},
+\label{eq:sm_coherency}
+\end{equation}
+from which the integrated harmonic yield $Y_q(\varepsilon)=J_{xx}+J_{yy}$, relative yield $R_q(\varepsilon)=Y_q(\varepsilon)/Y_q(0)$, normalized Stokes parameters, and degree of polarization follow directly:
+\begin{align}
+S_0&=J_{xx}+J_{yy},\qquad S_1=J_{xx}-J_{yy},\qquad S_2=2\,\mathrm{Re}\,J_{xy},\qquad S_3=2\,\mathrm{Im}\,J_{xy},\label{eq:sm_stokes}\\
+P_q&=\frac{\sqrt{S_1^2+S_2^2+S_3^2}}{S_0},\qquad \ln R_q(\varepsilon)=-\beta_q\varepsilon^2-\gamma_q\varepsilon^4+O(\varepsilon^6).\label{eq:sm_beta}
+\end{align}
+Expanding the harmonic field to first order in $\varepsilon$ near linear polarization, $A_x(\Omega;\varepsilon)=A_x^{(0)}(\Omega)+O(\varepsilon^2)$ and $A_y(\Omega;\varepsilon)=\varepsilon A_y^{(1)}(\Omega)+O(\varepsilon^3)$, defines the complex bin-averaged linear transverse response
+\begin{equation}
+\overline{\chi}_q\equiv\frac{\int_{B_q}A_x^{(0)*}(\Omega)A_y^{(1)}(\Omega)\,d\Omega}{\int_{B_q}|A_x^{(0)}(\Omega)|^2\,d\Omega},
+\label{eq:sm_chi}
+\end{equation}
+which governs small-ellipticity polarization rotation and circularity via $S_2/S_0=2\varepsilon\,\mathrm{Re}\,\overline{\chi}_q+O(\varepsilon^3)$ and $S_3/S_0=2\varepsilon\,\mathrm{Im}\,\overline{\chi}_q+O(\varepsilon^3)$. Numerically, we evaluate $\overline{\chi}_q$ at $\varepsilon=0.05$ and $\varepsilon=0.10$ and form the Richardson extrapolation $\overline{\chi}_q^{(0)}=\frac{4}{3}\overline{\chi}_q(0.05)-\frac{1}{3}\overline{\chi}_q(0.10)$ to eliminate $O(\varepsilon^2)$ corrections.
+
+Figure~\ref{fig:sm_diagnostics} displays all four diagnostics in strict order across odd harmonics $q=13\text{--}51$:
+\begin{itemize}
+\item \emph{Ellipticity map and half-width step} [Fig.~\ref{fig:sm_diagnostics}(a)]: Excluding noise-floor cells ($\mathrm{SNR}<10$ relative to the $80\text{--}110\omega$ median floor, hatched), the clean half-width $\varepsilon_{1/2}(q)$ exhibits a crisp downward step from $\sim 0.15$ across SER ($q=15\text{--}27$) to $\sim 0.10$ across the entire correlated DER plateau ($q=33\text{--}49$).
+\item \emph{Curvature $\beta_q$ and same-basis lateral-repulsion step} [Fig.~\ref{fig:sm_diagnostics}(b)]: Strictly within the 112-channel basis, activating $k\ge 1$ lateral repulsion ($K_{\max}=0\to\text{Full}$) doubles the $\varepsilon=0.20$ curvature at the onset of the DER shelf (H33: $40.4\to 81.0$; H35: $39.1\to 67.6$), whereas near the DER cutoff (H45--H47) both models converge onto $\beta_q\approx 70$. Bottom diamonds mark harmonics sitting in $\varepsilon=0$ destructive-interference dips (odd-to-even contrast $<0.5$).
+\item \emph{Linear transverse response denominator caution} [Fig.~\ref{fig:sm_diagnostics}(c)]: Because Eq.~(\ref{eq:sm_chi}) divides by the linear intensity $\int_{B_q}|A_x^{(0)}(\Omega)|^2\,d\Omega$, harmonics located in a destructive-interference minimum at $\varepsilon=0$ artificially inflate $|\overline{\chi}_q|$---most visibly at H37 ($|\overline{\chi}_{37}|=6.77$, odd-to-even contrast $0.09$), closely corroborated by the $\varepsilon\to 0$ Richardson extrapolation.
+\item \emph{Signed circularity $S_3/S_0$, lateral scattering, and H49 basis check} [Fig.~\ref{fig:sm_diagnostics}(d)]: Strictly within the 112-channel basis at $\varepsilon=0.20$, turning on $k\ge 1$ lateral repulsion dramatically suppresses circularity at H33 ($+0.81\to -0.02$) and H43 ($+0.88\to +0.05$; at $\varepsilon=0.30$, $+0.96\to +0.13$). Moreover, although H49 ($151.9\,\mathrm{eV}$) retains high signal-to-noise ratio ($\mathrm{SNR}_{S_0}=2.0\times 10^3$ in the 293-channel run), it lies just beyond the finite eight-cycle $1+3$ classical cutoff ($48.58\omega$) and its signed circularity flips between $l_{\max}=3$ ($+0.65$) and $l_{\max}=4$ ($-0.44$). Consequently, isolating a definitive spectroscopic signature of the $1+2\to 1+3$ crossover requires higher driving intensity (widening the $1+3$ window over multiple odd harmonics) and larger angular bases ($l_{\max}\ge 5\text{--}6$).
+\end{itemize}
+
+% =============================================================================
+\section{First-Principles 2D Semiclassical Two-Electron Trajectory Model}
+\label{sec:sm_semiclassical}
+% =============================================================================
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/figS3_semiclassical_yields.pdf}
+\caption{Normalized ellipticity yield curves $Y(\varepsilon)/Y(0)$ from the first-principles 2D semiclassical (SC) two-electron trajectory model at $\lambda=400\,\mathrm{nm}$ and $I=0.90\times 10^{15}\,\mathrm{W/cm^2}$, comparing 1e SER ($\alpha=29.8$), opposite-half-cycle 2e Case~II without ($V_{ee}=0$, $\alpha=72.1$) and with ($V_{ee}=1$, $\alpha=72.9$) mutual repulsion, and same-half-cycle 2e Case~I without ($V_{ee}=0$, $\alpha=86.3$) and with ($V_{ee}=1$, $\alpha=93.4$) mutual repulsion directly against the zero-free-parameter cooperative law $[Y_{\mathrm{SER}}]^2$ and full-6D TDSE harmonics H21 (open blue circles) and DER H35, H43, and H45 (violet triangles/squares and filled magenta diamonds). Corresponding compensating launch velocities $|v_{\perp,j}^{(0)}(\varepsilon)|$ are shown in Fig.~4(a) of the Main Text.}
+\label{fig:sm_semiclassical}
+\end{figure}
+
+To establish transparently why two-electron correlation and simultaneous return generate the cooperative ellipticity law, we construct a first-principles 2D semiclassical model in the constant-intensity monochromatic elliptical field $\bm{E}(t)=(E_0/\sqrt{1+\varepsilon^2})[\cos(\omega t)\hat{\bm{x}}+\varepsilon\sin(\omega t)\hat{\bm{y}}]$ matching Eq.~(\ref{eq:sm_vecpot}).
+
+For a single electron born at phase $\phi_0=\omega t_0$ with zero longitudinal velocity $v_x(t_0)=0$, the longitudinal trajectory $x(\phi)=(E_0/[\omega^2\sqrt{1+\varepsilon^2}])[\cos\phi-\cos\phi_0+(\phi-\phi_0)\sin\phi_0]$ returns to $x(\phi_r)=0$ at return phase $\phi_r$ independent of $\varepsilon$. Requiring simultaneous transverse return $y(\phi_r)=0$ uniquely fixes the initial transverse launch velocity $v_{\perp}^{(0)}(\varepsilon)$ given in Eq.~(2) of the Main Text. Weighting short-trajectory returns ($\phi_0\in[0.18,1.15]$) by the Ammosov-Delone-Krainov (ADK) longitudinal and transverse tunneling factors and three-dimensional wave-packet spreading ($\tau^{-3}$, $\tau=(\phi_r-\phi_0)/\omega$),
+\begin{equation}
+W_{1\mathrm{e}}(\phi_0,\varepsilon)=\frac{1}{\tau^3}\exp\left[-\frac{2(2I_{p1})^{3/2}}{3|\bm{E}(t_0)|}-\frac{\sqrt{2I_{p1}}\,[v_{\perp}^{(0)}(\varepsilon)]^2}{|\bm{E}(t_0)|}\right],
+\label{eq:sm_adk1e}
+\end{equation}
+yields a 1e SER ellipticity curve with $\alpha_{\mathrm{SER}}^{\mathrm{SC}}=29.8$ ($\varepsilon_{1/2}=0.153$), matching both our 6D TDSE SER ($\alpha=30.8,\varepsilon_{1/2}=0.150$) and 3D SAE ($\alpha=33.0,\varepsilon_{1/2}=0.145$) to within $3\%$.
+
+For cooperative DER, two electrons ionized at phases $\phi_1\le\phi_2$ must return simultaneously to the $\mathrm{He}^{2+}$ core at $\phi_r$. We examine both canonical DER return families~\cite{Koval2007PRL,Hansen2016PRA,Wang2026NatPhot}:
+\begin{itemize}
+\item \emph{Case II (opposite half-cycles, $1+2$):} Electron 1 is released near peak 1 ($\phi_1=0.103\,\mathrm{rad}$) and returns on its second crossing at $\phi_r=7.630\,\mathrm{rad}$, meeting electron 2 released on the opposite half-cycle ($\phi_2=3.427\,\mathrm{rad}$) with combined energy $I_{p1}+I_{p2}+E_{k,1}+E_{k,2}=141.9\,\mathrm{eV}$ at $\varepsilon=0$.
+\item \emph{Case I (same half-cycle):} Both electrons are ionized near the same field crest ($\phi_1=0.314\,\mathrm{rad}$, $\phi_2=0.354\,\mathrm{rad}$) and return together at $\phi_r=4.398\,\mathrm{rad}$, reaching $164.3\,\mathrm{eV}$.
+\end{itemize}
+To include mutual electron-electron repulsion explicitly, we integrate the coupled 2D Newton equations of motion
+\begin{equation}
+\ddot{\bm{r}}_1=-\bm{E}(t)+\frac{\lambda_{ee}(\bm{r}_1-\bm{r}_2)}{\left(|\bm{r}_1-\bm{r}_2|^2+a^2\right)^{3/2}},\qquad
+\ddot{\bm{r}}_2=-\bm{E}(t)-\frac{\lambda_{ee}(\bm{r}_1-\bm{r}_2)}{\left(|\bm{r}_1-\bm{r}_2|^2+a^2\right)^{3/2}},
+\label{eq:sm_newton2e}
+\end{equation}
+with softening $a=0.8\,\mathrm{a.u.}$ and coupling switch $\lambda_{ee}\in\{0,1\}$ (starting each electron at its tunnel exit $r_{\mathrm{ex},j}=I_{p,j}/|\bm{E}(t_j)|$), and solve by 2D Newton shooting for the launch velocities $(v_{\perp,1}^{(0)},v_{\perp,2}^{(0)})$ that bring both electrons simultaneously back to $y_1(t_r)=y_2(t_r)=0$. The combined two-electron tunneling probability is
+\begin{equation}
+W_{2\mathrm{e}}(\varepsilon)=\exp\left\{-\sum_{j=1}^2\left[\frac{2(2I_{p,j})^{3/2}}{3|\bm{E}(t_j)|}+\frac{\sqrt{2I_{p,j}}\,[v_{\perp,j}^{(0)}(\varepsilon)]^2}{|\bm{E}(t_j)|}\right]\right\}.
+\label{eq:sm_adk2e}
+\end{equation}
+
+As shown in Fig.~4(a) of the Main Text, in Case~II the two electrons travel on opposite sides of the nucleus during most of their excursion, so mutual Coulomb repulsion perturbs their required transverse velocities only modestly ($\alpha=72.1\to 72.9$, $\varepsilon_{1/2}=0.098$). In Case~I, by contrast, both electrons co-propagate on the same side of the core: turning on mutual repulsion ($\lambda_{ee}=0\to 1$) splits their required launch velocities sharply apart, raising the sum of squared transverse penalties and steepening the decay rate from $\alpha=86.3$ ($\varepsilon_{1/2}=0.090$) to $\alpha=93.4$ ($\varepsilon_{1/2}=0.086$). Figure~\ref{fig:sm_semiclassical} confirms directly that the Case~II semiclassical yield curve tracks both the zero-free-parameter cooperative law $[Y_{\mathrm{SER}}]^2$ and the full-6D TDSE DER harmonics ($\mathrm{H35,H43,H45}$) quantitatively over three orders of magnitude, demonstrating that simultaneous transverse drift compensation---augmented by lateral Coulomb deflection---is the core physical origin of the cooperative two-electron ellipticity law.
+
+\bibliography{refs_prl}
+
+\end{document}
