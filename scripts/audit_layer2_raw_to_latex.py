@@ -354,6 +354,87 @@ def main():
     verify("SM S4: 293ch H15 acc S3/S0", s3_15_a, +0.716, rel_tol=0.01)
     verify("SM S4: 293ch H15 dip S3/S0", s3_15_d, +0.731, rel_tol=0.01)
 
+    print("\n=== PART 5: Remaining SM Table S2/S3, Sec. S5 & 2D Semiclassical Checks ===")
+    # Remaining Table S2 SER/Floor cells
+    verify("SM Table S2: LG eps=0.00 SER (55-75)", band_int(ev_lg0, S0_lg0, 55, 75), 2.85, rel_tol=0.015)
+    verify("SM Table S2: LG eps=0.00 Floor (180-260)", band_med(ev_lg0, S0_lg0, 180, 260), 1.53e-15, rel_tol=0.02)
+    verify("SM Table S2: LG eps=0.20 SER (55-75)", band_int(ev_lg2, S0_lg2, 55, 75), 7.89e-1, rel_tol=0.015)
+    verify("SM Table S2: VG 112ch eps=0.00 SER", band_int(full_112[0.00][2], full_112[0.00][3], 55, 75), 4.73e-1, rel_tol=0.015)
+    verify("SM Table S2: VG 112ch eps=0.00 Floor", band_med(full_112[0.00][2], full_112[0.00][3], 180, 260), 1.53e-16, rel_tol=0.02)
+    verify("SM Table S2: VG 112ch eps=0.20 SER", band_int(full_112[0.20][2], full_112[0.20][3], 55, 75), 1.29e-1, rel_tol=0.015)
+
+    # Sec. S5 additional Stokes / linear transverse response / SNR checks
+    _, s3_k0_33 = bin_stokes(k0_112[0.20][0], 33)
+    _, s3_f_33  = bin_stokes(full_112[0.20][0], 33)
+    _, s3_k0_43_30 = bin_stokes(k0_112[0.30][0], 43)
+    _, s3_f_43_30  = bin_stokes(full_112[0.30][0], 43)
+    verify("SM S5: Kmax=0 H33 S3/S0 (0.20)", s3_k0_33, +0.81, rel_tol=0.02)
+    verify("SM S5: Full 112ch H33 S3/S0 (0.20)", s3_f_33, -0.02, rel_tol=0.30, abs_tol=0.01)
+    verify("SM S5: Kmax=0 H43 S3/S0 (0.30)", s3_k0_43_30, +0.96, rel_tol=0.02)
+    verify("SM S5: Full 112ch H43 S3/S0 (0.30)", s3_f_43_30, +0.13, rel_tol=0.05, abs_tol=0.01)
+
+    # H37 |chi_bar| at eps=0.05
+    ev0, w0, Ax0, _ = fft_sin4_coherency(full_112[0.00][0])
+    _, _, _, Ay05 = fft_sin4_coherency(full_112[0.05][0])
+    h0 = ev0 / H1_EV
+    m37 = np.abs(h0 - 37) <= 0.50
+    chi37 = np.trapezoid(np.conj(Ax0[m37]) * (Ay05[m37] / 0.05), w0[m37]) / np.trapezoid(np.abs(Ax0[m37])**2, w0[m37])
+    verify("SM S5: H37 |chi_bar| (eps=0.05)", abs(chi37), 6.77, rel_tol=0.01)
+
+    # 293ch H49 SNR_S0 at eps=0.20 (80-110w median spectral density * bin width, matching SM Sec. S5)
+    ev293, w293, Ax293, Ay293 = fft_sin4_coherency(full_293[0.20][0])
+    h293 = ev293 / H1_EV
+    s0_spec_293 = np.abs(Ax293)**2 + np.abs(Ay293)**2
+    y49_293 = float(np.trapezoid(s0_spec_293[np.abs(h293 - 49) <= 0.50], w293[np.abs(h293 - 49) <= 0.50]))
+    m_fl293 = (h293 >= 80.0) & (h293 <= 110.0)
+    fl_bin_293 = float(np.median(s0_spec_293[m_fl293])) * (1.0 * OMEGA)
+    verify("SM S5: 293ch H49 SNR_S0 (eps=0.20)", y49_293 / fl_bin_293, 2.0e3, rel_tol=0.03)
+
+    # Table S3 exact grid He+ ground state & threshold shifts
+    Nr_g, dr_g = 448, 0.16
+    r_g = (np.arange(Nr_g) + 1.0) * dr_g
+    inv_h2 = 1.0 / (dr_g * dr_g)
+    D2 = np.zeros((Nr_g, Nr_g)); M2 = np.zeros((Nr_g, Nr_g))
+    for i in range(Nr_g):
+        D2[i, i] = -2.0 * inv_h2; M2[i, i] = -10.0 / 6.0
+        if i > 0: D2[i, i-1] = inv_h2; M2[i, i-1] = -1.0 / 6.0
+        if i+1 < Nr_g: D2[i, i+1] = inv_h2; M2[i, i+1] = -1.0 / 6.0
+    Zh = 2.0 * dr_g
+    D2[0, 0] = -2.0 * inv_h2 * (1.0 - Zh / (12.0 - 10.0 * Zh))
+    M2[0, 0] = -2.0 * (1.0 + (dr_g * dr_g / 12.0) * D2[0, 0])
+    H_hep = np.linalg.solve(M2, D2) + np.diag(-2.0 / r_g)
+    E_hep = float(np.min(np.linalg.eigvals(H_hep).real))
+    verify("SM Table S3: Grid E(He+) (Ha)", E_hep, -2.004026, rel_tol=1e-5)
+    verify("SM Table S3: Grid Ip2 (eV)", -E_hep * HA_EV, 54.532, rel_tol=1e-4)
+    verify("SM Table S3: 112ch Full Ip1 (eV)", (E_hep - m112_0["imag_final_energy"]) * HA_EV, 24.564, rel_tol=1e-4)
+    verify("SM Table S3: 112ch Kmax=0 Ip1 (eV)", (E_hep - mk0_0["imag_final_energy"]) * HA_EV, 23.868, rel_tol=1e-4)
+    verify("SM Table S3: 293ch Full Ip1 (eV)", (E_hep - m293_0["imag_final_energy"]) * HA_EV, 24.571, rel_tol=1e-4)
+    verify("SM Table S3: Kmax=0 dE0 (eV)", (mk0_0["imag_final_energy"] - m112_0["imag_final_energy"]) * HA_EV, 0.696, rel_tol=0.005)
+
+    # 2D Semiclassical model direct cross-check (Table I & SM Sec. S6)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import semiclassical_2e_ellip as sc2e
+    sc_res = sc2e.solve_2e_der_ellipticity(0.11390838, 0.160141, eps_all)
+    sc_ser_y = [r["ser_rel_yield"] for r in sc_res["ser"]]
+    a_sc1, hw_sc1 = fit_alpha(eps_all, sc_ser_y)
+    verify("Table I/SM S6: 2D SC 1e SER alpha", a_sc1, 29.8, rel_tol=0.01)
+    verify("Table I/SM S6: 2D SC 1e SER eps_1/2", hw_sc1, 0.153, rel_tol=0.01)
+    verify("Table I: 2D SC 1e SER Y0.30/Y0", sc_ser_y[6], 7.07e-2, rel_tol=0.01)
+    for k_sc, ca, chw, cy30, lbl in [
+        ("c2_nov", 72.1, 0.098, None,    "2D SC Case II (Vee=0)"),
+        ("c2_vee", 72.9, 0.098, 1.48e-3, "2D SC Case II (Vee=1)"),
+        ("c1_nov", 86.3, 0.090, None,    "2D SC Case I (Vee=0)"),
+        ("c1_vee", 93.4, 0.086, None,    "2D SC Case I (Vee=1)"),
+    ]:
+        ys_sc = [r[k_sc]["rel_yield"] for r in sc_res["der"]]
+        a_k, hw_k = fit_alpha(eps_all, ys_sc)
+        verify(f"SM S6: {lbl} alpha", a_k, ca, rel_tol=0.01)
+        verify(f"SM S6: {lbl} eps_1/2", hw_k, chw, rel_tol=0.015)
+        if cy30 is not None:
+            verify(f"Table I: {lbl} Y0.30/Y0", ys_sc[6], cy30, rel_tol=0.015)
+    verify("SM S6: Case II E_DER (eV)", sc_res["der"][0]["c2_vee"]["E_der_eV"], 141.9, rel_tol=0.005)
+    verify("SM S6: Case I E_DER (eV)", (sc2e.I0_AU + sc_res["case1_phases"]["Ek_au"]) * HA_EV, 164.3, rel_tol=0.005)
+
     n_pass = sum(1 for c in checks if c[0] == "PASS")
     n_fail = sum(1 for c in checks if c[0] == "FAIL")
     print(f"\n=== LAYER 2 SUMMARY: {n_pass}/{len(checks)} PASSED, {n_fail} FAILED ===")

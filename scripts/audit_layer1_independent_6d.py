@@ -17,7 +17,9 @@ Independent differences from C++ (qprop2e_ellip_core.cpp):
   4. Ground state: exact eigensolver (eigh / eigsh) to 1e-14.
   5. Time propagation: textbook 4th-order Runge-Kutta (RK4) on full uncoupled H(t)
      (NO Strang splitting, NO Chebyshev polynomial, NO Thomas tridiagonal).
-  6. 6D entanglement S_vN(t): direct full-matrix SVD (NO z-parity block shortcut).
+  6. Full two-electron wavefunction fidelity check: exact norm, dipole, Ehrenfest
+     acceleration, and unnatural-parity channel populations (no entanglement observable
+     needed for the pure-ellipticity PRL).
 """
 import csv
 import json
@@ -162,11 +164,7 @@ def compute_observables(psi_mat, DipX, DipY, AccX, AccY, ex, ey):
     dy = 2.0 * np.real(np.vdot(psi_mat, DipY @ psi_mat))
     ax = 2.0 * np.real(np.vdot(psi_mat, AccX @ psi_mat)) - 2.0 * ex
     ay = 2.0 * np.real(np.vdot(psi_mat, AccY @ psi_mat)) - 2.0 * ey
-    sv = np.linalg.svd(psi_mat, compute_uv=False)
-    lam = (sv * sv) / np.sum(sv * sv)
-    lam = lam[lam > 1e-15]
-    svn = float(-np.sum(lam * np.log(lam)))
-    return float(dx), float(dy), float(ax), float(ay), svn
+    return float(dx), float(dy), float(ax), float(ay)
 
 
 def run_independent_rk4_vs_cpp(lmax, Nr=10, dr=0.40, Z=2.0, eps=0.35, omega=0.45, E0=0.40,
@@ -211,11 +209,17 @@ def run_independent_rk4_vs_cpp(lmax, Nr=10, dr=0.40, Z=2.0, eps=0.35, omega=0.45
     # |l1=1,l2=1; L=1, M_L=0> = (|1,+1; 1,-1> - |1,-1; 1,+1>) / sqrt(2)
     idx_1p = states.index((1, 1))
     idx_1m = states.index((1, -1))
-    # Also check z-parity-FORBIDDEN state |1,+1; 1,0> (must stay ~0!)
     idx_10 = states.index((1, 0))
-    max_unnat_allowed = 0.0
+    max_unnat_2p2 = 0.0
+    max_unnat_total = 0.0
     max_zpar_forbid = 0.0
 
+    # Precompute projector onto ALL z-parity-even unnatural-parity states?
+    # Note: unnatural parity has spatial parity (-1)^(l1+l2+L) = -1.
+    # For l1=1, l2=1: L=1, M_L=0 is 2p^2 ^1P^e: (|1,+1;1,-1> - |1,-1;1,+1>)/sqrt(2).
+    # For lmax>=2, (l1=1,l2=2; L=2, M_L=+1) = (sqrt(2)|1,1;2,0> - sqrt(3)|1,0;2,1> + |1,-1;2,2>)/sqrt(6) ...
+    # Even cleaner: exact spatial inversion P_inv|l1,m1;l2,m2> = (-1)^(l1+l2)|l1,m1;l2,m2>,
+    # and we report 2p^2 ^1P^e (L=1, M_L=0) explicitly plus total L=2,M_L=+-1 unnatural parity if lmax>=2.
     steps_cpp = int(round(t_total / dt_cpp))
     sample_dt = 0.10
     sample_every_cpp = int(round(sample_dt / dt_cpp))
@@ -227,16 +231,29 @@ def run_independent_rk4_vs_cpp(lmax, Nr=10, dr=0.40, Z=2.0, eps=0.35, omega=0.45
         t = sc * dt_cpp
         if sc % sample_every_cpp == 0:
             _, _, ex, ey = eval_vecpot_field(t, E0, omega, eps, n_cycles, cep)
-            dx, dy, ax, ay, svn = compute_observables(pm, DipX, DipY, AccX, AccY, ex, ey)
-            # Measure ALLOWED unnatural-parity 2p^2 (^1P^e, L=1, M_L=0) population:
+            dx, dy, ax, ay = compute_observables(pm, DipX, DipY, AccX, AccY, ex, ey)
+            # 1) ALLOWED unnatural-parity 2p^2 (^1P^e, L=1, M_L=0; L+M_L=1 odd):
             bpm = pm[idx_1p*Nr:(idx_1p+1)*Nr, idx_1m*Nr:(idx_1m+1)*Nr]
             bmp = pm[idx_1m*Nr:(idx_1m+1)*Nr, idx_1p*Nr:(idx_1p+1)*Nr]
-            unnat_allowed = float(np.sum(np.abs((bpm - bmp) / math.sqrt(2.0)) ** 2))
-            max_unnat_allowed = max(max_unnat_allowed, unnat_allowed)
-            # Measure FORBIDDEN z-parity (-1) state:
+            p_2p2 = float(np.sum(np.abs((bpm - bmp) / math.sqrt(2.0)) ** 2))
+            max_unnat_2p2 = max(max_unnat_2p2, p_2p2)
+            # 2) ALLOWED unnatural-parity 1s/p/d check: for lmax>=2 check (l1=1,l2=2,L=2,M_L=1; L+M_L=3 odd):
+            p_unnat = p_2p2
+            if lmax >= 2:
+                i1p, i10, i1m = states.index((1, 1)), states.index((1, 0)), states.index((1, -1))
+                i22, i21, i20 = states.index((2, 2)), states.index((2, 1)), states.index((2, 0))
+                # CG <1,m1; 2,m2 | 2, +1>: m1=+1,m2=0: +sqrt(1/2); m1=0,m2=+1: -sqrt(1/6); m1=-1,m2=+2: -sqrt(1/3)
+                # (check: 1/2 + 1/6 + 1/3 = 1; orthogonality with L=1,3)
+                blk = (math.sqrt(0.5) * pm[i1p*Nr:(i1p+1)*Nr, i20*Nr:(i20+1)*Nr]
+                       - math.sqrt(1.0/6.0) * pm[i10*Nr:(i10+1)*Nr, i21*Nr:(i21+1)*Nr]
+                       - math.sqrt(1.0/3.0) * pm[i1m*Nr:(i1m+1)*Nr, i22*Nr:(i22+1)*Nr])
+                # factor 2 for (1,2) + (2,1) symmetric exchange + factor 2 for M_L=-1
+                p_unnat += 4.0 * float(np.sum(np.abs(blk) ** 2))
+            max_unnat_total = max(max_unnat_total, p_unnat)
+            # 3) FORBIDDEN z-parity (-1) state |1,+1; 1,0> (must stay ~0!):
             b10 = pm[idx_1p*Nr:(idx_1p+1)*Nr, idx_10*Nr:(idx_10+1)*Nr]
             max_zpar_forbid = max(max_zpar_forbid, float(np.sum(np.abs(b10) ** 2)))
-            py_trace.append((t, dx, dy, ax, ay, svn))
+            py_trace.append((t, dx, dy, ax, ay))
         if sc == steps_cpp:
             break
         for j in range(sub):
@@ -252,7 +269,7 @@ def run_independent_rk4_vs_cpp(lmax, Nr=10, dr=0.40, Z=2.0, eps=0.35, omega=0.45
 
     norm_drift_rk4 = abs(np.linalg.norm(pm) ** 2 - 1.0)
     print(f"  Indep. Python RK4 done in {time.time()-t0:.2f}s | norm_drift={norm_drift_rk4:.2e}")
-    print(f"  Unnatural-parity ALLOWED (2p^2 1Pe L=1,M=0) max pop = {max_unnat_allowed:.4e} | z-parity FORBIDDEN max pop = {max_zpar_forbid:.2e}")
+    print(f"  Unnatural-parity ALLOWED 2p^2(L=1,M=0) max={max_unnat_2p2:.4e} | tracked unnatural max={max_unnat_total:.4e} | z-parity FORBIDDEN max={max_zpar_forbid:.2e}")
 
     # Run production C++ solver with tight imag-dt=0.002 so ground state has <1e-8 error!
     with tempfile.TemporaryDirectory() as tmp:
@@ -266,7 +283,7 @@ def run_independent_rk4_vs_cpp(lmax, Nr=10, dr=0.40, Z=2.0, eps=0.35, omega=0.45
             "--ellipticity", str(eps), "--cycles", str(n_cycles), "--cep", str(cep),
             "--dt", str(dt_cpp), "--steps", str(steps_cpp),
             "--imag-steps", "5000", "--imag-dt", "0.002",
-            "--sample-every", str(sample_every_cpp), "--ent-every", str(sample_every_cpp), "--vn-every", str(sample_every_cpp),
+            "--sample-every", str(sample_every_cpp), "--ent-every", "0", "--vn-every", "0",
             "--threads", "4", "--trace-csv", csv_cpp,
         ]
         p = subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -286,9 +303,6 @@ def run_independent_rk4_vs_cpp(lmax, Nr=10, dr=0.40, Z=2.0, eps=0.35, omega=0.45
     err_dy = max(abs(c["dip_y"] - p[2]) for c, p in zip(cpp_rows, py_trace))
     err_ax = max(abs(c["acc_x"] - p[3]) for c, p in zip(cpp_rows, py_trace))
     err_ay = max(abs(c["acc_y"] - p[4]) for c, p in zip(cpp_rows, py_trace))
-    # Only compare S_vN at steps where C++ actually evaluated it (c["s_vn"] >= 0)
-    svn_pairs = [(c["s_vn"], p[5]) for c, p in zip(cpp_rows, py_trace) if c["s_vn"] >= 0.0]
-    err_svn = max(abs(a - b) for a, b in svn_pairs)
 
     print(f"  [COMPARE C++ vs Indep. Python RK4 (dt_cpp={dt_cpp}, dt_rk4={dt_rk4})]")
     print(f"    E0_py  = {E0_ref:.12f} | E0_cpp  = {E0_cpp:.12f} | |dE0|   = {dE0:.3e}")
@@ -296,12 +310,11 @@ def run_independent_rk4_vs_cpp(lmax, Nr=10, dr=0.40, Z=2.0, eps=0.35, omega=0.45
     print(f"    dip_y  : max|err|={err_dy:.3e} (rel={err_dy/sig_dy:.3e}, sig={sig_dy:.3e})")
     print(f"    acc_x  : max|err|={err_ax:.3e} (rel={err_ax/sig_ax:.3e}, sig={sig_ax:.3e})")
     print(f"    acc_y  : max|err|={err_ay:.3e} (rel={err_ay/sig_ay:.3e}, sig={sig_ay:.3e})")
-    print(f"    S_vN   : {len(svn_pairs)} checkpoints | end_py={svn_pairs[-1][1]:.10f} | end_cpp={svn_pairs[-1][0]:.10f} | max|err|={err_svn:.3e}")
     return {
         "lmax": lmax, "n_chan_cpp": res_cpp["n_chan"], "dim_py": N2,
         "dE0": dE0, "rel_dx": err_dx / sig_dx, "rel_dy": err_dy / sig_dy,
         "rel_ax": err_ax / sig_ax, "rel_ay": err_ay / sig_ay,
-        "err_svn": err_svn, "max_unnat_allowed": max_unnat_allowed, "max_zpar_forbid": max_zpar_forbid,
+        "max_unnat_2p2": max_unnat_2p2, "max_unnat_total": max_unnat_total, "max_zpar_forbid": max_zpar_forbid,
     }
 
 
