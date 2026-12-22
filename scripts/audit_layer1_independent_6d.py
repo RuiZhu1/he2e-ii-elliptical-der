@@ -35,7 +35,7 @@ from scipy.sparse.linalg import eigsh, LinearOperator
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(ROOT, "bin", "qprop2e_ellip")
 if not os.path.exists(BIN):
-    _fallback = "/home/marcelo-group/Desktop/he2e-elliptical-hhg/bin/qprop2e_ellip"
+    _fallback = "/home/marcelo-group/Desktop/he2e-iii-entanglement/bin/qprop2e_ellip"
     if os.path.exists(_fallback):
         BIN = _fallback
 

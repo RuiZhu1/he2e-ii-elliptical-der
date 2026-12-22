@@ -31,7 +31,7 @@ from matplotlib.patches import Patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "paper", "figures")
-DEFAULT_DATA_ROOT = "/home/marcelo-group/Desktop/he2e-elliptical-hhg/results/lineshine_real"
+DEFAULT_DATA_ROOT = "/home/marcelo-group/Desktop/he2e-iii-entanglement/results/lineshine_real"
 
 HA_EV = 27.211386245988
 OMEGA_400 = 0.1139083788875

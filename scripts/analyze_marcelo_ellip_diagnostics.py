@@ -36,7 +36,7 @@ import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 from matplotlib.patches import Patch
 
-BASE = "/home/marcelo-group/Desktop/he2e-elliptical-hhg"
+BASE = "/home/marcelo-group/Desktop/he2e-iii-entanglement"
 DIR_112 = os.path.join(BASE, "results/lineshine_real/6d_ellip_vel_112ch_I090")
 DIR_293 = os.path.join(BASE, "results/lineshine_real/6d_ellip_vel_293ch_I090")
 DIR_LINZ = os.path.join(BASE, "results/lineshine_real/6d_vel_verdict_linz")

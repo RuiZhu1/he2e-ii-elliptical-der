@@ -1,6 +1,6 @@
-# Full-Dimensional (6D) Elliptically Polarized Two-Electron High-Harmonic Generation in Helium
+# he2e-ii-elliptical-der
 
-Standalone *Physical Review Letters* (PRL) manuscript, Supplemental Material, C++ 6D velocity-gauge TDSE solver, 2D semiclassical trajectory model, and zero-trust verification suite for cooperative double-electron recombination (DER) in elliptically polarized laser fields.
+**Full-Dimensional (6D) Elliptically Polarized Two-Electron High-Harmonic Generation in Helium** — standalone *Physical Review Letters* (PRL) manuscript, Supplemental Material, C++ 6D velocity-gauge TDSE solver, 2D semiclassical trajectory model, and zero-trust verification suite for cooperative double-electron recombination (DER) in elliptically polarized laser fields.
 
 ## Core Physics Results
 

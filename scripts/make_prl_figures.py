@@ -32,8 +32,8 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_DATA_ROOT = "/home/marcelo-group/Desktop/he2e-elliptical-hhg/results/lineshine_real"
-DEFAULT_SAE_DIR = "/home/marcelo-group/Desktop/lineshine-tdse/results/lineshine_real/ellip_1e"
+DEFAULT_DATA_ROOT = "/home/marcelo-group/Desktop/he2e-iii-entanglement/results/lineshine_real"
+DEFAULT_SAE_DIR = "/home/marcelo-group/Desktop/he2e-i-linear-der/results/lineshine_real/ellip_1e"
 
 HA_EV = 27.211386245988
 OMEGA_400 = 0.1139083788875
