@@ -423,6 +423,8 @@ def main():
     for k_sc, ca, chw, cy30, lbl in [
         ("c2_nov", 72.1, 0.098, None,    "2D SC Case II (Vee=0)"),
         ("c2_vee", 72.9, 0.098, 1.48e-3, "2D SC Case II (Vee=1)"),
+        ("c3_nov", 78.9, 0.094, None,    "2D SC Case III 1+3 (Vee=0)"),
+        ("c3_vee", 84.4, 0.091, 5.31e-4, "2D SC Case III 1+3 (Vee=1)"),
         ("c1_nov", 86.3, 0.090, None,    "2D SC Case I (Vee=0)"),
         ("c1_vee", 93.4, 0.086, None,    "2D SC Case I (Vee=1)"),
     ]:
@@ -433,7 +435,58 @@ def main():
         if cy30 is not None:
             verify(f"Table I: {lbl} Y0.30/Y0", ys_sc[6], cy30, rel_tol=0.015)
     verify("SM S6: Case II E_DER (eV)", sc_res["der"][0]["c2_vee"]["E_der_eV"], 141.9, rel_tol=0.005)
+    verify("SM S6: Case III 1+3 E_DER (eV)", sc_res["der"][0]["c3_vee"]["E_der_eV"], 153.4, rel_tol=0.005)
     verify("SM S6: Case I E_DER (eV)", (sc2e.I0_AU + sc_res["case1_phases"]["Ek_au"]) * HA_EV, 164.3, rel_tol=0.005)
+
+    print("\n=== PART 6: Physical Red-Line Gates (Trans/Lon ADK, 293ch Internal SER/DER, Cross-Basis S3) ===")
+    # Transverse vs longitudinal ADK breakdown
+    for k_sc, ct, cl, lbl in [
+        ("c2_vee", 52.5, 20.4, "Case II (1+2)"),
+        ("c3_vee", 63.9, 20.5, "Case III (1+3)"),
+        ("c1_vee", 73.8, 19.6, "Case I (1+1)"),
+    ]:
+        at_tr, _ = fit_alpha(eps_all, [r[k_sc]["rel_trans"] for r in sc_res["der"]])
+        at_lo, _ = fit_alpha(eps_all, [r[k_sc]["rel_lon"] for r in sc_res["der"]])
+        verify(f"Red-Line SC {lbl}: alpha_trans", at_tr, ct, rel_tol=0.015)
+        verify(f"Red-Line SC {lbl}: alpha_lon", at_lo, cl, rel_tol=0.015)
+    a_c3_v, hw_c3_v = fit_alpha(eps_all, [r["c3_vee"]["rel_yield"] for r in sc_res["der"]])
+    verify("Red-Line SC 1+3: eps_1/2 / eps_1/2_SER", hw_c3_v / hw_sc1, 0.594, rel_tol=0.01)
+
+    # 293ch internal SER steepening & DER/SER ratio disclosure
+    drop_293_ser = band_int(full_293[0.00][2], full_293[0.00][3], 55, 75) / band_int(full_293[0.20][2], full_293[0.20][3], 55, 75)
+    drop_293_100 = band_int(full_293[0.00][2], full_293[0.00][3], 100, 155) / band_int(full_293[0.20][2], full_293[0.20][3], 100, 155)
+    a_293_ser = math.log(drop_293_ser) / (0.20 ** 2)
+    a_293_100 = math.log(drop_293_100) / (0.20 ** 2)
+    verify("Red-Line 293ch SER(55-75) drop (0.20)", drop_293_ser, 10.65, rel_tol=0.015)
+    verify("Red-Line 293ch SER(55-75) alpha", a_293_ser, 59.1, rel_tol=0.015)
+    verify("Red-Line 293ch DER(100-155) drop (0.20)", drop_293_100, 111.0, rel_tol=0.015)
+    verify("Red-Line 293ch DER(100-155) alpha", a_293_100, 117.7, rel_tol=0.015)
+    verify("Red-Line 293ch DER(125-155)/SER ratio", a_293_125 / a_293_ser, 1.30, rel_tol=0.015)
+    verify("Red-Line 293ch DER(95-155)/SER ratio", a_293_95 / a_293_ser, 1.51, rel_tol=0.015)
+    verify("Red-Line 293ch DER(100-155)/SER ratio", a_293_100 / a_293_ser, 1.99, rel_tol=0.015)
+
+    # Cross-basis 293ch S3/S0 disclosure (sin4 ±0.50 & Hann ±0.45)
+    for q, c_sin4, c_hann in [(33, +0.46, +0.44), (35, +0.37, +0.41), (43, +0.10, +0.10), (45, +0.17, +0.18)]:
+        _, s3_s4 = bin_stokes(full_293[0.20][0], q)
+        _, s3_hn = harm_hann(full_293[0.20][2], full_293[0.20][3], full_293[0.20][6], q)
+        verify(f"Red-Line 293ch H{q} S3/S0 (sin4)", s3_s4, c_sin4, abs_tol=0.012, rel_tol=0.05)
+        verify(f"Red-Line 293ch H{q} S3/S0 (Hann)", s3_hn, c_hann, abs_tol=0.012, rel_tol=0.05)
+
+    # Driver helicity sign equivalence between Main Text (e^-iwt, 2 Im(Ax Ay*)) and SM (e^+iwt, 2 Im(Ax* Ay))
+    d_drv = full_112[0.20][0]
+    t_drv = d_drv["t"]
+    dt_drv = float(t_drv[1] - t_drv[0])
+    w_drv = np.hanning(len(t_drv))
+    nfft_d = 1 << (len(t_drv) - 1).bit_length()
+    fr_d = 2.0 * math.pi * np.fft.rfftfreq(nfft_d, d=dt_drv)
+    Ex_r = np.fft.rfft(d_drv["ex"] * w_drv, n=nfft_d) * dt_drv
+    Ey_r = np.fft.rfft(d_drv["ey"] * w_drv, n=nfft_d) * dt_drv
+    i1 = int(np.argmin(np.abs(fr_d - OMEGA)))
+    s0_d = abs(Ex_r[i1])**2 + abs(Ey_r[i1])**2
+    s3_main_drv = 2.0 * np.imag(Ex_r[i1] * np.conj(Ey_r[i1])) / s0_d
+    s3_sm_drv   = 2.0 * np.imag(np.conj(np.conj(Ex_r[i1])) * np.conj(Ey_r[i1])) / s0_d
+    verify("Red-Line Driver S3/S0 (Main Text conv.)", s3_main_drv, 2*0.2/(1+0.04), rel_tol=1e-4)
+    verify("Red-Line Driver S3/S0 (SM conv.)", s3_sm_drv, 2*0.2/(1+0.04), rel_tol=1e-4)
 
     n_pass = sum(1 for c in checks if c[0] == "PASS")
     n_fail = sum(1 for c in checks if c[0] == "FAIL")

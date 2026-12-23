@@ -505,6 +505,7 @@ def make_figS3_semiclassical_yields():
     y_ser_sc = np.array([r["ser_rel_yield"] for r in sc["ser"]])
     y_c2_nov = np.array([r["c2_nov"]["rel_yield"] for r in sc["der"]])
     y_c2_vee = np.array([r["c2_vee"]["rel_yield"] for r in sc["der"]])
+    y_c3_vee = np.array([r["c3_vee"]["rel_yield"] for r in sc["der"]])
     y_c1_nov = np.array([r["c1_nov"]["rel_yield"] for r in sc["der"]])
     y_c1_vee = np.array([r["c1_vee"]["rel_yield"] for r in sc["der"]])
 
@@ -516,17 +517,18 @@ def make_figS3_semiclassical_yields():
     y6_45 = np.array([ht_map[45][f"{e:.2f}"] for e in e6])
     alpha_ser = prl["cooperative_law_metrics"]["alpha_SER_mean_H17_H23"]
 
-    fig = plt.figure(figsize=(6.40, 4.75))
-    ax = fig.add_axes([0.145, 0.135, 0.820, 0.605])
+    fig = plt.figure(figsize=(6.40, 4.95))
+    ax = fig.add_axes([0.145, 0.125, 0.820, 0.565])
 
     e_dense = np.linspace(0.0, 0.51, 200)
     ax.semilogy(eps, y_ser_sc, "-", color="#0284c7", lw=2.1, label=r"2D SC 1e SER ($\alpha=29.8$)")
     ax.semilogy(e_dense, np.exp(-2.0 * alpha_ser * e_dense ** 2), "--", color="#111827", lw=2.1,
                 label=r"2e law $[Y_{\mathrm{SER}}]^2$ ($2\alpha_{1\mathrm{e}}=61.5$)")
-    ax.semilogy(eps, y_c2_nov, ":", color="#0d9488", lw=2.0, label=r"SC Case II ($V_{ee}=0$, $\alpha=72.1$)")
-    ax.semilogy(eps, y_c2_vee, "-.", color="#059669", lw=2.2, label=r"SC Case II ($V_{ee}=1$, $\alpha=72.9$)")
-    ax.semilogy(eps, y_c1_nov, ":", color="#d97706", lw=1.95, label=r"SC Case I ($V_{ee}=0$, $\alpha=86.3$)")
-    ax.semilogy(eps, y_c1_vee, "-", color="#dc2626", lw=1.95, label=r"SC Case I ($V_{ee}=1$, $\alpha=93.4$)")
+    ax.semilogy(eps, y_c2_nov, ":", color="#0d9488", lw=2.0, label=r"SC $1+2$ ($V_{ee}=0$, $\alpha=72.1$)")
+    ax.semilogy(eps, y_c2_vee, "-.", color="#059669", lw=2.2, label=r"SC $1+2$ ($V_{ee}=1$, $\alpha=72.9$)")
+    ax.semilogy(eps, y_c3_vee, "--", color="#7c3aed", lw=2.15, label=r"SC $1+3$ ($V_{ee}=1$, $\alpha=84.4$)")
+    ax.semilogy(eps, y_c1_nov, ":", color="#d97706", lw=1.95, label=r"SC $1+1$ ($V_{ee}=0$, $\alpha=86.3$)")
+    ax.semilogy(eps, y_c1_vee, "-", color="#dc2626", lw=1.95, label=r"SC $1+1$ ($V_{ee}=1$, $\alpha=93.4$)")
 
     ax.semilogy(e6, y6_21, "o", color="#0284c7", mfc="white", mew=1.5, ms=5.8, zorder=6,
                 label=r"6D TDSE SER (H21)")

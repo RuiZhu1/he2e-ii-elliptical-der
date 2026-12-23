@@ -138,6 +138,46 @@ def solve_2e_der_ellipticity(omega, E0, eps_list):
     ser_results = []
     # Pick representative cutoff trajectory (phi0 ~ 18 deg = 0.314 rad -> 3.17 Up)
     # and mid-plateau short trajectory (phi0 ~ 0.65 rad -> ~2.0 Up)
+    # Case III (one-cycle-staggered 1+3 DER observed by Wang et al. 2026):
+    # e1 born near peak 1 returns on its 3rd crossing; e2 born 1 full cycle later returns on its 1st crossing!
+    best_c3 = None
+    for phi1 in np.linspace(0.05, 0.90, 400):
+        s1, c1 = math.sin(phi1), math.cos(phi1)
+        phis = np.linspace(phi1 + 0.5, phi1 + 4.0 * math.pi, 2400)
+        vals = np.cos(phis) - c1 + (phis - phi1) * s1
+        crossings = np.where(vals[:-1] * vals[1:] <= 0.0)[0]
+        if len(crossings) < 3:
+            continue
+        idx = crossings[2]
+        a, b = float(phis[idx]), float(phis[idx + 1])
+        for _ in range(40):
+            m = 0.5 * (a + b)
+            if (math.cos(a) - c1 + (a - phi1) * s1) * (math.cos(m) - c1 + (m - phi1) * s1) <= 0.0:
+                b = m
+            else:
+                a = m
+        phi_r = 0.5 * (a + b)
+        p2_grid = np.linspace(2.0 * math.pi + 0.05, 2.0 * math.pi + 1.10, 200)
+        x2_vals = np.cos(phi_r) - np.cos(p2_grid) + (phi_r - p2_grid) * np.sin(p2_grid)
+        c3_idx = np.where(x2_vals[:-1] * x2_vals[1:] <= 0.0)[0]
+        if len(c3_idx) == 0:
+            continue
+        aa, bb = float(p2_grid[c3_idx[0]]), float(p2_grid[c3_idx[0] + 1])
+        for _ in range(40):
+            mm = 0.5 * (aa + bb)
+            fa = math.cos(phi_r) - math.cos(aa) + (phi_r - aa) * math.sin(aa)
+            fm = math.cos(phi_r) - math.cos(mm) + (phi_r - mm) * math.sin(mm)
+            if fa * fm <= 0.0:
+                bb = mm
+            else:
+                aa = mm
+        p2 = 0.5 * (aa + bb)
+        v1_r = -(E0 / omega) * (math.sin(phi_r) - math.sin(phi1))
+        v2_r = -(E0 / omega) * (math.sin(phi_r) - math.sin(p2))
+        Ek_tot = 0.5 * (v1_r * v1_r + v2_r * v2_r)
+        if best_c3 is None or Ek_tot > best_c3["Ek_au"]:
+            best_c3 = {"phi1": float(phi1), "phi2": p2, "phi_r": phi_r, "Ek_au": Ek_tot}
+
     for eps in eps_list:
         c_cut = analytic_1e_return(0.315, omega, E0, eps)
         c_mid = analytic_1e_return(0.650, omega, E0, eps)
@@ -226,6 +266,46 @@ def solve_2e_der_ellipticity(omega, E0, eps_list):
             if best_c2 is None or Ek_tot > best_c2["Ek_au"]:
                 best_c2 = {"phi1": float(phi1), "phi2": p2, "phi_r": phi_r, "Ek_au": Ek_tot}
 
+    # Case III (one-cycle-staggered 1+3 DER observed by Wang et al. 2026):
+    # e1 born near peak 1 returns on its 3rd crossing; e2 born 1 full cycle later returns on its 1st crossing!
+    best_c3 = None
+    for phi1 in np.linspace(0.05, 0.90, 400):
+        s1, c1 = math.sin(phi1), math.cos(phi1)
+        phis = np.linspace(phi1 + 0.5, phi1 + 4.0 * math.pi, 2400)
+        vals = np.cos(phis) - c1 + (phis - phi1) * s1
+        crossings = np.where(vals[:-1] * vals[1:] <= 0.0)[0]
+        if len(crossings) < 3:
+            continue
+        idx = crossings[2]
+        a, b = float(phis[idx]), float(phis[idx + 1])
+        for _ in range(40):
+            m = 0.5 * (a + b)
+            if (math.cos(a) - c1 + (a - phi1) * s1) * (math.cos(m) - c1 + (m - phi1) * s1) <= 0.0:
+                b = m
+            else:
+                a = m
+        phi_r = 0.5 * (a + b)
+        p2_grid = np.linspace(2.0 * math.pi + 0.05, 2.0 * math.pi + 1.10, 200)
+        x2_vals = np.cos(phi_r) - np.cos(p2_grid) + (phi_r - p2_grid) * np.sin(p2_grid)
+        c3_idx = np.where(x2_vals[:-1] * x2_vals[1:] <= 0.0)[0]
+        if len(c3_idx) == 0:
+            continue
+        aa, bb = float(p2_grid[c3_idx[0]]), float(p2_grid[c3_idx[0] + 1])
+        for _ in range(40):
+            mm = 0.5 * (aa + bb)
+            fa = math.cos(phi_r) - math.cos(aa) + (phi_r - aa) * math.sin(aa)
+            fm = math.cos(phi_r) - math.cos(mm) + (phi_r - mm) * math.sin(mm)
+            if fa * fm <= 0.0:
+                bb = mm
+            else:
+                aa = mm
+        p2 = 0.5 * (aa + bb)
+        v1_r = -(E0 / omega) * (math.sin(phi_r) - math.sin(phi1))
+        v2_r = -(E0 / omega) * (math.sin(phi_r) - math.sin(p2))
+        Ek_tot = 0.5 * (v1_r * v1_r + v2_r * v2_r)
+        if best_c3 is None or Ek_tot > best_c3["Ek_au"]:
+            best_c3 = {"phi1": float(phi1), "phi2": p2, "phi_r": phi_r, "Ek_au": Ek_tot}
+
     for eps in eps_list:
         s = E0 / math.sqrt(1.0 + eps * eps)
 
@@ -283,6 +363,7 @@ def solve_2e_der_ellipticity(omega, E0, eps_list):
                 "vy1_req": vy1_use,
                 "vy2_req": vy2_use,
                 "w_trans": w_trans,
+                "w_lon": adk_lon,
                 "w_tot": w_trans * adk_lon,
                 "E_der_eV": (I0_AU + Ek_tot) * HA_EV,
             }
@@ -291,19 +372,27 @@ def solve_2e_der_ellipticity(omega, E0, eps_list):
         c1_vee = eval_case(best_c1, True)
         c2_nov = eval_case(best_c2, False)
         c2_vee = eval_case(best_c2, True)
+        c3_nov = eval_case(best_c3, False)
+        c3_vee = eval_case(best_c3, True)
         der_results.append({
             "eps": eps,
             "c1_nov": c1_nov,
             "c1_vee": c1_vee,
             "c2_nov": c2_nov,
             "c2_vee": c2_vee,
+            "c3_nov": c3_nov,
+            "c3_vee": c3_vee,
         })
 
     # Normalize relative yields to eps = 0
-    for key in ["c1_nov", "c1_vee", "c2_nov", "c2_vee"]:
+    for key in ["c1_nov", "c1_vee", "c2_nov", "c2_vee", "c3_nov", "c3_vee"]:
         w0 = der_results[0][key]["w_tot"]
+        wt0 = der_results[0][key]["w_trans"]
+        wl0 = der_results[0][key]["w_lon"]
         for r in der_results:
             r[key]["rel_yield"] = r[key]["w_tot"] / max(w0, 1e-300)
+            r[key]["rel_trans"] = r[key]["w_trans"] / max(wt0, 1e-300)
+            r[key]["rel_lon"] = r[key]["w_lon"] / max(wl0, 1e-300)
 
     return {
         "omega_au": omega,
@@ -311,6 +400,7 @@ def solve_2e_der_ellipticity(omega, E0, eps_list):
         "Up_eV": Up_eV,
         "case1_phases": best_c1,
         "case2_phases": best_c2,
+        "case3_phases": best_c3,
         "ser": ser_results,
         "der": der_results,
     }
