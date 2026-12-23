@@ -453,7 +453,7 @@ def make_figS2_mainelliptical_diagnostics(data_root):
     drv = meta["driver_S3_S0_theory"]
 
     ax_d.axhline(0.0, color="#475569", lw=0.95)
-    ax_d.axhline(drv, color="#475569", ls=":", lw=1.25, label=rf"Driver $S_3/S_0=+{drv:.2f}$")
+    ax_d.axhline(drv, color="#475569", ls=":", lw=1.25, label=rf"Driver $S_3/S_0=+{drv:.3f}$")
     ax_d.plot(q_arr, s3_112, "s-", color="#0369a1", lw=1.9, ms=5.0, zorder=5,
               label=r"112-ch Full ($\varepsilon=0.20$)")
     ax_d.plot(q_arr, s3_k0, "^-", color="#059669", lw=1.65, ms=5.2, zorder=4,

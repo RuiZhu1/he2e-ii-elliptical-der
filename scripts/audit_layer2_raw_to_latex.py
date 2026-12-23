@@ -466,11 +466,15 @@ def main():
     verify("Red-Line 293ch DER(100-155)/SER ratio", a_293_100 / a_293_ser, 1.99, rel_tol=0.015)
 
     # Cross-basis 293ch S3/S0 disclosure (sin4 ±0.50 & Hann ±0.45)
-    for q, c_sin4, c_hann in [(33, +0.46, +0.44), (35, +0.37, +0.41), (43, +0.10, +0.10), (45, +0.17, +0.18)]:
+    for q, c_sin4, c_hann in [(33, +0.46, +0.44), (35, +0.37, +0.41), (43, +0.10, +0.10), (45, +0.17, +0.18), (49, -0.44, -0.40)]:
         _, s3_s4 = bin_stokes(full_293[0.20][0], q)
         _, s3_hn = harm_hann(full_293[0.20][2], full_293[0.20][3], full_293[0.20][6], q)
         verify(f"Red-Line 293ch H{q} S3/S0 (sin4)", s3_s4, c_sin4, abs_tol=0.012, rel_tol=0.05)
         verify(f"Red-Line 293ch H{q} S3/S0 (Hann)", s3_hn, c_hann, abs_tol=0.012, rel_tol=0.05)
+    _, s3_112_35_hn = harm_hann(full_112[0.20][2], full_112[0.20][3], full_112[0.20][6], 35)
+    _, s3_112_49_hn = harm_hann(full_112[0.20][2], full_112[0.20][3], full_112[0.20][6], 49)
+    verify("Red-Line 112ch H35 S3/S0 (Hann)", s3_112_35_hn, +0.73, abs_tol=0.012, rel_tol=0.03)
+    verify("Red-Line 112ch H49 S3/S0 (Hann)", s3_112_49_hn, +0.66, abs_tol=0.012, rel_tol=0.03)
 
     # Driver helicity sign equivalence between Main Text (e^-iwt, 2 Im(Ax Ay*)) and SM (e^+iwt, 2 Im(Ax* Ay))
     d_drv = full_112[0.20][0]

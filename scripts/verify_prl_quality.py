@@ -177,10 +177,14 @@ def main():
     # Fig 3 (2-col, 10.00x4.75): 300/(10/4.75)+40 = 183
     # Fig 4 (2-col, 10.00x4.45): 300/(10/4.45)+40 = 174
     fig_words = 151 + 148 + 183 + 174
-    table_words = 13 + int(round(6.5 * 13))  # 98
+    tab_blocks = re.findall(r"\\begin\{tabular\}.*?\\end\{tabular\}", main_body, flags=re.S)
+    n_tab_rows = sum(len(re.findall(r"\\\\", tb)) for tb in tab_blocks)
+    n_tab_fn = len(re.findall(r"\\footnotetext\[\d+\]", main_body))
+    n_tab_lines = max(14, n_tab_rows + n_tab_fn)
+    table_words = 13 + int(round(6.5 * n_tab_lines))
     total_prl_words = prose_words + cap_words + len(eqs) * 16 + fig_words + table_words
     check("APS PRL word-equivalent budget (<= 3750)", total_prl_words <= 3750,
-          f"{total_prl_words} / 3750 (prose={prose_words}, caps={cap_words}, figs={fig_words}, tab={table_words}, eqs={len(eqs)*16})")
+          f"{total_prl_words} / 3750 (prose={prose_words}, caps={cap_words}, figs={fig_words}, tab={table_words} [{n_tab_lines} lines], eqs={len(eqs)*16})")
 
     # 10. LaTeX log cleanliness for both PDFs
     for lbl, log in [("Main Text", main_log), ("Supplemental Material", sm_log)]:
