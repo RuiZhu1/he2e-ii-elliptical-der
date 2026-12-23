@@ -422,11 +422,11 @@ def main():
     verify("Table I: 2D SC 1e SER Y0.30/Y0", sc_ser_y[6], 7.07e-2, rel_tol=0.01)
     for k_sc, ca, chw, cy30, lbl in [
         ("c2_nov", 72.1, 0.098, None,    "2D SC Case II (Vee=0)"),
-        ("c2_vee", 72.9, 0.098, 1.48e-3, "2D SC Case II (Vee=1)"),
+        ("c2_vee", 73.0, 0.097, 1.47e-3, "2D SC Case II (Vee=1)"),
         ("c3_nov", 78.9, 0.094, None,    "2D SC Case III 1+3 (Vee=0)"),
-        ("c3_vee", 84.4, 0.091, 5.31e-4, "2D SC Case III 1+3 (Vee=1)"),
+        ("c3_vee", 84.1, 0.091, 5.44e-4, "2D SC Case III 1+3 (Vee=1)"),
         ("c1_nov", 86.3, 0.090, None,    "2D SC Case I (Vee=0)"),
-        ("c1_vee", 93.4, 0.086, None,    "2D SC Case I (Vee=1)"),
+        ("c1_vee", 93.3, 0.086, None,    "2D SC Case I (Vee=1)"),
     ]:
         ys_sc = [r[k_sc]["rel_yield"] for r in sc_res["der"]]
         a_k, hw_k = fit_alpha(eps_all, ys_sc)
@@ -442,15 +442,15 @@ def main():
     # Transverse vs longitudinal ADK breakdown
     for k_sc, ct, cl, lbl in [
         ("c2_vee", 52.5, 20.4, "Case II (1+2)"),
-        ("c3_vee", 63.9, 20.5, "Case III (1+3)"),
-        ("c1_vee", 73.8, 19.6, "Case I (1+1)"),
+        ("c3_vee", 63.6, 20.5, "Case III (1+3)"),
+        ("c1_vee", 73.7, 19.6, "Case I (1+1)"),
     ]:
         at_tr, _ = fit_alpha(eps_all, [r[k_sc]["rel_trans"] for r in sc_res["der"]])
         at_lo, _ = fit_alpha(eps_all, [r[k_sc]["rel_lon"] for r in sc_res["der"]])
         verify(f"Red-Line SC {lbl}: alpha_trans", at_tr, ct, rel_tol=0.015)
         verify(f"Red-Line SC {lbl}: alpha_lon", at_lo, cl, rel_tol=0.015)
     a_c3_v, hw_c3_v = fit_alpha(eps_all, [r["c3_vee"]["rel_yield"] for r in sc_res["der"]])
-    verify("Red-Line SC 1+3: eps_1/2 / eps_1/2_SER", hw_c3_v / hw_sc1, 0.594, rel_tol=0.01)
+    verify("Red-Line SC 1+3: eps_1/2 / eps_1/2_SER", hw_c3_v / hw_sc1, 0.595, rel_tol=0.01)
 
     # 293ch internal SER steepening & DER/SER ratio disclosure
     drop_293_ser = band_int(full_293[0.00][2], full_293[0.00][3], 55, 75) / band_int(full_293[0.20][2], full_293[0.20][3], 55, 75)

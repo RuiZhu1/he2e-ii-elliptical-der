@@ -8,11 +8,12 @@ Recombination in Six-Dimensional Helium) and writes a structured error report to
     results/swarm_audit/p2_error_report.json
 
 Mandatory Anti-OOM Safeguards:
-  - Checks /proc/meminfo MemAvailable >= 1,800,000 kB before EVERY simulation.
+  - Checks /proc/meminfo MemAvailable >= 3,670,016 kB (3.50 GiB) before EVERY simulation.
   - Strictly caps all local 6D grids at N_chan * Nr^2 <= 2.2e5 (<< 1.0e6 limit).
-  - Caps OpenMP concurrency at --threads 6 (OMP_NUM_THREADS=6).
+  - Caps OpenMP/BLAS concurrency at --threads 4 (OMP_NUM_THREADS=4, OPENBLAS_NUM_THREADS=1,
+    MKL_NUM_THREADS=1, MALLOC_ARENA_MAX=2 set in os.environ prior to importing NumPy/SciPy).
   - Designed to execute cleanly inside:
-      flock -w 600 /tmp/he2e_sim.lock prlimit --as=2147483648 python scripts/audit_swarm_p2_numerics.py
+      flock -w 600 /tmp/he2e_sim.lock prlimit --as=1610612736 python scripts/audit_swarm_p2_numerics.py
 
 Suites:
   1. Multi-ellipticity (eps = 0.00, 0.20, 0.35, 0.50) independent 6D cross-algorithm
@@ -35,14 +36,21 @@ Suites:
   6. Local C++ centrifugal Nyquist time-step stability check (lmax = 4, dr = 0.16:
      dt = 0.010 [dt*omega_cent = 3.91 > pi] vs dt = 0.005 [1.95 < pi]).
   7. First-principles 2D semiclassical trajectory & ADK longitudinal/transverse decay
-     verification (1e SER, 1+2, 1+3 [alpha = 84.4, eps_{1/2} = 0.091, ratio 0.594], 1+1),
-     RK4 refinement convergence (n_steps = 200 vs 1000), Newton return residual < 1e-10,
+     verification (1e SER, 1+2, 1+3 [alpha = 84.1, eps_{1/2} = 0.091, ratio 0.595], 1+1),
+     two-stage RK4 refinement convergence (n_steps = 400 vs 1200), Newton return residual < 1e-10,
      and analytical small-eps longitudinal ADK curvature cross-check.
 """
+import os
+
+# Must be set in os.environ BEFORE importing NumPy/SciPy to prevent BLAS/arena virtual-memory bloat!
+os.environ["OMP_NUM_THREADS"] = "4"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["MALLOC_ARENA_MAX"] = "2"
+
 import csv
 import json
 import math
-import os
 import resource
 import subprocess
 import sys
@@ -64,7 +72,7 @@ if not os.path.exists(BIN):
 
 MIN_MEM_AVAILABLE_KB = 3670016
 MAX_GRID_ELEMENTS = 1000000
-THREADS = 6
+THREADS = 4
 HA_EV = 27.211386245988
 
 
@@ -768,7 +776,7 @@ def main():
     a_c3_tr, _ = fit_alpha_030([r["c3_vee"]["rel_trans"] for r in sc_res["der"]])
     a_c3_lo, _ = fit_alpha_030([r["c3_vee"]["rel_lon"] for r in sc_res["der"]])
 
-    # High-precision n_steps=1000 RK4 & tol=1e-10 Newton convergence check for 1+3 (Case III)
+    # High-precision n_steps=1200 two-stage RK4 & tol=1e-11 Newton convergence check for 1+3 (Case III)
     c3p = sc_res["case3_phases"]
     p1, p2, pr = c3p["phi1"], c3p["phi2"], c3p["phi_r"]
     t1, t2, tr = p1 / omega_400, p2 / omega_400, pr / omega_400
@@ -779,20 +787,20 @@ def main():
         vy1 = -(s * eps / omega_400) * ((math.sin(pr) - math.sin(p1)) / (pr - p1) - math.cos(p1))
         vy2 = -(s * eps / omega_400) * ((math.sin(pr) - math.sin(p2)) / (pr - p2) - math.cos(p2))
         if eps > 0.0:
-            for _ in range(12):
-                st0 = sc2e.rk4_2e_pair(t1, t2, vy1, vy2, tr, E0_400, omega_400, eps, 1.0, 0.8, 1000)
+            for _ in range(25):
+                st0 = sc2e.rk4_2e_pair(t1, t2, vy1, vy2, tr, E0_400, omega_400, eps, 1.0, 0.8, 1200)
                 f0 = np.array([st0[1], st0[5]])
-                if np.linalg.norm(f0) < 1e-10:
+                if np.linalg.norm(f0) <= 1e-11:
                     break
                 dv = 1e-6
-                st1 = sc2e.rk4_2e_pair(t1, t2, vy1 + dv, vy2, tr, E0_400, omega_400, eps, 1.0, 0.8, 1000)
-                st2 = sc2e.rk4_2e_pair(t1, t2, vy1, vy2 + dv, tr, E0_400, omega_400, eps, 1.0, 0.8, 1000)
+                st1 = sc2e.rk4_2e_pair(t1, t2, vy1 + dv, vy2, tr, E0_400, omega_400, eps, 1.0, 0.8, 1200)
+                st2 = sc2e.rk4_2e_pair(t1, t2, vy1, vy2 + dv, tr, E0_400, omega_400, eps, 1.0, 0.8, 1200)
                 J = np.column_stack([(np.array([st1[1], st1[5]]) - f0) / dv,
                                      (np.array([st2[1], st2[5]]) - f0) / dv])
                 delta = np.linalg.solve(J, -f0)
                 vy1 += float(delta[0])
                 vy2 += float(delta[1])
-            stf = sc2e.rk4_2e_pair(t1, t2, vy1, vy2, tr, E0_400, omega_400, eps, 1.0, 0.8, 1000)
+            stf = sc2e.rk4_2e_pair(t1, t2, vy1, vy2, tr, E0_400, omega_400, eps, 1.0, 0.8, 1200)
             max_newton_res = max(max_newton_res, float(np.linalg.norm([stf[1], stf[5]])))
         Em1 = math.hypot(*sc2e.field_xy(t1, E0_400, omega_400, eps))
         Em2 = math.hypot(*sc2e.field_xy(t2, E0_400, omega_400, eps))
@@ -801,7 +809,7 @@ def main():
         w_c3_fine.append(wt * wl)
     a_c3_fine, hw_c3_fine = fit_alpha_030(w_c3_fine)
 
-    # Analytical zero-eps longitudinal ADK curvature formula check (evaluated at eps=0.02):
+    # Analytical zero-eps longitudinal ADK curvature formula check (evaluated at eps=0.01):
     # At small eps, |E(t_j)| = E0 * sqrt(cos^2(phi_j) + eps^2 sin^2(phi_j)) / sqrt(1 + eps^2)
     # => |E(t_j)|^{-1} = (1 / (E0 |cos phi_j|)) * [1 + 0.5 * (1 - tan^2 phi_j) * eps^2 + O(eps^4)]
     alpha_lon_analytic_eps0 = (
@@ -817,30 +825,30 @@ def main():
         + 2.0 * (2.0 * sc2e.IP2_AU) ** 1.5 / 3.0 * (1.0 / Em2_t - 1.0 / Em2_0)
     ) / (eps_tiny ** 2)
 
-    record("S7", "2D SC 1+3 (Case III) alpha = 84.4 & eps_1/2 = 0.091",
-           abs(a_c3_sc - 84.4) < 0.15 and abs(hw_c3_sc - 0.091) < 0.001,
-           f"alpha={a_c3_sc:.3f}, eps_1/2={hw_c3_sc:.5f}", "84.4, 0.091")
+    record("S7", "2D SC 1+3 (Case III) alpha = 84.1 & eps_1/2 = 0.091",
+           abs(a_c3_sc - 84.1) < 0.15 and abs(hw_c3_sc - 0.091) < 0.001,
+           f"alpha={a_c3_sc:.3f}, eps_1/2={hw_c3_sc:.5f}", "84.1, 0.091")
     record("S7", "2D SC 1+3 transverse + longitudinal budget sum",
            abs((a_c3_tr + a_c3_lo) - a_c3_sc) < 1e-10,
            f"{a_c3_tr:.2f} + {a_c3_lo:.2f} = {a_c3_tr+a_c3_lo:.2f}", "== alpha_tot")
-    record("S7", "2D SC 1+3 RK4 convergence (n_steps=200 vs 1000, tol=1e-10)",
-           abs(a_c3_fine - a_c3_sc) / a_c3_sc < 0.003 and max_newton_res < 1e-9,
-           f"rel_diff={100*abs(a_c3_fine-a_c3_sc)/a_c3_sc:.3f}%, y_res={max_newton_res:.2e}", "< 0.3%, < 1e-9")
+    record("S7", "2D SC 1+3 two-stage RK4 convergence (n_steps=400 vs 1200, tol=1e-11)",
+           abs(a_c3_fine - a_c3_sc) / a_c3_sc < 1e-6 and max_newton_res < 1e-10,
+           f"rel_diff={100*abs(a_c3_fine-a_c3_sc)/a_c3_sc:.6f}%, y_res={max_newton_res:.2e}", "< 1e-4%, < 1e-10")
     record("S7", "Analytical eps->0 longitudinal ADK Taylor slope vs numerical",
            abs(dlog_wlon - alpha_lon_analytic_eps0) / alpha_lon_analytic_eps0 < 1e-3,
            f"num={dlog_wlon:.4f} vs exact={alpha_lon_analytic_eps0:.4f}", "< 0.1% diff")
-    record("S7", "2D SC 1+3 narrowing ratio eps_1/2(1+3)/eps_1/2(SER) = 0.594",
-           abs(hw_c3_sc / hw_ser_sc - 0.594) < 0.002,
-           f"{hw_c3_sc / hw_ser_sc:.4f}", "0.594 +- 0.002")
+    record("S7", "2D SC 1+3 narrowing ratio eps_1/2(1+3)/eps_1/2(SER) = 0.595",
+           abs(hw_c3_sc / hw_ser_sc - 0.595) < 0.002,
+           f"{hw_c3_sc / hw_ser_sc:.4f}", "0.595 +- 0.002")
 
     report["suites"]["S7_semiclassical_2d_der_model"] = {
         "ser_1e": {"alpha": a_ser_sc, "eps_half": hw_ser_sc},
         "case2_1plus2_vee1": {"alpha": a_c2_sc, "eps_half": hw_c2_sc, "E_der_eV": sc_res["der"][0]["c2_vee"]["E_der_eV"]},
         "case3_1plus3_vee1": {
-            "alpha_n200": a_c3_sc,
-            "eps_half_n200": hw_c3_sc,
-            "alpha_n1000_exact": a_c3_fine,
-            "eps_half_n1000_exact": hw_c3_fine,
+            "alpha_n400": a_c3_sc,
+            "eps_half_n400": hw_c3_sc,
+            "alpha_n1200_exact": a_c3_fine,
+            "eps_half_n1200_exact": hw_c3_fine,
             "alpha_trans": a_c3_tr,
             "alpha_lon": a_c3_lo,
             "trans_fraction": a_c3_tr / a_c3_sc,

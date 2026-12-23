@@ -27,6 +27,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.patches import Patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -521,21 +522,18 @@ def make_figS3_semiclassical_yields():
     ax = fig.add_axes([0.145, 0.125, 0.820, 0.565])
 
     e_dense = np.linspace(0.0, 0.51, 200)
-    ax.semilogy(eps, y_ser_sc, "-", color="#0284c7", lw=2.1, label=r"2D SC 1e SER ($\alpha=29.8$)")
-    ax.semilogy(e_dense, np.exp(-2.0 * alpha_ser * e_dense ** 2), "--", color="#111827", lw=2.1,
-                label=r"2e law $[Y_{\mathrm{SER}}]^2$ ($2\alpha_{1\mathrm{e}}=61.5$)")
-    ax.semilogy(eps, y_c2_nov, ":", color="#0d9488", lw=2.0, label=r"SC $1+2$ ($V_{ee}=0$, $\alpha=72.1$)")
-    ax.semilogy(eps, y_c2_vee, "-.", color="#059669", lw=2.2, label=r"SC $1+2$ ($V_{ee}=1$, $\alpha=72.9$)")
-    ax.semilogy(eps, y_c3_vee, "--", color="#7c3aed", lw=2.15, label=r"SC $1+3$ ($V_{ee}=1$, $\alpha=84.4$)")
-    ax.semilogy(eps, y_c1_nov, ":", color="#d97706", lw=1.95, label=r"SC $1+1$ ($V_{ee}=0$, $\alpha=86.3$)")
-    ax.semilogy(eps, y_c1_vee, "-", color="#dc2626", lw=1.95, label=r"SC $1+1$ ($V_{ee}=1$, $\alpha=93.4$)")
+    h_sc1, = ax.semilogy(eps, y_ser_sc, "-", color="#0284c7", lw=2.1)
+    h_2e, = ax.semilogy(e_dense, np.exp(-2.0 * alpha_ser * e_dense ** 2), "--", color="#111827", lw=2.1)
+    h_c2n, = ax.semilogy(eps, y_c2_nov, ":", color="#0d9488", lw=2.0)
+    h_c2v, = ax.semilogy(eps, y_c2_vee, "-.", color="#059669", lw=2.2)
+    h_c3v, = ax.semilogy(eps, y_c3_vee, "--", color="#7c3aed", lw=2.15)
+    h_c1n, = ax.semilogy(eps, y_c1_nov, ":", color="#d97706", lw=1.95)
+    h_c1v, = ax.semilogy(eps, y_c1_vee, "-", color="#dc2626", lw=1.95)
 
-    ax.semilogy(e6, y6_21, "o", color="#0284c7", mfc="white", mew=1.5, ms=5.8, zorder=6,
-                label=r"6D TDSE SER (H21)")
-    ax.semilogy(e6, y6_35, "^", color="#7c3aed", mfc="white", mew=1.3, ms=5.0, zorder=6.1)
-    ax.semilogy(e6, y6_43, "s", color="#7c3aed", mfc="white", mew=1.3, ms=5.0, zorder=6.2)
-    ax.semilogy(e6, y6_45, "D", color="#be185d", ms=5.4, zorder=6.5,
-                label=r"6D TDSE DER (H35, H43, H45)")
+    h_6ser, = ax.semilogy(e6, y6_21, "o", color="#0284c7", mfc="white", mew=1.5, ms=5.8, zorder=6)
+    h_6d35, = ax.semilogy(e6, y6_35, "^", color="#7c3aed", mfc="white", mew=1.3, ms=5.0, zorder=6.1)
+    h_6d43, = ax.semilogy(e6, y6_43, "s", color="#7c3aed", mfc="white", mew=1.3, ms=5.0, zorder=6.2)
+    h_6d45, = ax.semilogy(e6, y6_45, "D", color="#be185d", ms=5.4, zorder=6.5)
 
     ax.set_xlim(-0.015, 0.515)
     ax.set_ylim(1e-7, 2.5)
@@ -547,10 +545,26 @@ def make_figS3_semiclassical_yields():
     ax.tick_params(top=True, right=True, which="both")
     ax.grid(True, which="major", ls=":", lw=0.6, color="#cbd5e1", alpha=0.75)
 
+    leg_handles = [
+        h_sc1, h_2e, h_c2n, h_c2v, h_c3v, h_c1n, h_c1v, h_6ser, (h_6d35, h_6d43, h_6d45),
+    ]
+    leg_labels = [
+        r"2D SC 1e SER ($\alpha=29.8$)",
+        r"2e law $[Y_{\mathrm{SER}}]^2$ ($2\alpha_{1\mathrm{e}}=61.5$)",
+        r"SC $1+2$ ($V_{ee}=0$, $\alpha=72.1$)",
+        r"SC $1+2$ ($V_{ee}=1$, $\alpha=73.0$)",
+        r"SC $1+3$ ($V_{ee}=1$, $\alpha=84.1$)",
+        r"SC $1+1$ ($V_{ee}=0$, $\alpha=86.3$)",
+        r"SC $1+1$ ($V_{ee}=1$, $\alpha=93.3$)",
+        r"6D TDSE SER (H21)",
+        r"6D TDSE DER (H35, H43, H45)",
+    ]
     leg = ax.legend(
+        leg_handles, leg_labels,
+        handler_map={tuple: HandlerTuple(ndivide=None, pad=0.25)},
         loc="lower left", bbox_to_anchor=(0.0, 1.035, 1.0, 0.30), mode="expand",
-        ncol=2, fontsize=9.1, handlelength=1.65, handletextpad=0.35,
-        columnspacing=0.60, borderpad=0.34, labelspacing=0.22, **LEGEND_STYLE,
+        ncol=2, fontsize=9.0, handlelength=1.85, handletextpad=0.35,
+        columnspacing=0.55, borderpad=0.34, labelspacing=0.22, **LEGEND_STYLE,
     )
     leg.get_frame().set_linewidth(0.85)
 

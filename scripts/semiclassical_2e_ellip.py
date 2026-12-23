@@ -78,53 +78,63 @@ def analytic_1e_return(phi0, omega, E0, eps):
 
 
 def rk4_2e_pair(t1, t2, vy1, vy2, t_end, E0, omega, eps, vee_scale=1.0, soft_a=0.8, n_steps=400):
-    """Integrate exact 2D Newton equations for two electrons in elliptical field + mutual Coulomb V_ee.
-    Electron 1 born at t1, electron 2 born at t2 (t2 >= t1); before t2 electron 2 stays at core."""
-    dt = (t_end - t1) / n_steps
-    # State: [x1, y1, vx1, vy1, x2, y2, vx2, vy2]
-    # Small initial separation along +/-x (tunnel exit r_exit ~ Ip/|E|)
+    """Integrate 2D Newton equations for two electrons in elliptical field + mutual Coulomb V_ee
+    using exact two-stage RK4 integration over [t1, t2] and [t2, t_end] (eliminating O(dt)
+    release-time step-crossing jitter). Electron 1 is born at t1; electron 2 remains bound at
+    the core until its exact release at t2 (t2 >= t1)."""
     Ex1, Ey1 = field_xy(t1, E0, omega, eps)
     r_ex1 = min(3.0, IP1_AU / max(math.hypot(Ex1, Ey1), 0.05))
-    x1, y1 = -math.copysign(r_ex1, Ex1), 0.0
-    vx1, vy1_c = 0.0, vy1
-    x2, y2, vx2, vy2_c = 0.0, 0.0, 0.0, 0.0
-    e2_free = False
+    st = np.array([-math.copysign(r_ex1, Ex1), 0.0, 0.0, vy1, 0.0, 0.0, 0.0, 0.0], dtype=float)
 
-    def deriv(t, st, free2):
+    def deriv_stage1(t, s1):
         ex, ey = field_xy(t, E0, omega, eps)
-        fx1, fy1 = -ex, -ey
-        fx2, fy2 = (-ex, -ey) if free2 else (0.0, 0.0)
-        if vee_scale > 0.0 and free2:
-            dx = st[0] - st[4]
-            dy = st[1] - st[5]
+        return np.array([s1[2], s1[3], -ex, -ey, 0.0, 0.0, 0.0, 0.0])
+
+    def deriv_stage2(t, s2):
+        ex, ey = field_xy(t, E0, omega, eps)
+        fx1, fy1, fx2, fy2 = -ex, -ey, -ex, -ey
+        if vee_scale > 0.0:
+            dx = s2[0] - s2[4]
+            dy = s2[1] - s2[5]
             d2 = dx * dx + dy * dy + soft_a * soft_a
             inv_d3 = vee_scale / (d2 * math.sqrt(d2))
             fx1 += dx * inv_d3
             fy1 += dy * inv_d3
             fx2 -= dx * inv_d3
             fy2 -= dy * inv_d3
-        return np.array([
-            st[2], st[3], fx1, fy1,
-            st[6] if free2 else 0.0, st[7] if free2 else 0.0, fx2, fy2
-        ])
+        return np.array([s2[2], s2[3], fx1, fy1, s2[6], s2[7], fx2, fy2])
 
-    st = np.array([x1, y1, vx1, vy1_c, x2, y2, vx2, vy2_c], dtype=float)
-    t = t1
-    for _ in range(n_steps):
-        if not e2_free and t + 0.5 * dt >= t2:
-            e2_free = True
-            Ex2, Ey2 = field_xy(t2, E0, omega, eps)
-            r_ex2 = min(2.5, IP2_AU / max(math.hypot(Ex2, Ey2), 0.05))
-            st[4] = -math.copysign(r_ex2, Ex2)
-            st[5] = 0.0
-            st[6] = 0.0
-            st[7] = vy2
-        k1 = deriv(t, st, e2_free)
-        k2 = deriv(t + 0.5 * dt, st + 0.5 * dt * k1, e2_free)
-        k3 = deriv(t + 0.5 * dt, st + 0.5 * dt * k2, e2_free)
-        k4 = deriv(t + dt, st + dt * k3, e2_free)
-        st = st + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
-        t += dt
+    total_span = max(t_end - t1, 1e-12)
+    if t2 > t1:
+        n1 = max(20, int(round(n_steps * (t2 - t1) / total_span)))
+        dt1 = (t2 - t1) / n1
+        t = t1
+        for _ in range(n1):
+            k1 = deriv_stage1(t, st)
+            k2 = deriv_stage1(t + 0.5 * dt1, st + 0.5 * dt1 * k1)
+            k3 = deriv_stage1(t + 0.5 * dt1, st + 0.5 * dt1 * k2)
+            k4 = deriv_stage1(t + dt1, st + dt1 * k3)
+            st = st + (dt1 / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+            t += dt1
+
+    Ex2, Ey2 = field_xy(t2, E0, omega, eps)
+    r_ex2 = min(2.5, IP2_AU / max(math.hypot(Ex2, Ey2), 0.05))
+    st[4] = -math.copysign(r_ex2, Ex2)
+    st[5] = 0.0
+    st[6] = 0.0
+    st[7] = vy2
+
+    if t_end > t2:
+        n2 = max(40, int(round(n_steps * (t_end - t2) / total_span)))
+        dt2 = (t_end - t2) / n2
+        t = t2
+        for _ in range(n2):
+            k1 = deriv_stage2(t, st)
+            k2 = deriv_stage2(t + 0.5 * dt2, st + 0.5 * dt2 * k1)
+            k3 = deriv_stage2(t + 0.5 * dt2, st + 0.5 * dt2 * k2)
+            k4 = deriv_stage2(t + dt2, st + dt2 * k3)
+            st = st + (dt2 / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+            t += dt2
     return st
 
 
@@ -282,26 +292,28 @@ def solve_2e_der_ellipticity(omega, E0, eps_list):
 
             vy1_use, vy2_use = vy1_0, vy2_0
             if use_vee and eps > 0.0:
-                # 2D Newton shooting: find (vy1, vy2) so BOTH y1(t_r)=0 and y2(t_r)=0 under mutual V_ee!
+                # Converged 2D Newton shooting: find (vy1, vy2) so BOTH y1(t_r)=0 and y2(t_r)=0
+                # to tol <= 1e-10 at the longitudinal return phase!
                 t1, t2, tr = p1 / omega, p2 / omega, pr / omega
-                for _ in range(5):
-                    st0 = rk4_2e_pair(t1, t2, vy1_use, vy2_use, tr, E0, omega, eps, vee_scale=1.0, n_steps=200)
+                f0 = None
+                for _ in range(25):
+                    st0 = rk4_2e_pair(t1, t2, vy1_use, vy2_use, tr, E0, omega, eps, vee_scale=1.0, n_steps=400)
                     f0 = np.array([st0[1], st0[5]])
-                    if np.linalg.norm(f0) < 1e-4:
+                    if float(np.linalg.norm(f0)) <= 1e-10:
                         break
-                    dv = 1e-3
-                    st1 = rk4_2e_pair(t1, t2, vy1_use + dv, vy2_use, tr, E0, omega, eps, vee_scale=1.0, n_steps=200)
-                    st2 = rk4_2e_pair(t1, t2, vy1_use, vy2_use + dv, tr, E0, omega, eps, vee_scale=1.0, n_steps=200)
+                    dv = 1e-6
+                    st1 = rk4_2e_pair(t1, t2, vy1_use + dv, vy2_use, tr, E0, omega, eps, vee_scale=1.0, n_steps=400)
+                    st2 = rk4_2e_pair(t1, t2, vy1_use, vy2_use + dv, tr, E0, omega, eps, vee_scale=1.0, n_steps=400)
                     J = np.column_stack([
                         (np.array([st1[1], st1[5]]) - f0) / dv,
                         (np.array([st2[1], st2[5]]) - f0) / dv,
                     ])
-                    try:
-                        delta = np.linalg.solve(J, -f0)
-                        vy1_use += float(np.clip(delta[0], -0.3, 0.3))
-                        vy2_use += float(np.clip(delta[1], -0.3, 0.3))
-                    except np.linalg.LinAlgError:
-                        break
+                    delta = np.linalg.solve(J, -f0)
+                    vy1_use += float(delta[0])
+                    vy2_use += float(delta[1])
+                st_chk = rk4_2e_pair(t1, t2, vy1_use, vy2_use, tr, E0, omega, eps, vee_scale=1.0, n_steps=400)
+                f0 = np.array([st_chk[1], st_chk[5]])
+                assert float(np.linalg.norm(f0)) < 1e-9, f"2D Newton shooting did not converge: |f0|={np.linalg.norm(f0)}"
 
             # ADK 2e transverse suppression weight
             w_trans = math.exp(
