@@ -1,0 +1,45 @@
+# Physical Review Letters — Anonymous Referee B Report (Round 2)
+
+**Manuscript:** *Cooperative Two-Electron Ellipticity Law and Circularly Polarized Double-Electron Recombination in Six-Dimensional Helium*  
+**Authors:** Rui Zhu and Marcelo F. Ciappina  
+**Reviewer Focus:** Full-Dimensional 6D TDSE Formulation, Gauge Theory, Numerical Convergence, Semiclassical Trajectory/SFA Theory, and Formal Verification  
+**Recommendation:** **Accept for Publication in *Physical Review Letters* (Publish As-Is)**
+
+---
+
+## Overall Evaluation of the Revised Manuscript
+
+The authors have carried out an exemplary, zero-hand-waving revision that addresses every one of my six Major Comments (B1--B6) and five Minor Comments (B1--B5)---as well as the parallel experimental and AMO critiques---with new matched numerical benchmarks, exact quantum-orbit calculations, full-pulse-peak cross-algorithm verifications, and expanded machine-checked formal proofs. I have independently re-audited the revised Main Text (`manuscript_prl.tex`, $3{,}658 / 3{,}750$ official APS PRL word equivalents), the expanded Supplemental Material (`supplemental_prl.tex`, 14 pages, 7 tables, 4 figures), all rendered PDF pages of both documents, the 529-item raw-to-LaTeX numerical verification suite, the full-pulse-peak 6D Runge--Kutta cross-check data, and all 50 theorems in `formal/EllipticalHHGProofs.lean` (verified directly with the Lean 4 v4.35.0 kernel and `#print axioms`).
+
+Every mathematical, computational, semiclassical, and formal issue identified in Round 1 has been resolved completely and transparently.
+
+---
+
+## Point-by-Point Verification of Round 1 Resolutions
+
+1. **Major Comment B1 (Truncated Velocity-Gauge Commutator Algebra & Linear Length-Gauge SER Excess) — RESOLVED:**  
+   Main Text p.~2 and SM Sec.~S3 [Eqs.~(S9)--(S10)] now state the exact partial-wave boundary commutator norm ($\|[\hat{x}_{j,\mathrm{trunc}},\hat{y}_{j,\mathrm{trunc}}]\|_2 = 3/7 \approx 0.4286$ at $l_{\max}=3$) and write $[\hat{p}_{x,j,\mathrm{trunc}},\hat{p}_{y,j,\mathrm{trunc}}] = -[\hat{x}_{j,\mathrm{trunc}},\hat{y}_{j,\mathrm{trunc}}]\partial_{r_j}^2 + O(1/r_j)$, accurately distinguishing the radially bounded $O(A_0^2 k_r^2 r_j^0)$ advection commutator from the $1/r_j$-decaying centrifugal torque and the analytical removal of the continuum quiver phase $\exp[i\bm{A}(t)\cdot(\bm{r}_1+\bm{r}_2)]$. SM Sec.~S3 and Fig.~S1(a) also explicitly explain the $6.03$-fold raw SER excess ($2.85$ vs. $4.73\times 10^{-1}$) and $2.97$-fold raw DER excess of length gauge at $\varepsilon=0$ due to angular boundary reflection when $l_{\max}=3 \ll A_0 r_{\mathrm{exc}}$.
+
+2. **Major Comment B2 ($L_{\max} < 2l_{\max}$ Mid-Pulse vs. Post-Pulse Exchange Residuals) — RESOLVED:**  
+   SM Table S2, Footnote a, and Sec.~S4.1 now tabulate both mid-pulse peak ($\max_t$) and post-pulse final ($t=T_p$) exchange residuals separately. The mid-pulse peak strictly exhibits the expected $O(\Delta t^2)$ Strang-commutator scaling ($1.07\times 10^{-7} \to 2.67\times 10^{-8}$ upon halving $\Delta t = 0.010 \to 0.005$ in 52 channels, a factor of $3.99$ matching $4.00$ within $0.2\%$, and $5.83\times 10^{-7}$ vs. $8.42\times 10^{-9}$ between 112 and 293 channels), while post-pulse decay to $5.5\text{--}6.7\times 10^{-15}$ at $t=T_p$ is accurately attributed to $\bm{A}(T_p)=\bm{0}$ and continuum absorber damping once Nyquist stability ($\Delta t\,\omega_{\mathrm{cent}}<\pi$) holds.
+
+3. **Major Comment B3 (293-Channel SER Steepening & Band-Integrated Stokes Invariants) — RESOLVED:**  
+   The new matched eight-cycle 3D Tong--Lin SAE velocity-gauge convergence ladder across $l_{\max}=3,4,5,6,8,12,16,31$ (SM Table S3 and Fig.~S4(a)--(b)) provides decisive proof that the 6D 293-channel ($l_{\max}=4$) $55\text{--}75\,\mathrm{eV}$ SER overshoot ($59.1$) and H19 circularity sign flip ($+0.79 \to -0.32$) are pure one-electron $l_{\max}=4$ partial-wave truncation features (`3D SAE` $l_{\max}=4$: $55\text{--}75\,\mathrm{eV} = 54.76$, $\mathrm{H19}=98.32$ [$S_3/S_0=-0.35$], $\mathrm{H21}=60.51$ [$+0.68$]), which relax smoothly to $\alpha=33.96$ ($55\text{--}75\,\mathrm{eV}$), $32.60$ ($50\text{--}75\,\mathrm{eV}$), $\mathrm{H21}=33.99$, and SER circularity $+0.158 / +0.179$ for $l_{\max}\ge 12$. Furthermore, continuous band-integrated Stokes invariants (Main Text Fig.~4(b), SM Table S5, and Fig.~S4(c)) demonstrate $0.7\%$ basis stability across the $100\text{--}155\,\mathrm{eV}$ DER plateau ($S_3^{\mathrm{band}}/S_0^{\mathrm{band}} = +0.430$ in 112-ch vs. $+0.427$ in 293-ch, compared with $+0.736$ in $K_{\max}=0$) and $6.5\text{--}7.5$-fold lateral-repulsion circularity suppression across the pre-caustic $130\text{--}148\,\mathrm{eV}$ window ($+0.834 \to +0.111$ and $+0.127$).
+
+4. **Major Comment B4 (2D Semiclassical Sensitivity Bounds, Case I Consistency & Parameter-Free Complex-Time 2e-SFA) — RESOLVED:**  
+   Main Text Table I and SM Sec.~S6 / Table S6 now benchmark the 2D trajectory model directly against exact time-origin-invariant ($2\pi$-shift residual $\le 8.9\times 10^{-16}$) complex-time elliptical 1e- and 2e-SFA with zero softening $a$ and zero tunnel-exit clamp $r_{\mathrm{ex}}$ (caustic-tracking $\alpha_{\mathrm{SER}}=35.02$, $\alpha_{1+2}=79.38$, $\alpha_{1+3}=86.63$, $\alpha_{1+1}=95.50$; plateau $-0.5\,U_p$ rates $76.73, 83.52, 91.02$; analytical near-caustic transverse/longitudinal budget $73.1\%\text{--}74.2\%$ vs. $25.8\%\text{--}26.9\%$). The Main Text strictly reserves "parameter-free" for $[Y_{\mathrm{SER}}]^2$ and exact 2e-SFA, while SM Sec.~S6 and Table S6 transparently disclose the active $3.0/2.5\,\mathrm{a.u.}$ tunnel-exit clamps, full $(a, r_{\mathrm{ex}})$ sensitivity intervals ($1+2$: $72.3\text{--}77.6$; $1+3$: $80.2\text{--}85.8$; $1+1$: $86.4\text{--}100.4$), omitted core/spreading factors, and the Case I symmetric ($164.3\,\mathrm{eV}$) versus offset-launch ($166.9\,\mathrm{eV}$) energy values.
+
+5. **Major Comment B5 (Full-Pulse-Peak Layer 1 Test 7 6D RK4 Cross-Check) — RESOLVED:**  
+   SM Sec.~S2 and Table S1 now report three full-pulse-peak ($f_{\max}=1.000$, $|\bm{E}|_{\max}=0.327\text{--}0.345\,\mathrm{a.u.}$) interacting 6D benchmarks ($l_{\max}=1$ at $\omega=0.45$ to $t=12.0\,\mathrm{a.u.}$, plus complete $1.5$-cycle pulses at $\omega=1.50$ for both $l_{\max}=1$ and $l_{\max}=2, \dim=8100, k\le 4$) with full parameter disclosure ($\omega, T_p, t_{\mathrm{tot}}, \Delta t_{\mathrm{prop}}=0.002, \Delta t_{\mathrm{RK4}}=0.001$), direct C++ binary-checkpoint versus Python uncoupled RK4 agreement on symmetry-allowed unnatural-parity channel populations ($2p^2\,{}^1P^e$ to $(1.1\text{--}1.5)\times 10^{-5}$ and $(1,2,2,+1)$ to $5.8\times 10^{-6}$ relative error), and all-sector forbidden $z$-parity sums $\le 1.70\times 10^{-30}$.
+
+6. **Major Comment B6 (Lean 4 Formal Verification Scope in `formal/EllipticalHHGProofs.lean`) — RESOLVED:**  
+   Independent kernel verification (`lean` v4.35.0 + `#print axioms` across all 50 theorems) confirms zero `sorry`, zero custom axioms, and complete coverage of all three requested extensions: (i) full $V_{ee}^{(k)}$ multipole $z$-reflection parity invariance (`vee_multipole_preserves_total_zparity`, `vee_multipole_odd_kq_flips_both_single_parities` with $k=1,q=0$ witness, and `interacting_xy_vee_preserves_zparity`), (ii) first-principles discrete frequency-bin Cauchy--Schwarz positive-semidefiniteness (`coherency_sum_psd`) and unconditional $|S_3|\le S_0$ (`bin_averaged_stokes_bounds`), and (iii) dimension-independent complex orbital-space uncorrelated DER vanishing (`one_body_dipole_der_vanishes_general`) plus rational `PosRat` cooperative $1/\sqrt{2}$ half-width narrowing (`cooperative_halfwidth_rational_ratio`).
+
+7. **Minor Comments B1--B5 & Compiled-PDF Quality — RESOLVED:**  
+   The Hann window $w(t)$, Ehrenfest acceleration $\bm{a}(t)$, and $\Delta q = \pm 0.45$ bin integration are explicitly defined in the Main Text; $\alpha_q$ and $\beta_q$ are bridged in SM Sec.~S5; spectral acceleration is renamed $\bm{\mathcal{A}}(\Omega;\varepsilon)$ to avoid colliding with $\bm{A}(t)$; $I_0^{\mathrm{grid}}$ and the $E_0 = 0.1600$ vs. $0.160141\,\mathrm{a.u.}$ note are documented; the non-variational $\Delta r = 0.16\,\mathrm{a.u.}$ $1s$ nuclear-cusp discretization offset ($-4.03\,\mathrm{mHa}$, canceling in $I_{p1}^{\mathrm{grid}}=24.564\text{--}24.571\,\mathrm{eV}$) is clearly explained in SM Sec.~S1.2; and visual inspection of all 7 Main Text and 14 SM rendered PDF pages confirms crisp `0.00 pt` panel-letter alignment, uniform `10.0 pt` rounded external legends, clean table row spacing, zero Overfull `\hbox`, and zero code/CLI jargon.
+
+---
+
+## Final Recommendation
+
+This manuscript now sets a high benchmark for full-dimensional two-electron strong-field theory, combining a thoroughly verified 6D velocity-gauge TDSE solver with exact complex-time 2e-SFA quantum-orbit theory, controlled multipole switching, and basis-stable broadband XUV polarization invariants within the strict *Physical Review Letters* length limit. I recommend **immediate acceptance for publication in *Physical Review Letters* as-is**.
