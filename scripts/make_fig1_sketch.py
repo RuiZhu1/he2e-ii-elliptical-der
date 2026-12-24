@@ -245,7 +245,7 @@ def main():
     draw_circular_photon(ax_b, -0.05, 0.30, -0.42, 1.18, color="#d97706")
     ax_b.text(-1.58, 1.24, r"Circular DER", fontsize=11.8, color="#b45309",
               fontweight="bold", ha="center", va="center")
-    ax_b.text(-1.58, 0.88, r"$|S_3|/S_0 \leq 0.88$", fontsize=11.0, color="#334155",
+    ax_b.text(-1.58, 0.88, r"Band $S_3/S_0 \leq 0.81$", fontsize=11.0, color="#334155",
               ha="center", va="center")
 
     ax_b.text(1.18, -1.40, r"$Y_{\mathrm{DER}} \approx [Y_{\mathrm{SER}}]^2 = e^{-2\alpha_{1\mathrm{e}}\varepsilon^2}$",
