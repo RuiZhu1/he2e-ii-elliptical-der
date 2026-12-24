@@ -1,0 +1,677 @@
+{
+  "binary_used": "/home/marcelo-group/Desktop/he2e-iii-entanglement/bin/qprop2e_ellip",
+  "host_anti_oom_policy": {
+    "min_mem_available_kb": 3670016,
+    "max_grid_elements": 1000000,
+    "omp_threads": 4,
+    "initial_mem_available_kb": 4946900
+  },
+  "suites": {
+    "S1_multi_ellipticity_rk4_vs_cpp": [
+      {
+        "lmax": 1,
+        "Nr": 12,
+        "dr": 0.35,
+        "eps": 0.0,
+        "n_chan_cpp": 10,
+        "total_unknowns_cpp": 1440,
+        "dim_uncoupled_py": 2304,
+        "E0_py_Ha": -3.065932341915854,
+        "E0_cpp_Ha": -3.065932341487597,
+        "abs_dE0_Ha": 4.2825698542969803e-10,
+        "err_dx_abs": 5.246943978604035e-08,
+        "err_dy_abs": 6.720803606410845e-14,
+        "err_ax_abs": 4.4432482640410775e-07,
+        "err_ay_abs": 1.5194335741773154e-13,
+        "cpp_max_ay_abs": 1.525996411981641e-13,
+        "rel_dx": 1.3081241740364284e-06,
+        "rel_dy_or_abs_at_eps0": 6.720803606410845e-14,
+        "rel_ax": 6.3796159108553375e-06,
+        "rel_ay_or_abs_at_eps0": 1.5194335741773154e-13,
+        "max_unnatural_2p2_1Pe_pop": 1.8337670908396424e-32,
+        "max_unnatural_2p2_diag_r1_eq_r2": 1.5442936699178225e-17,
+        "max_forbidden_zparity_pop_all_sectors": 7.661047225911706e-31,
+        "rk4_norm_drift": 1.7763568394002505e-15,
+        "cpp_unitarity_drift": 1.258992909924928e-12,
+        "cpp_exch_residual": 7.033110851710341e-15,
+        "mem_available_kb": 4946900,
+        "wall_sec": 2.375
+      },
+      {
+        "lmax": 1,
+        "Nr": 12,
+        "dr": 0.35,
+        "eps": 0.2,
+        "n_chan_cpp": 10,
+        "total_unknowns_cpp": 1440,
+        "dim_uncoupled_py": 2304,
+        "E0_py_Ha": -3.0659323419158575,
+        "E0_cpp_Ha": -3.065932341487597,
+        "abs_dE0_Ha": 4.2826053814337683e-10,
+        "err_dx_abs": 8.854670707769685e-08,
+        "err_dy_abs": 2.7729649850621874e-08,
+        "err_ax_abs": 4.694724441492437e-07,
+        "err_ay_abs": 3.1466060093241974e-08,
+        "cpp_max_ay_abs": 0.008578370509472358,
+        "rel_dx": 1.8541816838773988e-06,
+        "rel_dy_or_abs_at_eps0": 4.937141361934625e-06,
+        "rel_ax": 7.502532846719038e-06,
+        "rel_ay_or_abs_at_eps0": 3.668076071943435e-06,
+        "max_unnatural_2p2_1Pe_pop": 2.9540578374866816e-10,
+        "max_unnatural_2p2_diag_r1_eq_r2": 1.2806442590615301e-17,
+        "max_forbidden_zparity_pop_all_sectors": 3.748876123726297e-31,
+        "rk4_norm_drift": 2.886579864025407e-15,
+        "cpp_unitarity_drift": 1.257216553085527e-12,
+        "cpp_exch_residual": 1.032761061737518e-14,
+        "mem_available_kb": 4939496,
+        "wall_sec": 2.981
+      },
+      {
+        "lmax": 1,
+        "Nr": 12,
+        "dr": 0.35,
+        "eps": 0.35,
+        "n_chan_cpp": 10,
+        "total_unknowns_cpp": 1440,
+        "dim_uncoupled_py": 2304,
+        "E0_py_Ha": -3.065932341915847,
+        "E0_cpp_Ha": -3.065932341487597,
+        "abs_dE0_Ha": 4.2824988000234043e-10,
+        "err_dx_abs": 8.522619594081293e-08,
+        "err_dy_abs": 4.670944696479051e-08,
+        "err_ax_abs": 4.518945515494255e-07,
+        "err_ay_abs": 5.300325950320303e-08,
+        "cpp_max_ay_abs": 0.01445064396949639,
+        "rel_dx": 1.8540649351456464e-06,
+        "rel_dy_or_abs_at_eps0": 4.9371171003283865e-06,
+        "rel_ax": 7.5026589266751145e-06,
+        "rel_ay_or_abs_at_eps0": 3.667888650341301e-06,
+        "max_unnatural_2p2_1Pe_pop": 7.766006423463467e-10,
+        "max_unnatural_2p2_diag_r1_eq_r2": 9.540979117872439e-18,
+        "max_forbidden_zparity_pop_all_sectors": 2.215368403354497e-30,
+        "rk4_norm_drift": 0.0,
+        "cpp_unitarity_drift": 1.267208560307154e-12,
+        "cpp_exch_residual": 5.233545441676412e-15,
+        "mem_available_kb": 4925728,
+        "wall_sec": 2.974
+      },
+      {
+        "lmax": 1,
+        "Nr": 12,
+        "dr": 0.35,
+        "eps": 0.5,
+        "n_chan_cpp": 10,
+        "total_unknowns_cpp": 1440,
+        "dim_uncoupled_py": 2304,
+        "E0_py_Ha": -3.065932341915867,
+        "E0_cpp_Ha": -3.065932341487597,
+        "abs_dE0_Ha": 4.282698640167837e-10,
+        "err_dx_abs": 8.075733166218457e-08,
+        "err_dy_abs": 6.323286733458944e-08,
+        "err_ax_abs": 4.282326398485914e-07,
+        "err_ay_abs": 7.175325640509239e-08,
+        "cpp_max_ay_abs": 0.01956384205357813,
+        "rel_dx": 1.853914879616873e-06,
+        "rel_dy_or_abs_at_eps0": 4.937081014172664e-06,
+        "rel_ax": 7.502820824600079e-06,
+        "rel_ay_or_abs_at_eps0": 3.6676529481277305e-06,
+        "max_unnatural_2p2_1Pe_pop": 1.2781019371127233e-09,
+        "max_unnatural_2p2_diag_r1_eq_r2": 1.5949199902124966e-17,
+        "max_forbidden_zparity_pop_all_sectors": 3.1016276297202157e-31,
+        "rk4_norm_drift": 8.881784197001252e-16,
+        "cpp_unitarity_drift": 1.256550419270752e-12,
+        "cpp_exch_residual": 5.543765822063259e-15,
+        "mem_available_kb": 4958744,
+        "wall_sec": 3.001
+      },
+      {
+        "lmax": 2,
+        "Nr": 10,
+        "dr": 0.4,
+        "eps": 0.35,
+        "n_chan_cpp": 45,
+        "total_unknowns_cpp": 4500,
+        "dim_uncoupled_py": 8100,
+        "E0_py_Ha": -3.2417228852561157,
+        "E0_cpp_Ha": -3.241722883740067,
+        "abs_dE0_Ha": 1.516048619976118e-09,
+        "err_dx_abs": 1.7111713757761438e-08,
+        "err_dy_abs": 1.902965827103864e-08,
+        "err_ax_abs": 4.0193815475930705e-07,
+        "err_ay_abs": 7.423647077490006e-08,
+        "cpp_max_ay_abs": 0.009850608859208835,
+        "rel_dx": 8.914730017667548e-07,
+        "rel_dy_or_abs_at_eps0": 3.039045898407052e-06,
+        "rel_ax": 6.86686080912847e-06,
+        "rel_ay_or_abs_at_eps0": 7.536262134430059e-06,
+        "max_unnatural_2p2_1Pe_pop": 1.7591055197125078e-11,
+        "max_unnatural_2p2_diag_r1_eq_r2": 9.88944538325655e-18,
+        "max_forbidden_zparity_pop_all_sectors": 2.1251063263992304e-30,
+        "rk4_norm_drift": 0.0,
+        "cpp_unitarity_drift": 1.30984112445276e-12,
+        "cpp_exch_residual": 5.294048646447199e-15,
+        "mem_available_kb": 4962552,
+        "wall_sec": 14.609
+      },
+      {
+        "lmax": 2,
+        "Nr": 10,
+        "dr": 0.4,
+        "eps": 0.5,
+        "n_chan_cpp": 45,
+        "total_unknowns_cpp": 4500,
+        "dim_uncoupled_py": 8100,
+        "E0_py_Ha": -3.2417228852561193,
+        "E0_cpp_Ha": -3.241722883740067,
+        "abs_dE0_Ha": 1.5160521726897969e-09,
+        "err_dx_abs": 1.6215297004434914e-08,
+        "err_dy_abs": 2.576138108736914e-08,
+        "err_ax_abs": 3.8089396904583683e-07,
+        "err_ay_abs": 1.0049821337100584e-07,
+        "cpp_max_ay_abs": 0.013335313411678,
+        "rel_dx": 8.91458955019249e-07,
+        "rel_dy_or_abs_at_eps0": 3.039031387263291e-06,
+        "rel_ax": 6.866970442328336e-06,
+        "rel_ay_or_abs_at_eps0": 7.536277257702861e-06,
+        "max_unnatural_2p2_1Pe_pop": 2.8949982493377932e-11,
+        "max_unnatural_2p2_diag_r1_eq_r2": 1.3162022918017551e-17,
+        "max_forbidden_zparity_pop_all_sectors": 3.028069688549719e-31,
+        "rk4_norm_drift": 2.220446049250313e-15,
+        "cpp_unitarity_drift": 1.316946551810361e-12,
+        "cpp_exch_residual": 7.060235040041545e-15,
+        "mem_available_kb": 5076668,
+        "wall_sec": 14.539
+      }
+    ],
+    "S2_strang_dt2_convergence": {
+      "dt_list": [
+        0.04,
+        0.02,
+        0.01,
+        0.005
+      ],
+      "dt_ref": 0.00125,
+      "dipole_max_err": [
+        0.000538586469761355,
+        0.00012809130366162717,
+        3.130900575793923e-05,
+        7.436268137311782e-06
+      ],
+      "accel_max_err": [
+        0.0002611280184137925,
+        7.662902936994258e-05,
+        2.0034698047437285e-05,
+        4.487865400183967e-06
+      ],
+      "fitted_order_dipole": 2.056788908677793,
+      "fitted_order_accel": 1.9523142403694578,
+      "cross_rk4_dt_list": [
+        0.016,
+        0.008,
+        0.004
+      ],
+      "cross_rk4_accel_err": [
+        1.7606334106611e-05,
+        4.411153939961449e-06,
+        1.110565851001455e-06
+      ],
+      "fitted_order_vs_python_rk4": 1.9933638526649875
+    },
+    "S3_machine_precision_symmetries": {
+      "so3_max_acc_diff": 4.101580186599563e-14,
+      "so3_max_ay_leak": 1.525810944809959e-14,
+      "chirality_eps035_ax_err": 3.1558089474970075e-14,
+      "chirality_eps035_ay_sum": 2.6881274983736603e-14,
+      "chirality_eps050_ax_err": 3.1780134079895106e-14,
+      "chirality_eps050_ay_sum": 2.77416978278211e-14,
+      "unitarity_drift_eps050": 6.24167384444263e-13,
+      "exchange_residual_eps050": 1.611318143020934e-15
+    },
+    "S4_zero_displacement_vecpot": {
+      "max_endpoint_A": 6.503695319495706e-32,
+      "max_E_minus_dAdt_err": 5.410949466266857e-13,
+      "max_dc_pulse_area_au": 5.551115123125783e-16
+    },
+    "S5_stokes_and_fft_conventions": {
+      "main_vs_sm_rel_diff": 5.810378209062409e-17,
+      "monochromatic_identity_rel_err": 2.4327000383546046e-16,
+      "driver_helicity_max_err": 4.746736337324364e-11,
+      "hhg_chirality_s3_flip_rel_err": 6.407782791293171e-13,
+      "production_Pq_range": [
+        0.3600816886516495,
+        0.9999313263461975
+      ]
+    },
+    "S6_local_centrifugal_nyquist": {
+      "omega_cent_au": 390.625,
+      "dt010_phase": 3.90625,
+      "dt005_phase": 1.953125,
+      "local_Nr32_high_freq_peak_dt010": 1.0378463256965213e-10,
+      "local_Nr32_high_freq_peak_dt005": 1.6914259808151926e-11,
+      "local_Nr32_high_freq_median_dt010": 1.9809034969894244e-15,
+      "local_Nr32_high_freq_median_dt005": 1.4645603592506054e-16,
+      "local_Nr32_median_suppression_factor": 13.525584551551187,
+      "prod_Nr512_180_260eV_suppression_factor": 671659.0614774922
+    },
+    "S7_semiclassical_2d_der_model": {
+      "ser_1e": {
+        "alpha": 29.79330467940436,
+        "eps_half": 0.15252934017789394
+      },
+      "case2_1plus2_vee1": {
+        "alpha": 72.95727753200626,
+        "eps_half": 0.09747167309387474,
+        "E_der_eV": 141.90940981644871
+      },
+      "case3_1plus3_vee1": {
+        "alpha_n400": 84.09346300384478,
+        "eps_half_n400": 0.09078866119810042,
+        "alpha_n1200_exact": 84.09346300419963,
+        "eps_half_n1200_exact": 0.09078866119790888,
+        "alpha_trans": 63.60314697832275,
+        "alpha_lon": 20.490316025522024,
+        "trans_fraction": 0.7563387771938325,
+        "lon_fraction": 0.24366122280616748,
+        "narrowing_ratio_vs_ser": 0.5952209659611339,
+        "tau1_cycles": 1.7004786504673142,
+        "E_der_eV": 153.35032228208527,
+        "max_newton_return_residual_au": 5.9188730125411425e-12,
+        "analytic_eps0_alpha_lon": 20.93461259333438,
+        "numerical_eps001_alpha_lon": 20.93398778502424
+      },
+      "case1_1plus1_vee1": {
+        "alpha": 93.27753549006172,
+        "eps_half": 0.08620336101866179
+      }
+    }
+  },
+  "summary": {
+    "total_checks": 54,
+    "passed": 54,
+    "failed": 0,
+    "all_passed": true,
+    "peak_rss_mib": 100.79,
+    "final_mem_available_kb": 5097800,
+    "total_wall_sec": 169.3
+  },
+  "checks": [
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.00 |E0_cpp - E0_Lanczos|",
+      "status": "PASS",
+      "value": "4.283e-10",
+      "threshold": "< 1e-8 Ha"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.00 rel_err(acc_x)",
+      "status": "PASS",
+      "value": "6.380e-06",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.00 zero transverse acc_y (C++ & RK4)",
+      "status": "PASS",
+      "value": "cpp=1.53e-13, diff=1.52e-13",
+      "threshold": "< 5e-13"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.00 unnatural 2p^2 ^1P^e forbidden by axial sym",
+      "status": "PASS",
+      "value": "1.834e-32",
+      "threshold": "< 1e-29"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.00 z-parity (-1)^(l1+l2+M_L)=+1 exact",
+      "status": "PASS",
+      "value": "7.661e-31",
+      "threshold": "< 1e-29"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.20 |E0_cpp - E0_Lanczos|",
+      "status": "PASS",
+      "value": "4.283e-10",
+      "threshold": "< 1e-8 Ha"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.20 rel_err(acc_x)",
+      "status": "PASS",
+      "value": "7.503e-06",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.20 rel_err(acc_y)",
+      "status": "PASS",
+      "value": "3.668e-06",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.20 unnatural 2p^2 ^1P^e excited (>0)",
+      "status": "PASS",
+      "value": "2.954e-10",
+      "threshold": "> 1e-12"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.20 unnatural 2p^2 ^1P^e diagonal r1=r2 vanishes",
+      "status": "PASS",
+      "value": "1.281e-17",
+      "threshold": "< 1e-15"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.20 z-parity (-1)^(l1+l2+M_L)=+1 exact",
+      "status": "PASS",
+      "value": "3.749e-31",
+      "threshold": "< 1e-29"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.35 |E0_cpp - E0_Lanczos|",
+      "status": "PASS",
+      "value": "4.282e-10",
+      "threshold": "< 1e-8 Ha"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.35 rel_err(acc_x)",
+      "status": "PASS",
+      "value": "7.503e-06",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.35 rel_err(acc_y)",
+      "status": "PASS",
+      "value": "3.668e-06",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.35 unnatural 2p^2 ^1P^e excited (>0)",
+      "status": "PASS",
+      "value": "7.766e-10",
+      "threshold": "> 1e-12"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.35 unnatural 2p^2 ^1P^e diagonal r1=r2 vanishes",
+      "status": "PASS",
+      "value": "9.541e-18",
+      "threshold": "< 1e-15"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.35 z-parity (-1)^(l1+l2+M_L)=+1 exact",
+      "status": "PASS",
+      "value": "2.215e-30",
+      "threshold": "< 1e-29"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.50 |E0_cpp - E0_Lanczos|",
+      "status": "PASS",
+      "value": "4.283e-10",
+      "threshold": "< 1e-8 Ha"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.50 rel_err(acc_x)",
+      "status": "PASS",
+      "value": "7.503e-06",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.50 rel_err(acc_y)",
+      "status": "PASS",
+      "value": "3.668e-06",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.50 unnatural 2p^2 ^1P^e excited (>0)",
+      "status": "PASS",
+      "value": "1.278e-09",
+      "threshold": "> 1e-12"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.50 unnatural 2p^2 ^1P^e diagonal r1=r2 vanishes",
+      "status": "PASS",
+      "value": "1.595e-17",
+      "threshold": "< 1e-15"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=1 eps=0.50 z-parity (-1)^(l1+l2+M_L)=+1 exact",
+      "status": "PASS",
+      "value": "3.102e-31",
+      "threshold": "< 1e-29"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=2 (k<=4) eps=0.35 |E0_cpp - E0_Lanczos|",
+      "status": "PASS",
+      "value": "1.516e-09",
+      "threshold": "< 1e-8 Ha"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=2 (k<=4) eps=0.35 rel_err(acc_x, acc_y)",
+      "status": "PASS",
+      "value": "(6.87e-06, 7.54e-06)",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=2 (k<=4) eps=0.35 z-parity forbidden sectors",
+      "status": "PASS",
+      "value": "2.125e-30",
+      "threshold": "< 1e-29"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=2 (k<=4) eps=0.50 |E0_cpp - E0_Lanczos|",
+      "status": "PASS",
+      "value": "1.516e-09",
+      "threshold": "< 1e-8 Ha"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=2 (k<=4) eps=0.50 rel_err(acc_x, acc_y)",
+      "status": "PASS",
+      "value": "(6.87e-06, 7.54e-06)",
+      "threshold": "< 2e-5"
+    },
+    {
+      "suite": "S1",
+      "name": "lmax=2 (k<=4) eps=0.50 z-parity forbidden sectors",
+      "status": "PASS",
+      "value": "3.028e-31",
+      "threshold": "< 1e-29"
+    },
+    {
+      "suite": "S2",
+      "name": "C++ 6D Strang dipole dt-convergence order p",
+      "status": "PASS",
+      "value": "2.0568",
+      "threshold": "2.00 +- 0.08"
+    },
+    {
+      "suite": "S2",
+      "name": "C++ 6D Strang Ehrenfest accel dt-convergence order p",
+      "status": "PASS",
+      "value": "1.9523",
+      "threshold": "2.00 +- 0.08"
+    },
+    {
+      "suite": "S2",
+      "name": "C++ Strang -> Independent Python RK4 dt^2 order p",
+      "status": "PASS",
+      "value": "1.9934",
+      "threshold": "2.00 +- 0.10"
+    },
+    {
+      "suite": "S3",
+      "name": "SO(3) 6D xy(eps=0) vs 5D linear-z max|acc_x - acc_z|",
+      "status": "PASS",
+      "value": "4.102e-14",
+      "threshold": "< 1e-13"
+    },
+    {
+      "suite": "S3",
+      "name": "Zero transverse leakage at eps=0 max|acc_y|",
+      "status": "PASS",
+      "value": "1.526e-14",
+      "threshold": "< 1e-13"
+    },
+    {
+      "suite": "S3",
+      "name": "Chirality mirror eps=+-0.35 max(|da_x|, |a_y^+ + a_y^-|)",
+      "status": "PASS",
+      "value": "(3.16e-14, 2.69e-14)",
+      "threshold": "< 1e-13"
+    },
+    {
+      "suite": "S3",
+      "name": "Chirality mirror eps=+-0.50 max(|da_x|, |a_y^+ + a_y^-|)",
+      "status": "PASS",
+      "value": "(3.18e-14, 2.77e-14)",
+      "threshold": "< 1e-13"
+    },
+    {
+      "suite": "S3",
+      "name": "Exact 6D unitarity without CAP max|N(t)-1| (eps=0.50)",
+      "status": "PASS",
+      "value": "6.242e-13",
+      "threshold": "< 1e-12"
+    },
+    {
+      "suite": "S3",
+      "name": "Singlet spatial exchange residual (eps=0.50)",
+      "status": "PASS",
+      "value": "1.611e-15",
+      "threshold": "< 1e-14"
+    },
+    {
+      "suite": "S4",
+      "name": "Vector potential endpoints max(|A(0)|, |A(T_p)|)",
+      "status": "PASS",
+      "value": "6.504e-32",
+      "threshold": "< 1e-16"
+    },
+    {
+      "suite": "S4",
+      "name": "Electric field E(t) = -dA/dt 4th-order FD check",
+      "status": "PASS",
+      "value": "5.411e-13",
+      "threshold": "< 1e-12"
+    },
+    {
+      "suite": "S4",
+      "name": "Zero net dc pulse area max|int_0^Tp E(t) dt| (eps=0..0.50)",
+      "status": "PASS",
+      "value": "5.551e-16",
+      "threshold": "< 1e-10 a.u."
+    },
+    {
+      "suite": "S5",
+      "name": "Main-Text vs SM FFT convention Stokes difference",
+      "status": "PASS",
+      "value": "5.810e-17",
+      "threshold": "< 1e-15"
+    },
+    {
+      "suite": "S5",
+      "name": "Monochromatic identity |S1^2+S2^2+S3^2 - S0^2|/S0^2",
+      "status": "PASS",
+      "value": "2.433e-16",
+      "threshold": "< 1e-14"
+    },
+    {
+      "suite": "S5",
+      "name": "Driver helicity S3/S0 vs 2*eps/(1+eps^2) (eps in [-0.5,0.5])",
+      "status": "PASS",
+      "value": "4.747e-11",
+      "threshold": "< 1e-9"
+    },
+    {
+      "suite": "S5",
+      "name": "6D HHG spectrum chirality flip |S3(+0.5)+S3(-0.5)|/max(S0)",
+      "status": "PASS",
+      "value": "6.408e-13",
+      "threshold": "< 1e-12"
+    },
+    {
+      "suite": "S5",
+      "name": "Production 112ch & 293ch bin degree of polarization 0 <= P_q <= 1",
+      "status": "PASS",
+      "value": "[0.3601, 0.999931]",
+      "threshold": "in [0, 1]"
+    },
+    {
+      "suite": "S6",
+      "name": "Local C++ Nyquist lock (dt=0.005 vs 0.010, lmax=4, dr=0.16) median floor drop",
+      "status": "PASS",
+      "value": "med_drop=13.53x (1.98e-15->1.46e-16)",
+      "threshold": "med_drop > 10x & floor < 5e-16"
+    },
+    {
+      "suite": "S6",
+      "name": "Full 8-cycle 400nm Nr=512 lmax=4 Nyquist floor drop (180-260 eV)",
+      "status": "PASS",
+      "value": "factor 6.72e+05 (1.77e-10->2.63e-16)",
+      "threshold": "drop > 5e5 & floor < 5e-16"
+    },
+    {
+      "suite": "S7",
+      "name": "2D SC 1+3 (Case III) alpha = 84.1 & eps_1/2 = 0.091",
+      "status": "PASS",
+      "value": "alpha=84.093, eps_1/2=0.09079",
+      "threshold": "84.1, 0.091"
+    },
+    {
+      "suite": "S7",
+      "name": "2D SC 1+3 transverse + longitudinal budget sum",
+      "status": "PASS",
+      "value": "63.60 + 20.49 = 84.09",
+      "threshold": "== alpha_tot"
+    },
+    {
+      "suite": "S7",
+      "name": "2D SC 1+3 two-stage RK4 convergence (n_steps=400 vs 1200, tol=1e-11)",
+      "status": "PASS",
+      "value": "rel_diff=0.000000%, y_res=5.92e-12",
+      "threshold": "< 1e-4%, < 1e-10"
+    },
+    {
+      "suite": "S7",
+      "name": "Analytical eps->0 longitudinal ADK Taylor slope vs numerical",
+      "status": "PASS",
+      "value": "num=20.9340 vs exact=20.9346",
+      "threshold": "< 0.1% diff"
+    },
+    {
+      "suite": "S7",
+      "name": "2D SC 1+3 narrowing ratio eps_1/2(1+3)/eps_1/2(SER) = 0.595",
+      "status": "PASS",
+      "value": "0.5952",
+      "threshold": "0.595 +- 0.002"
+    },
+    {
+      "suite": "OOM",
+      "name": "Peak RSS strictly within 450 MiB desktop envelope",
+      "status": "PASS",
+      "value": "100.8 MiB",
+      "threshold": "< 450.0 MiB"
+    }
+  ]
+}

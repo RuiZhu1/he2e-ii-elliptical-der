@@ -349,7 +349,7 @@ def make_fig3_cooperative_law(full_ds, sae_ds, kmax0_ds, conv293_ds, semiclass_r
                  label=rf"$\alpha_{{\mathrm{{DER}}}}={alpha_der:.1f}$ ($\varepsilon_{{1/2}}=0.103$)")
 
     # 2D SC Case II horizontal reference
-    al_sc_c2 = 72.9
+    al_sc_c2 = 73.0
     ax_b.axhline(al_sc_c2, color="#059669", ls=(0, (5, 2, 1, 2)), lw=1.45, alpha=0.88, zorder=2.2,
                  label=rf"2D SC $1+2$ ($\alpha={al_sc_c2:.1f}$)")
 
