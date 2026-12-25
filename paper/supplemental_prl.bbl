@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{7}%
+\begin{thebibliography}{8}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -87,25 +87,16 @@
   {https://doi.org/10.1088/0953-4075/29/9/013} {\bibfield  {journal} {\bibinfo
   {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume} {29}},\ \bibinfo {pages}
   {1667} (\bibinfo {year} {1996})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2026)\citenamefont {Wang},
-  \citenamefont {Yan}, \citenamefont {de~las Heras}, \citenamefont {Song},
-  \citenamefont {Prodanov}, \citenamefont {Wu}, \citenamefont {Plaja},
-  \citenamefont {Popmintchev},\ and\ \citenamefont
-  {Popmintchev}}]{Wang2026NatPhot}%
+\bibitem [{\citenamefont {Tong}\ and\ \citenamefont {Lin}(2005)}]{Tong2005JPB}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
-  {Wang}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Yan}}, \bibinfo
-  {author} {\bibfnamefont {A.}~\bibnamefont {de~las Heras}}, \bibinfo {author}
-  {\bibfnamefont {S.}~\bibnamefont {Song}}, \bibinfo {author} {\bibfnamefont
-  {A.}~\bibnamefont {Prodanov}}, \bibinfo {author} {\bibfnamefont
-  {Z.}~\bibnamefont {Wu}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
-  {Plaja}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Popmintchev}},\
-  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Popmintchev}},\
-  }\bibfield  {title} {\bibinfo {title} {Correlated electrons extend {X}-ray
-  high-harmonic generation beyond the single-electron limit},\ }\href
-  {https://doi.org/10.1038/s41566-026-01976-2} {\bibfield  {journal} {\bibinfo
-  {journal} {Nat. Photonics}\ }\textbf {\bibinfo {volume} {20}},\ \bibinfo
-  {pages} {1092} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.~M.}\ \bibnamefont
+  {Tong}}\ and\ \bibinfo {author} {\bibfnamefont {C.~D.}\ \bibnamefont {Lin}},\
+  }\bibfield  {title} {\bibinfo {title} {Empirical formula for static field
+  ionization rates of atoms and molecules by lasers in the barrier-suppression
+  regime},\ }\href {https://doi.org/10.1088/0953-4075/38/15/001} {\bibfield
+  {journal} {\bibinfo  {journal} {J. Phys. B}\ }\textbf {\bibinfo {volume}
+  {38}},\ \bibinfo {pages} {2593} (\bibinfo {year} {2005})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Koval}\ \emph {et~al.}(2007)\citenamefont {Koval},
   \citenamefont {Wilken}, \citenamefont {Bauer},\ and\ \citenamefont
   {Keitel}}]{Koval2007PRL}%
@@ -130,4 +121,23 @@
   {journal} {\bibinfo  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume}
   {93}},\ \bibinfo {pages} {053427} (\bibinfo {year} {2016})}\BibitemShut
   {NoStop}%
+\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2026)\citenamefont {Wang},
+  \citenamefont {Yan}, \citenamefont {de~las Heras}, \citenamefont {Song},
+  \citenamefont {Prodanov}, \citenamefont {Wu}, \citenamefont {Plaja},
+  \citenamefont {Popmintchev},\ and\ \citenamefont
+  {Popmintchev}}]{Wang2026NatPhot}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Yan}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {de~las Heras}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Song}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Prodanov}}, \bibinfo {author} {\bibfnamefont
+  {Z.}~\bibnamefont {Wu}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Plaja}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Popmintchev}},\
+  and\ \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Popmintchev}},\
+  }\bibfield  {title} {\bibinfo {title} {Correlated electrons extend {X}-ray
+  high-harmonic generation beyond the single-electron limit},\ }\href
+  {https://doi.org/10.1038/s41566-026-01976-2} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Photonics}\ }\textbf {\bibinfo {volume} {20}},\ \bibinfo
+  {pages} {1092} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
 \end{thebibliography}%

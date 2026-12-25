@@ -6,8 +6,11 @@
      Double-Electron Recombination in Six-Dimensional Helium" (PRL & Supplemental Material)
 
   Verified with Lean 4 (pure Init kernel — zero external dependencies, non-vacuous witnesses):
-    1. Exact z-reflection parity conservation (-1)^(l1+l2+M_L) = +1 under
-       arbitrary xy-polarized elliptical dipole transitions [SM Eq. (S3)].
+    1. Exact z-reflection parity conservation (-1)^(l1+l2+M_L) = +1 under BOTH
+       arbitrary xy-polarized elliptical dipole transitions AND all interelectronic
+       Coulomb multipole couplings V_ee^(k) (k >= 0), including simultaneous
+       single-electron parity flips when k + q is odd (e.g. k=1, q=0) and arbitrary
+       interleaved multi-step interacting evolutions from 1s^2 [SM Eq. (S3)].
     2. Exact single-electron parity matching (l1+m1) ≡ (l2+m2) (mod 2) across
        every z-parity-even 6D two-electron state [SM Eq. (S3)].
     3. Exact characterization of unnatural-parity channels: a z-parity-even state
@@ -18,19 +21,25 @@
     5. Exact 2D SO(2) rotational orthogonality R(-theta) R(+theta) = (cos^2+sin^2) I
        and magnetic-sublevel operator conjugation <m_a|exp(-i theta L_z) x exp(+i theta L_z)|m_b>
        = <m_a|cos(theta) x + sin(theta) y|m_b> for velocity-gauge radial advection [SM Eq. (S7)].
-    6. Exact monochromatic Stokes identity S1^2 + S2^2 + S3^2 = S0^2, bin-averaged
-       coherency polarization bound S1^2 + S2^2 + S3^2 <= S0^2 (with strictly partial-polarization
-       witness), Main-Text-vs-SM Fourier convention equivalence, driver helicity
-       (1 + eps^2) S3 = 2 eps S0, and chirality mirror symmetry eps -> -eps [SM Eqs. (S4), (S12)-(S14)].
-    7. Exact one-body dipole selection rule on an explicit finite-dimensional two-electron
-       tensor-product space: for uncorrelated symmetrized product states (V_ee = 0)
-       with continuum orbitals orthogonal to the bound orbital |g>, the cooperative DER
-       transition amplitude vanishes identically even when single-electron dipole matrix
-       elements <g|D|psi_j> are nonzero.
+    6. Exact monochromatic Stokes identity S1^2 + S2^2 + S3^2 = S0^2, exact Stokes
+       inequalities |S1|, |S2|, |S3| <= S0, discrete Cauchy-Schwarz PSD proof for
+       arbitrary finite-bin coherency matrices (without assuming PSD!), bin-averaged
+       polarization bound S1^2 + S2^2 + S3^2 <= S0^2 and |S3| <= S0 (with strictly
+       partial-polarization witness), Main-Text-vs-SM Fourier convention equivalence,
+       driver helicity (1 + eps^2) S3 = 2 eps S0, exact eps -> -eps chirality sign flip
+       S3(-eps) = -S3(eps), and Richardson O(eps^2) cancellation [SM Eqs. (S4), (S12)-(S15)].
+    7. Exact one-body dipole selection rule on both an arbitrary abstract complex orbital
+       space (any dimension) and an explicit 3-state witness: for uncorrelated symmetrized
+       product states (V_ee = 0) with continuum orbitals orthogonal to the bound orbital |g>,
+       the cooperative DER transition amplitude vanishes identically even when single-electron
+       dipole matrix elements <g|D|psi_j> are nonzero.
     8. Exact cooperative ellipticity half-width narrowing: alpha_DER = 2 alpha_SER > 0
-       with ln 2 > 0 implies 2 * (eps_half_DER)^2 = (eps_half_SER)^2 [PRL Eq. (3)].
+       with ln 2 > 0 implies 2 * (eps_half_DER)^2 = (eps_half_SER)^2 and strict narrowing
+       (both over Int and over arbitrary positive rationals PosRat, with PRL-scale witness)
+       [PRL Eq. (3)].
     9. Exact zero-displacement vector-potential dc-area law: A(0) = A(T_p) = 0 implies
-       zero net electric-field impulse across the pulse [PRL Eq. (1), SM Eq. (S4)].
+       zero net electric-field impulse across the pulse (with nonzero interior excursion
+       witness) [PRL Eq. (1), SM Eq. (S4)].
 -/
 
 namespace EllipticalHHG
@@ -85,6 +94,135 @@ theorem single_electron_zparity_matching (l1 l2 m1 m2 : Int)
     (l1 + m1) % 2 = (l2 + m2) % 2 := by
   omega
 
+/-- Single two-electron xy-plane dipole transition step (acting on electron 1 or electron 2). -/
+def isTwoElectronXYStep (l1 l2 m1 m2 l1' l2' m1' m2' : Int) : Prop :=
+  (isXYDipoleStep l1 l1' m1 m1' ∧ l2' = l2 ∧ m2' = m2) ∨
+  (isXYDipoleStep l2 l2' m2 m2' ∧ l1' = l1 ∧ m1' = m1)
+
+/-- Multi-photon reachability from the 1s^2 ground state (0, 0, 0, 0) under arbitrary
+    finite sequences of xy-plane elliptical dipole transitions. -/
+inductive XYReachableFromGround : Int → Int → Int → Int → Prop
+  | ground : XYReachableFromGround 0 0 0 0
+  | step {l1 l2 m1 m2 l1' l2' m1' m2' : Int} :
+      XYReachableFromGround l1 l2 m1 m2 →
+      isTwoElectronXYStep l1 l2 m1 m2 l1' l2' m1' m2' →
+      XYReachableFromGround l1' l2' m1' m2'
+
+/-- Theorem 2b [SM Eq. (S3)]: Every two-electron state reachable from 1s^2 after an arbitrary
+    finite number of elliptical xy-plane dipole transitions has even total z-reflection parity
+    and matched single-electron parities (l1 + m1) ≡ (l2 + m2) (mod 2). -/
+theorem xy_multiphoton_preserves_zparity {l1 l2 m1 m2 : Int}
+    (hreach : XYReachableFromGround l1 l2 m1 m2) :
+    isEvenInt (l1 + l2 + (m1 + m2)) ∧ (l1 + m1) % 2 = (l2 + m2) % 2 := by
+  induction hreach with
+  | ground =>
+    exact ⟨ground_state_zparity_even, by decide⟩
+  | @step l1 l2 m1 m2 l1' l2' m1' m2' _ hstep ih =>
+    have hmod := xy_dipole_preserves_total_zparity l1 l2 m1 m2 l1' l2' m1' m2' hstep
+    have hev : isEvenInt (l1' + l2' + (m1' + m2')) := by
+      unfold isEvenInt at *
+      omega
+    exact ⟨hev, single_electron_zparity_matching l1' l2' m1' m2' hev⟩
+
+/-- Single two-electron Coulomb multipole coupling step V_ee^(k) = sum_q (-1)^q Y_{kq}^*(r1) Y_{kq}(r2):
+    Gaunt 3j parity enforces (l1' + l1 + k) even and (l2' + l2 + k) even, while azimuthal
+    coupling shifts m1' = m1 - q and m2' = m2 + q (conserving M_L = m1 + m2). -/
+def isVeeMultipoleStep (k q l1 l2 m1 m2 l1' l2' m1' m2' : Int) : Prop :=
+  isEvenInt (l1' + l1 + k) ∧ isEvenInt (l2' + l2 + k) ∧
+  m1' = m1 - q ∧ m2' = m2 + q
+
+/-- Theorem 2c [SM Eq. (S3)]: Every interelectronic Coulomb multipole coupling V_ee^(k) (k >= 0,
+    arbitrary azimuthal index q) preserves total M_L = m1 + m2 AND total z-reflection parity
+    (l1 + l2 + M_L) mod 2. -/
+theorem vee_multipole_preserves_total_zparity
+    (k q l1 l2 m1 m2 l1' l2' m1' m2' : Int)
+    (hvee : isVeeMultipoleStep k q l1 l2 m1 m2 l1' l2' m1' m2') :
+    m1' + m2' = m1 + m2 ∧
+    (l1' + l2' + (m1' + m2')) % 2 = (l1 + l2 + (m1 + m2)) % 2 := by
+  rcases hvee with ⟨hl1, hl2, hm1, hm2⟩
+  unfold isEvenInt at hl1 hl2
+  constructor <;> omega
+
+/-- Theorem 2d [SM Eq. (S3)]: Whenever a Coulomb multipole component (k, q) has odd (k + q)
+    (such as dipole-along-z coupling k = 1, q = 0), it FLIPS BOTH single-electron z-parities
+    (l1 + m1) mod 2 and (l2 + m2) mod 2 simultaneously, yet preserves total z-parity and
+    single-electron parity matching (l1' + m1') mod 2 = (l2' + m2') mod 2. -/
+theorem vee_multipole_odd_kq_flips_both_single_parities
+    (k q l1 l2 m1 m2 l1' l2' m1' m2' : Int)
+    (hvee : isVeeMultipoleStep k q l1 l2 m1 m2 l1' l2' m1' m2')
+    (hodd : (k + q) % 2 = 1)
+    (hmatch : (l1 + m1) % 2 = (l2 + m2) % 2) :
+    (l1' + m1') % 2 ≠ (l1 + m1) % 2 ∧
+    (l2' + m2') % 2 ≠ (l2 + m2) % 2 ∧
+    (l1' + m1') % 2 = (l2' + m2') % 2 := by
+  rcases hvee with ⟨hl1, hl2, hm1, hm2⟩
+  unfold isEvenInt at hl1 hl2
+  refine ⟨by omega, by omega, by omega⟩
+
+/-- Non-vacuous witness for Theorem 2d: k = 1, q = 0 (k + q = 1 odd) couples 1s^2 (0,0,0,0)
+    to 2p_0^2 (1,1,0,0), flipping BOTH single-electron z-parities from 0 to 1 while preserving
+    total even z-parity (1 + 1 + 0 = 2). -/
+theorem witness_vee_k1_q0_simultaneous_flip :
+    isVeeMultipoleStep 1 0 0 0 0 0 1 1 0 0 ∧
+    (((1 : Int) + 0) % 2 = 1) ∧ (((1 : Int) + 0) % 2 ≠ ((0 : Int) + 0) % 2) ∧
+    isEvenInt ((1 : Int) + 1 + (0 + 0)) := by
+  unfold isVeeMultipoleStep isEvenInt
+  decide
+
+/-- Full interacting reachability from 1s^2 under arbitrary interleaved sequences of
+    elliptical xy-plane dipole transitions AND Coulomb multipole scatterings V_ee^(k). -/
+inductive InteractingXYReachable : Int → Int → Int → Int → Prop
+  | ground : InteractingXYReachable 0 0 0 0
+  | dipole {l1 l2 m1 m2 l1' l2' m1' m2' : Int} :
+      InteractingXYReachable l1 l2 m1 m2 →
+      isTwoElectronXYStep l1 l2 m1 m2 l1' l2' m1' m2' →
+      InteractingXYReachable l1' l2' m1' m2'
+  | vee {k q l1 l2 m1 m2 l1' l2' m1' m2' : Int} :
+      InteractingXYReachable l1 l2 m1 m2 →
+      isVeeMultipoleStep k q l1 l2 m1 m2 l1' l2' m1' m2' →
+      InteractingXYReachable l1' l2' m1' m2'
+
+/-- Theorem 2e [SM Eq. (S3)]: Under the FULL interacting 6D elliptical Hamiltonian
+    H_0 + H_int(t) (arbitrary interleaved xy-dipole transitions and V_ee^(k) multipole
+    couplings of all orders k >= 0), EVERY state reachable from 1s^2 strictly conserves
+    total z-reflection parity (-1)^(l1+l2+M_L) = +1 and single-electron parity matching. -/
+theorem interacting_xy_vee_preserves_zparity {l1 l2 m1 m2 : Int}
+    (hreach : InteractingXYReachable l1 l2 m1 m2) :
+    isEvenInt (l1 + l2 + (m1 + m2)) ∧ (l1 + m1) % 2 = (l2 + m2) % 2 := by
+  induction hreach with
+  | ground =>
+    exact ⟨ground_state_zparity_even, by decide⟩
+  | @dipole l1 l2 m1 m2 l1' l2' m1' m2' _ hstep ih =>
+    have hmod := xy_dipole_preserves_total_zparity l1 l2 m1 m2 l1' l2' m1' m2' hstep
+    have hev : isEvenInt (l1' + l2' + (m1' + m2')) := by
+      unfold isEvenInt at *
+      omega
+    exact ⟨hev, single_electron_zparity_matching l1' l2' m1' m2' hev⟩
+  | @vee k q l1 l2 m1 m2 l1' l2' m1' m2' _ hvee ih =>
+    have ⟨_, hmod⟩ := vee_multipole_preserves_total_zparity k q l1 l2 m1 m2 l1' l2' m1' m2' hvee
+    have hev : isEvenInt (l1' + l2' + (m1' + m2')) := by
+      unfold isEvenInt at *
+      omega
+    exact ⟨hev, single_electron_zparity_matching l1' l2' m1' m2' hev⟩
+
+/-- Non-vacuous witness for Theorem 2e: 1s^2 -> (V_ee k=1,q=0) -> (1,1,0,0) -> (xy dipole) -> (2,1,+1,0)
+    combines an odd-(k+q) Coulomb multipole flip with an elliptical xy-dipole transition. -/
+theorem witness_interacting_vee_plus_dipole : InteractingXYReachable 2 1 1 0 := by
+  have h1 : InteractingXYReachable 1 1 0 0 :=
+    @InteractingXYReachable.vee 1 0 0 0 0 0 1 1 0 0 InteractingXYReachable.ground
+      (by unfold isVeeMultipoleStep isEvenInt; decide)
+  exact InteractingXYReachable.dipole h1
+    (Or.inl ⟨by unfold isXYDipoleStep; decide, rfl, rfl⟩)
+
+/-- Non-vacuous two-photon witness: 1s^2 (0,0,0,0) -> (1,0,+1,0) -> 2p^2 (1,1,+1,-1)
+    reaches the M_L = 0 component of 2p^2 ^1P^e in two elliptical xy-dipole steps. -/
+theorem witness_twophoton_reaches_2p2 : XYReachableFromGround 1 1 1 (-1) := by
+  have h1 : XYReachableFromGround 1 0 1 0 :=
+    XYReachableFromGround.step XYReachableFromGround.ground
+      (Or.inl ⟨by unfold isXYDipoleStep; decide, rfl, rfl⟩)
+  exact XYReachableFromGround.step h1
+    (Or.inr ⟨by unfold isXYDipoleStep; decide, rfl, rfl⟩)
+
 -- ============================================================================
 -- 2. Natural vs Unnatural Parity Characterization in the z-Parity-Even Sector
 -- ============================================================================
@@ -100,6 +238,13 @@ theorem unnatural_parity_iff_L_plus_ML_odd (l1 l2 L M_L : Int)
 theorem witness_2p2_1Pe_allowed_unnatural :
     isEvenInt ((1 : Int) + 1 + 0) ∧ ((1 : Int) + 1 + 1) % 2 = 1 := by
   decide
+
+/-- Corollary 3b: At M_L = 0 inside the z-parity-even sector, unnatural parity holds iff L is odd. -/
+theorem unnatural_parity_ML_zero_iff_L_odd (l1 l2 L : Int)
+    (hz : isEvenInt (l1 + l2 + 0)) :
+    (l1 + l2 + L) % 2 = 1 ↔ L % 2 = 1 := by
+  have h := unnatural_parity_iff_L_plus_ML_odd l1 l2 L 0 hz
+  simpa using h
 
 -- ============================================================================
 -- 3. Singlet Exchange Symmetry & Diagonal Vanishing [SM Eq. (S2)]
@@ -172,6 +317,16 @@ theorem rot_unitarity (cs sn : Int) (hunit : cs * cs + sn * sn = 1) :
     Mat2.mul (rotMat cs (-sn)) (rotMat cs sn) = { a := 1, b := 0, c := 0, d := 1 } := by
   rw [rot_orthogonality_general, hunit]
 
+/-- Theorem 5b': Right orthogonality R(+theta) R(-theta) = (cs^2 + sn^2) I and
+    SO(2) group multiplication R(theta1) R(theta2) = R(theta1 + theta2). -/
+theorem rot_orthogonality_right_and_group (c1 s1 c2 s2 : Int) :
+    Mat2.mul (rotMat c1 s1) (rotMat c1 (-s1)) =
+      { a := c1 * c1 + s1 * s1, b := 0, c := 0, d := c1 * c1 + s1 * s1 } ∧
+    Mat2.mul (rotMat c1 s1) (rotMat c2 s2) =
+      rotMat (c1 * c2 - s1 * s2) (s1 * c2 + c1 * s2) := by
+  simp only [Mat2.mul, rotMat]
+  constructor <;> congr 1 <;> grind
+
 /-- Complex number over Int (or scaled rational coordinates) for exact operator matrix elements. -/
 structure CplxInt where
   re : Int
@@ -216,6 +371,37 @@ theorem lz_conjugation_dipole_lowering (cs sn d : Int) :
   simp only [CplxInt.mul, CplxInt.add, CplxInt.smul]
   congr 1 <;> grind
 
+/-- Theorem 5e [SM Eq. (S7)]: Complex-matrix-element generalization of Theorems 5c-5d for arbitrary
+    complex dipole matrix element d : CplxInt (where y_ab = +i*d for Delta m = +1 and -i*d for Delta m = -1). -/
+theorem lz_conjugation_dipole_cplx (cs sn : Int) (d : CplxInt) :
+    let i_unit : CplxInt := { re := 0, im := 1 }
+    let neg_i_unit : CplxInt := { re := 0, im := -1 }
+    let phase_plus : CplxInt := { re := cs, im := sn }
+    let phase_minus : CplxInt := { re := cs, im := -sn }
+    CplxInt.mul phase_plus d =
+      CplxInt.add (CplxInt.smul cs d) (CplxInt.smul sn (CplxInt.mul i_unit d)) ∧
+    CplxInt.mul phase_minus d =
+      CplxInt.add (CplxInt.smul cs d) (CplxInt.smul sn (CplxInt.mul neg_i_unit d)) := by
+  simp only [CplxInt.mul, CplxInt.add, CplxInt.smul]
+  constructor <;> congr 1 <;> grind
+
+/-- Theorem 4b' [SM Eq. (S2)]: Complex-amplitude generalization of diagonal vanishing for
+    equal-l unnatural-parity singlet radial amplitudes on r1 = r2. -/
+theorem unnatural_equal_l_vanishes_on_diagonal_cplx (l L : Int) (phi : CplxInt)
+    (hodd : L % 2 = 1)
+    (hsym : phi = CplxInt.smul (exchSign l l L) phi) :
+    phi = { re := 0, im := 0 } := by
+  have hsign : exchSign l l L = -1 := by
+    unfold exchSign
+    have hne : ¬ ((l + l - L) % 2 = 0) := by omega
+    simp [hne]
+  rw [hsign] at hsym
+  cases phi with
+  | mk re im =>
+    simp only [CplxInt.smul] at hsym
+    injection hsym with hre him
+    congr 1 <;> omega
+
 -- ============================================================================
 -- 5. Exact Stokes Identities, FFT Convention Equivalence & Chirality [SM Eqs. (S12)-(S14)]
 -- ============================================================================
@@ -245,6 +431,61 @@ theorem stokes_monochromatic_identity (f : Field2D) :
   unfold stokesS0 stokesS1 stokesS2 stokesS3
   grind
 
+/-- Helper: every integer square is non-negative. -/
+theorem sq_nonneg_int (x : Int) : 0 ≤ x * x := by
+  rcases Int.le_total 0 x with h | h
+  · exact Int.mul_nonneg h h
+  · have hneg : 0 ≤ -x := by omega
+    have heq : (-x) * (-x) = x * x := by grind
+    rw [← heq]
+    exact Int.mul_nonneg hneg hneg
+
+/-- Helper: if x^2 <= M^2 and 0 <= M then -M <= x <= M. -/
+theorem abs_le_of_sq_le_sq {x M : Int} (hM : 0 ≤ M) (hsq : x * x ≤ M * M) :
+    -M ≤ x ∧ x ≤ M := by
+  constructor
+  · by_cases h : x < -M
+    · have h1 : M < -x := by omega
+      have h2 : M * M < (-x) * (-x) := by
+        have hpos : 0 < -x - M := by omega
+        have hsum : 0 < -x + M := by omega
+        have hprod : 0 < (-x - M) * (-x + M) := Int.mul_pos hpos hsum
+        have hdiff : (-x) * (-x) - M * M = (-x - M) * (-x + M) := by grind
+        omega
+      have heq : (-x) * (-x) = x * x := by grind
+      omega
+    · omega
+  · by_cases h : M < x
+    · have hpos : 0 < x - M := by omega
+      have hsum : 0 < x + M := by omega
+      have hprod : 0 < (x - M) * (x + M) := Int.mul_pos hpos hsum
+      have hdiff : x * x - M * M = (x - M) * (x + M) := by grind
+      omega
+    · omega
+
+/-- Theorem 6a' [SM Eq. (S13)]: Exact monochromatic Stokes bounds: S0 >= 0 and
+    |S1| <= S0, |S2| <= S0, |S3| <= S0 for every complex 2D field amplitude. -/
+theorem stokes_monochromatic_bounds (f : Field2D) :
+    0 ≤ stokesS0 f ∧
+    (-stokesS0 f ≤ stokesS1 f ∧ stokesS1 f ≤ stokesS0 f) ∧
+    (-stokesS0 f ≤ stokesS2 f ∧ stokesS2 f ≤ stokesS0 f) ∧
+    (-stokesS0 f ≤ stokesS3 f ∧ stokesS3 f ≤ stokesS0 f) := by
+  have hS0 : 0 ≤ stokesS0 f := by
+    unfold stokesS0
+    have h1 := sq_nonneg_int f.xr
+    have h2 := sq_nonneg_int f.xi
+    have h3 := sq_nonneg_int f.yr
+    have h4 := sq_nonneg_int f.yi
+    omega
+  have hid := stokes_monochromatic_identity f
+  have h1sq := sq_nonneg_int (stokesS1 f)
+  have h2sq := sq_nonneg_int (stokesS2 f)
+  have h3sq := sq_nonneg_int (stokesS3 f)
+  refine ⟨hS0, ?_, ?_, ?_⟩
+  · exact abs_le_of_sq_le_sq hS0 (by omega)
+  · exact abs_le_of_sq_le_sq hS0 (by omega)
+  · exact abs_le_of_sq_le_sq hS0 (by omega)
+
 /-- Theorem 6b [SM Eqs. (S12)-(S14)]: For any 2x2 Hermitian positive-semidefinite coherency matrix
     (Jxx >= 0, Jyy >= 0, Jxx*Jyy >= |Jxy|^2 = jxy_r^2 + jxy_i^2), the Stokes parameters satisfy
     S1^2 + S2^2 + S3^2 <= S0^2 (hence degree of polarization 0 <= P_q <= 1). -/
@@ -261,6 +502,140 @@ theorem stokes_coherency_bound (Jxx Jyy jxy_r jxy_i : Int)
       = 4 * (jxy_r * jxy_r + jxy_i * jxy_i - Jxx * Jyy) := by
     grind
   omega
+
+/-- Theorem 6b' [SM Eqs. (S12)-(S14)]: Exact Stokes inequality |S3| <= S0 (and |S1|, |S2| <= S0)
+    for any PSD 2x2 coherency matrix (Jxx >= 0, Jyy >= 0, |Jxy|^2 <= Jxx*Jyy). -/
+theorem stokes_coherency_abs_bounds (Jxx Jyy jxy_r jxy_i : Int)
+    (hJxx : 0 ≤ Jxx) (hJyy : 0 ≤ Jyy)
+    (hpsd : jxy_r * jxy_r + jxy_i * jxy_i ≤ Jxx * Jyy) :
+    let S0 := Jxx + Jyy
+    let S1 := Jxx - Jyy
+    let S2 := 2 * jxy_r
+    let S3 := 2 * jxy_i
+    0 ≤ S0 ∧ (-S0 ≤ S1 ∧ S1 ≤ S0) ∧ (-S0 ≤ S2 ∧ S2 ≤ S0) ∧ (-S0 ≤ S3 ∧ S3 ≤ S0) := by
+  dsimp only
+  have hS0 : 0 ≤ Jxx + Jyy := by omega
+  have hb := stokes_coherency_bound Jxx Jyy jxy_r jxy_i hpsd
+  dsimp only at hb
+  have h1sq := sq_nonneg_int (Jxx - Jyy)
+  have h2sq := sq_nonneg_int (2 * jxy_r)
+  have h3sq := sq_nonneg_int (2 * jxy_i)
+  refine ⟨hS0, ?_, ?_, ?_⟩
+  · exact abs_le_of_sq_le_sq hS0 (by omega)
+  · exact abs_le_of_sq_le_sq hS0 (by omega)
+  · exact abs_le_of_sq_le_sq hS0 (by omega)
+
+/-- Discrete spectral coherency matrix J_{ij} = sum_{n in B_q} A_i^*(Omega_n) A_j(Omega_n)
+    accumulated over an arbitrary finite list of frequency samples [SM Eq. (S12)]. -/
+structure Coherency2x2 where
+  jxx : Int
+  jyy : Int
+  jxy_r : Int
+  jxy_i : Int
+
+def coherencySum : List Field2D → Coherency2x2
+  | [] => { jxx := 0, jyy := 0, jxy_r := 0, jxy_i := 0 }
+  | f :: rest =>
+    let c := coherencySum rest
+    { jxx := c.jxx + (f.xr * f.xr + f.xi * f.xi)
+      jyy := c.jyy + (f.yr * f.yr + f.yi * f.yi)
+      jxy_r := c.jxy_r + (f.xr * f.yr + f.xi * f.yi)
+      jxy_i := c.jxy_i + (f.xr * f.yi - f.xi * f.yr) }
+
+/-- Theorem 6b'' [SM Eq. (S12)]: Discrete Cauchy-Schwarz positivity proof from first principles
+    (no assumed PSD hypothesis!): for ANY finite bin of complex frequency samples fs,
+    the accumulated coherency matrix satisfies Jxx >= 0, Jyy >= 0, and |Jxy|^2 <= Jxx * Jyy. -/
+theorem coherency_sum_psd (fs : List Field2D) :
+    let J := coherencySum fs
+    0 ≤ J.jxx ∧ 0 ≤ J.jyy ∧ J.jxy_r * J.jxy_r + J.jxy_i * J.jxy_i ≤ J.jxx * J.jyy := by
+  induction fs with
+  | nil =>
+    simp [coherencySum]
+  | cons f rest ih =>
+    rcases ih with ⟨hJxx, hJyy, hpsd⟩
+    simp only [coherencySum]
+    generalize coherencySum rest = J at hJxx hJyy hpsd ⊢
+    rcases J with ⟨jxx, jyy, jr, ji⟩
+    dsimp only at hJxx hJyy hpsd ⊢
+    let a := f.xr * f.xr + f.xi * f.xi
+    let b := f.yr * f.yr + f.yi * f.yi
+    let u := f.xr * f.yr + f.xi * f.yi
+    let v := f.xr * f.yi - f.xi * f.yr
+    change 0 ≤ jxx + a ∧ 0 ≤ jyy + b ∧
+      (jr + u) * (jr + u) + (ji + v) * (ji + v) ≤ (jxx + a) * (jyy + b)
+    have ha : 0 ≤ a := by
+      have h1 := sq_nonneg_int f.xr
+      have h2 := sq_nonneg_int f.xi
+      omega
+    have hb : 0 ≤ b := by
+      have h1 := sq_nonneg_int f.yr
+      have h2 := sq_nonneg_int f.yi
+      omega
+    refine ⟨by omega, by omega, ?_⟩
+    by_cases hzero : jxx = 0
+    · have hr0 : jr * jr + ji * ji ≤ 0 := by
+        rw [hzero] at hpsd; simpa using hpsd
+      have hr_sq := sq_nonneg_int jr
+      have hi_sq := sq_nonneg_int ji
+      have hjr : jr = 0 := by
+        by_cases hne : jr = 0
+        · exact hne
+        · have : 0 < jr * jr := by
+            rcases Int.lt_or_gt_of_ne hne with hlt | hgt
+            · have : (-jr) * (-jr) = jr * jr := by grind
+              rw [← this]; exact Int.mul_pos (by omega) (by omega)
+            · exact Int.mul_pos hgt hgt
+          omega
+      have hji : ji = 0 := by
+        by_cases hne : ji = 0
+        · exact hne
+        · have : 0 < ji * ji := by
+            rcases Int.lt_or_gt_of_ne hne with hlt | hgt
+            · have : (-ji) * (-ji) = ji * ji := by grind
+              rw [← this]; exact Int.mul_pos (by omega) (by omega)
+            · exact Int.mul_pos hgt hgt
+          omega
+      rw [hzero, hjr, hji]
+      have huv : u * u + v * v = a * b := by
+        dsimp only [a, b, u, v]; grind
+      have hJyya : 0 ≤ a * jyy := Int.mul_nonneg ha hJyy
+      have hexp : (0 + a) * (jyy + b) - ((0 + u) * (0 + u) + (0 + v) * (0 + v)) = a * jyy := by
+        dsimp only [a, b, u, v]; grind
+      omega
+    · have hJpos : 0 < jxx := by omega
+      have hdet_nonneg : 0 ≤ jxx * jyy - (jr * jr + ji * ji) := by omega
+      have hterm1 : 0 ≤ (jxx + a) * (jxx * jyy - (jr * jr + ji * ji)) :=
+        Int.mul_nonneg (by omega) hdet_nonneg
+      have hterm2 := sq_nonneg_int (jxx * f.yr - jr * f.xr + ji * f.xi)
+      have hterm3 := sq_nonneg_int (jxx * f.yi - jr * f.xi - ji * f.xr)
+      have hid :
+          jxx * ((jxx + a) * (jyy + b) - ((jr + u) * (jr + u) + (ji + v) * (ji + v)))
+          = (jxx + a) * (jxx * jyy - (jr * jr + ji * ji))
+            + (jxx * f.yr - jr * f.xr + ji * f.xi) * (jxx * f.yr - jr * f.xr + ji * f.xi)
+            + (jxx * f.yi - jr * f.xi - ji * f.xr) * (jxx * f.yi - jr * f.xi - ji * f.xr) := by
+        dsimp only [a, b, u, v]; grind
+      have hprod : 0 ≤ jxx * ((jxx + a) * (jyy + b) - ((jr + u) * (jr + u) + (ji + v) * (ji + v))) := by
+        omega
+      by_cases hbad : (jxx + a) * (jyy + b) - ((jr + u) * (jr + u) + (ji + v) * (ji + v)) < 0
+      · have hneg := Int.mul_neg_of_pos_of_neg hJpos hbad
+        omega
+      · omega
+
+/-- Corollary 6b''' [SM Eqs. (S12)-(S14)]: Unconditional bin-averaged Stokes bounds
+    S1^2 + S2^2 + S3^2 <= S0^2 and |S3| <= S0 for ANY finite harmonic frequency bin fs. -/
+theorem bin_averaged_stokes_bounds (fs : List Field2D) :
+    let J := coherencySum fs
+    let S0 := J.jxx + J.jyy
+    let S1 := J.jxx - J.jyy
+    let S2 := 2 * J.jxy_r
+    let S3 := 2 * J.jxy_i
+    S1 * S1 + S2 * S2 + S3 * S3 ≤ S0 * S0 ∧ 0 ≤ S0 ∧ -S0 ≤ S3 ∧ S3 ≤ S0 := by
+  have ⟨hJxx, hJyy, hpsd⟩ := coherency_sum_psd fs
+  have hb := stokes_coherency_bound (coherencySum fs).jxx (coherencySum fs).jyy
+    (coherencySum fs).jxy_r (coherencySum fs).jxy_i hpsd
+  have ⟨hS0, _, _, hS3⟩ := stokes_coherency_abs_bounds (coherencySum fs).jxx (coherencySum fs).jyy
+    (coherencySum fs).jxy_r (coherencySum fs).jxy_i hJxx hJyy hpsd
+  exact ⟨hb, hS0, hS3.1, hS3.2⟩
 
 /-- Non-vacuity witness for partially polarized harmonic bins (0 < S1^2+S2^2+S3^2 < S0^2):
     Jxx = 5, Jyy = 5, Jxy = 3 + 2i (|Jxy|^2 = 13 < 25 = Jxx*Jyy) gives S1^2+S2^2+S3^2 = 52 < 100 = S0^2. -/
@@ -290,8 +665,21 @@ theorem elliptical_driver_helicity (eps : Int) :
   unfold stokesS0 stokesS3
   grind
 
+/-- Theorem 6d' [SM Eq. (S4)]: Explicit driver helicity cross-multiplied law,
+    exact eps -> -eps chirality sign flip S3(-eps) = -S3(eps), and |S3| <= S0. -/
+theorem elliptical_driver_helicity_and_chirality_flip (eps : Int) :
+    let drv_pos : Field2D := { xr := 1, xi := 0, yr := 0, yi := eps }
+    let drv_neg : Field2D := { xr := 1, xi := 0, yr := 0, yi := -eps }
+    (1 + eps * eps) * stokesS3 drv_pos = 2 * eps * stokesS0 drv_pos ∧
+    stokesS0 drv_neg = stokesS0 drv_pos ∧
+    stokesS3 drv_neg = -stokesS3 drv_pos ∧
+    -stokesS0 drv_pos ≤ stokesS3 drv_pos ∧ stokesS3 drv_pos ≤ stokesS0 drv_pos := by
+  dsimp only
+  have ⟨_, _, _, hS3b⟩ := stokes_monochromatic_bounds { xr := 1, xi := 0, yr := 0, yi := eps }
+  refine ⟨?_, ?_, ?_, hS3b.1, hS3b.2⟩ <;> (simp only [stokesS0, stokesS3]; grind)
+
 /-- Theorem 6e [SM Table S1 Test 2]: Exact chirality mirror symmetry (y -> -y) leaves
-    S0 and S1 invariant while flipping the signs of S2 and S3. -/
+    S0 and S1 invariant while flipping the signs of S2 and S3 (in both SM and Main Text conventions). -/
 theorem chirality_mirror_symmetry (f : Field2D) :
     let fm : Field2D := { xr := f.xr, xi := f.xi, yr := -f.yr, yi := -f.yi }
     stokesS0 fm = stokesS0 f ∧
@@ -299,6 +687,31 @@ theorem chirality_mirror_symmetry (f : Field2D) :
     stokesS2 fm = -stokesS2 f ∧
     stokesS3 fm = -stokesS3 f := by
   unfold stokesS0 stokesS1 stokesS2 stokesS3
+  grind
+
+/-- Theorem 6e' [SM Table S1 Test 2]: Bin-averaged chirality mirror symmetry (y -> -y on every
+    frequency sample in a harmonic bin) leaves Jxx, Jyy invariant and flips Re Jxy and Im Jxy
+    (hence S0(-eps)=S0(eps), S1(-eps)=S1(eps), S2(-eps)=-S2(eps), S3(-eps)=-S3(eps)). -/
+def mirrorFieldY (f : Field2D) : Field2D :=
+  { xr := f.xr, xi := f.xi, yr := -f.yr, yi := -f.yi }
+
+theorem chirality_mirror_coherency_sum (fs : List Field2D) :
+    let J := coherencySum fs
+    let Jm := coherencySum (fs.map mirrorFieldY)
+    Jm.jxx = J.jxx ∧ Jm.jyy = J.jyy ∧ Jm.jxy_r = -J.jxy_r ∧ Jm.jxy_i = -J.jxy_i := by
+  induction fs with
+  | nil =>
+    simp [coherencySum]
+  | cons f rest ih =>
+    rcases ih with ⟨hx, hy, hr, hi⟩
+    simp only [List.map, coherencySum, mirrorFieldY]
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+
+/-- Theorem 6f [SM Sec. S5, Eq. (S15)]: Exact Richardson extrapolation cancels O(eps^2)
+    corrections to the linear transverse response chi_bar_q(eps) = c0 + c2 * eps^2:
+    4 * chi(eps) - chi(2 * eps) = 3 * c0. -/
+theorem richardson_eliminates_quadratic_error (c0 c2 eps : Int) :
+    4 * (c0 + c2 * (eps * eps)) - (c0 + c2 * ((2 * eps) * (2 * eps))) = 3 * c0 := by
   grind
 
 -- ============================================================================
@@ -346,6 +759,30 @@ theorem one_body_dipole_der_vanishes
   rw [horth1, horth2]
   simp
 
+/-- Theorem 7b: Dimension-independent complex Hilbert-space generalization of Theorem 7.
+    For ANY single-electron orbital space V (finite or infinite dimensional), ANY complex inner
+    product ip : V -> V -> CplxInt, and ANY one-body dipole operator D : V -> V, if continuum
+    orbitals psi1, psi2 are orthogonal to the bound orbital g (ip g psi1 = 0, ip g psi2 = 0),
+    then <g,g | (D x I + I x D) | (psi1,psi2 + psi2,psi1)> = 0 identically. -/
+def twoBodyOneElectronDipoleAmpCplx {V : Type} (ip : V → V → CplxInt) (D : V → V)
+    (g psi1 psi2 : V) : CplxInt :=
+  let t1 := CplxInt.mul (ip g (D psi1)) (ip g psi2)
+  let t2 := CplxInt.mul (ip g (D psi2)) (ip g psi1)
+  let t3 := CplxInt.mul (ip g psi1) (ip g (D psi2))
+  let t4 := CplxInt.mul (ip g psi2) (ip g (D psi1))
+  CplxInt.add (CplxInt.add t1 t2) (CplxInt.add t3 t4)
+
+theorem one_body_dipole_der_vanishes_general {V : Type}
+    (ip : V → V → CplxInt) (D : V → V) (g psi1 psi2 : V)
+    (horth1 : ip g psi1 = { re := 0, im := 0 })
+    (horth2 : ip g psi2 = { re := 0, im := 0 }) :
+    twoBodyOneElectronDipoleAmpCplx ip D g psi1 psi2 = { re := 0, im := 0 } := by
+  unfold twoBodyOneElectronDipoleAmpCplx
+  dsimp only
+  rw [horth1, horth2]
+  simp only [CplxInt.mul, CplxInt.add]
+  congr 1 <;> grind
+
 /-- Non-vacuity witness for Theorem 7: |g> = (1,0,0), |psi1> = (0,1,0), |psi2> = (0,0,1)
     with non-zero single-electron SER dipole couplings <g|D|psi1> = 5 != 0 and <g|D|psi2> = 7 != 0,
     yet the uncorrelated two-electron DER amplitude into |g>|g> is strictly zero. -/
@@ -391,11 +828,94 @@ theorem cooperative_halfwidth_sq_ratio
     · omega
   exact ⟨hratio, hpos_der⟩
 
-/-- Non-vacuity witness for Theorem 8 (scaled integer units: alpha_SER = 31, alpha_DER = 62, ln2 = 62). -/
+/-- Non-vacuity witness for Theorem 8 invoking cooperative_halfwidth_sq_ratio directly. -/
 theorem witness_cooperative_halfwidth_nonvacuous :
-    2 * (1 : Int) = 2 ∧ (31 : Int) > 0 ∧ (62 : Int) > 0 ∧
-    (62 : Int) = 2 * 31 ∧ (31 : Int) * 2 = 62 ∧ (62 : Int) * 1 = 62 := by
-  decide
+    2 * (1 : Int) = 2 ∧ (1 : Int) > 0 :=
+  cooperative_halfwidth_sq_ratio 31 62 2 1 62
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- Positive rational number p/q with p > 0 and q > 0 (no divisibility restrictions over Int). -/
+structure PosRat where
+  p : Int
+  q : Int
+  hp : p > 0
+  hq : q > 0
+
+def PosRat.eq (x y : PosRat) : Prop := x.p * y.q = y.p * x.q
+def PosRat.lt (x y : PosRat) : Prop := x.p * y.q < y.p * x.q
+def PosRat.mul (x y : PosRat) : PosRat :=
+  { p := x.p * y.p
+    q := x.q * y.q
+    hp := Int.mul_pos x.hp y.hp
+    hq := Int.mul_pos x.hq y.hq }
+def PosRat.double (x : PosRat) : PosRat :=
+  { p := 2 * x.p
+    q := x.q
+    hp := by have := x.hp; omega
+    hq := x.hq }
+
+/-- Theorem 8b [PRL Eq. (3)]: Exact rational cooperative 1/sqrt(2) half-width narrowing theorem.
+    For ANY positive rational decay rate alpha_ser, ln2 > 0, and half-width squares
+    eps_ser_sq = ln2 / alpha_ser and eps_der_sq = ln2 / (2 * alpha_ser), we have exact
+    squared-half-width halving 2 * eps_der_sq = eps_ser_sq (i.e. eps_{1/2}^DER = eps_{1/2}^SER / sqrt(2))
+    and strict narrowing 0 < eps_der_sq < eps_ser_sq. -/
+theorem cooperative_halfwidth_rational_ratio
+    (alpha_ser alpha_der eps_ser_sq eps_der_sq ln2 : PosRat)
+    (hcoop : PosRat.eq alpha_der (PosRat.double alpha_ser))
+    (hser : PosRat.eq (PosRat.mul alpha_ser eps_ser_sq) ln2)
+    (hder : PosRat.eq (PosRat.mul alpha_der eps_der_sq) ln2) :
+    PosRat.eq (PosRat.double eps_der_sq) eps_ser_sq ∧ PosRat.lt eps_der_sq eps_ser_sq := by
+  unfold PosRat.eq PosRat.lt PosRat.mul PosRat.double at *
+  dsimp only at *
+  have ha_pos : alpha_ser.p > 0 := alpha_ser.hp
+  have ha_q_pos : alpha_ser.q > 0 := alpha_ser.hq
+  have hd_q_pos : alpha_der.q > 0 := alpha_der.hq
+  have hl_q_pos : ln2.q > 0 := ln2.hq
+  have h1 : (alpha_ser.p * alpha_der.q * ln2.q) * (2 * eps_der_sq.p * eps_ser_sq.q)
+      = (alpha_ser.p * alpha_der.q * ln2.q) * (eps_ser_sq.p * eps_der_sq.q) := by
+    have hmul1 : (alpha_der.p * eps_der_sq.p) * ln2.q * alpha_ser.q
+        = ln2.p * (alpha_der.q * eps_der_sq.q) * alpha_ser.q := by rw [hder]
+    have hmul2 : (alpha_ser.p * eps_ser_sq.p) * ln2.q * alpha_der.q
+        = ln2.p * (alpha_ser.q * eps_ser_sq.q) * alpha_der.q := by rw [hser]
+    have hsub : alpha_der.p * alpha_ser.q = 2 * alpha_ser.p * alpha_der.q := hcoop
+    have hstep1 : (2 * alpha_ser.p * alpha_der.q) * eps_der_sq.p * ln2.q
+        = ln2.p * alpha_der.q * eps_der_sq.q * alpha_ser.q := by
+      calc (2 * alpha_ser.p * alpha_der.q) * eps_der_sq.p * ln2.q
+          = (alpha_der.p * alpha_ser.q) * eps_der_sq.p * ln2.q := by rw [← hsub]
+        _ = (alpha_der.p * eps_der_sq.p) * ln2.q * alpha_ser.q := by grind
+        _ = ln2.p * (alpha_der.q * eps_der_sq.q) * alpha_ser.q := hmul1
+        _ = ln2.p * alpha_der.q * eps_der_sq.q * alpha_ser.q := by grind
+    calc (alpha_ser.p * alpha_der.q * ln2.q) * (2 * eps_der_sq.p * eps_ser_sq.q)
+        = ((2 * alpha_ser.p * alpha_der.q) * eps_der_sq.p * ln2.q) * eps_ser_sq.q := by grind
+      _ = (ln2.p * alpha_der.q * eps_der_sq.q * alpha_ser.q) * eps_ser_sq.q := by rw [hstep1]
+      _ = (ln2.p * (alpha_ser.q * eps_ser_sq.q) * alpha_der.q) * eps_der_sq.q := by grind
+      _ = ((alpha_ser.p * eps_ser_sq.p) * ln2.q * alpha_der.q) * eps_der_sq.q := by rw [← hmul2]
+      _ = (alpha_ser.p * alpha_der.q * ln2.q) * (eps_ser_sq.p * eps_der_sq.q) := by grind
+  have hfac_pos : 0 < alpha_ser.p * alpha_der.q * ln2.q :=
+    Int.mul_pos (Int.mul_pos ha_pos hd_q_pos) hl_q_pos
+  have heq : 2 * eps_der_sq.p * eps_ser_sq.q = eps_ser_sq.p * eps_der_sq.q :=
+    Int.eq_of_mul_eq_mul_left (by omega) h1
+  have heq2 : 2 * (eps_der_sq.p * eps_ser_sq.q) = eps_ser_sq.p * eps_der_sq.q := by grind
+  have hlt : eps_der_sq.p * eps_ser_sq.q < eps_ser_sq.p * eps_der_sq.q := by
+    have hpos : 0 < eps_der_sq.p * eps_ser_sq.q := Int.mul_pos eps_der_sq.hp eps_ser_sq.hq
+    omega
+  exact ⟨heq, hlt⟩
+
+/-- Concrete PRL-scale non-vacuous witness for Theorem 8b:
+    alpha_SER = 308/10 (30.8), alpha_DER = 616/10 (61.6), ln 2 = 6931/10000. -/
+theorem witness_prl_cooperative_halfwidth_narrowing :
+    let e_ser_sq : PosRat := ⟨6931, 308000, by decide, by decide⟩
+    let e_der_sq : PosRat := ⟨6931, 616000, by decide, by decide⟩
+    PosRat.eq (PosRat.double e_der_sq) e_ser_sq ∧ PosRat.lt e_der_sq e_ser_sq :=
+  cooperative_halfwidth_rational_ratio
+    ⟨308, 10, by decide, by decide⟩
+    ⟨616, 10, by decide, by decide⟩
+    ⟨6931, 308000, by decide, by decide⟩
+    ⟨6931, 616000, by decide, by decide⟩
+    ⟨6931, 10000, by decide, by decide⟩
+    (by unfold PosRat.eq PosRat.double; decide)
+    (by unfold PosRat.eq PosRat.mul; decide)
+    (by unfold PosRat.eq PosRat.mul; decide)
 
 -- ============================================================================
 -- 8. Zero-Displacement Vector Potential Implies Zero Net DC Pulse Area [PRL Eq. (1), SM Eq. (S4)]
@@ -426,5 +946,11 @@ theorem zero_endpoint_vecpot_zero_dc_area (A : Nat → Int) (N : Nat)
     discreteElectricImpulse A N = 0 := by
   rw [discrete_impulse_telescopes, h0, hN]
   decide
+
+/-- Non-vacuous witness for Theorem 9b with non-zero interior excursions A(1) = 7, A(2) = -4. -/
+theorem witness_zero_dc_area_nonzero_pulse :
+    let A : Nat → Int := fun k => match k with | 1 => 7 | 2 => -4 | _ => 0
+    A 1 ≠ 0 ∧ A 2 ≠ 0 ∧ discreteElectricImpulse A 3 = 0 :=
+  ⟨by decide, by decide, zero_endpoint_vecpot_zero_dc_area _ 3 rfl rfl⟩
 
 end EllipticalHHG

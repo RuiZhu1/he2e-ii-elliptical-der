@@ -1,0 +1,19 @@
+{
+  "s": {
+    "theta0_deg": 0.0,
+    "retardance_deg": 90.0,
+    "eta_ps": 1.0,
+    "mirror_dphi_deg": 0.0,
+    "angle_scale": 1.0,
+    "handedness_sign": 1.0
+  },
+  "p": {
+    "theta0_deg": 0.0,
+    "retardance_deg": 90.0,
+    "eta_ps": 1.0,
+    "mirror_dphi_deg": 0.0,
+    "angle_scale": 1.0,
+    "handedness_sign": 1.0
+  },
+  "description": "Per-geometry QWP + downstream mirror Jones calibration parameters."
+}
